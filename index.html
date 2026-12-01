@@ -7,61 +7,52 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Scraper Track" />
-  <meta name="description" content="SCRAPER TRACK by Fran SaLou — PWA móvil para seguimiento de pasaje de scrapers, volúmenes de líquido y gas con P, T y factor Z, gráfico de velocidad en m/s e historial." />
+  <meta name="description" content="SCRAPER TRACK by Fran SaLou — PWA móvil offline para seguimiento de pasaje de scrapers, distancias por PK, recepción, volúmenes de líquido y gas con P, T y factor Z, gráfico de velocidad en m/s e historial." />
   <title>SCRAPER TRACK by Fran SaLou</title>
-
-  <!-- Fuente Inter y Tailwind CSS -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <script>
-    try {
-      tailwind.config = {
-        darkMode: 'class',
-        theme: {
-          extend: {
-            fontFamily: {
-              sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
-            },
-            colors: {
-              track: {
-                bg: '#090d16',
-                card: '#111827',
-                cardAlt: '#172033',
-                border: '#243149',
-                amber: '#f59e0b',
-                emerald: '#10b981',
-                sky: '#38bdf8',
-                rose: '#f43f5e',
-              },
-            },
-          },
-        },
-      };
-    } catch (_err) {
-      // Continuar incluso si tailwind.config falla en un entorno restringido
-    }
-  </script>
 
   <style>
     :root {
       color-scheme: dark;
       --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --bg: #090d16;
+      --card: #111827;
+      --card-alt: #172033;
+      --border: #243149;
+      --amber: #f59e0b;
+      --amber-light: #fbbf24;
+      --amber-pale: #fde68a;
+      --emerald: #10b981;
+      --emerald-light: #34d399;
+      --sky: #38bdf8;
+      --sky-light: #7dd3fc;
+      --rose: #f43f5e;
+      --rose-light: #fda4af;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
     }
 
     html, body {
       margin: 0;
       padding: 0;
-      background-color: #090d16;
-      color: #f8fafc;
-      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
       -webkit-tap-highlight-color: transparent;
+      -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
       min-height: 100dvh;
       opacity: 1 !important;
       pointer-events: auto !important;
+    }
+
+    ::selection {
+      background: rgba(251, 191, 36, 0.3);
+      color: #fde68a;
     }
 
     .tabular-nums {
@@ -69,12 +60,41 @@
       font-feature-settings: "tnum" 1, "lnum" 1;
     }
 
-    .app-main {
-      padding-bottom: calc(96px + var(--safe-bottom));
+    .hidden {
+      display: none !important;
     }
 
-    .bottom-nav {
-      padding-bottom: calc(8px + var(--safe-bottom));
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .app-shell {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .app-main {
+      flex: 1;
+      width: 100%;
+      max-width: 1024px;
+      margin: 0 auto;
+      padding: 16px 12px calc(98px + var(--safe-bottom));
+    }
+
+    @media (min-width: 640px) {
+      .app-main {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
     }
 
     .touch-target {
@@ -82,31 +102,1040 @@
       min-width: 44px;
     }
 
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
     input[type="time"],
     input[type="number"],
     input[type="text"],
     select {
+      font-family: inherit;
       font-variant-numeric: tabular-nums;
       min-height: 44px;
+      color: var(--text);
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 14px;
+      width: 100%;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--amber);
+      box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.2);
     }
 
     input[type="time"]::-webkit-calendar-picker-indicator {
       filter: invert(0.84) sepia(0.28) saturate(3.2) hue-rotate(355deg);
       cursor: pointer;
     }
+
+    /* Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(9, 13, 22, 0.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 1024px;
+      margin: 0 auto;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    @media (min-width: 640px) {
+      .header-inner {
+        padding: 10px 16px;
+      }
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.22), rgba(245, 158, 11, 0.08) 55%, rgba(56, 189, 248, 0.16));
+      border: 1px solid rgba(251, 191, 36, 0.42);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--amber);
+    }
+
+    @media (min-width: 640px) {
+      .brand-icon {
+        width: 44px;
+        height: 44px;
+      }
+    }
+
+    .brand-title-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: #fff;
+      line-height: 1.15;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    @media (min-width: 640px) {
+      .brand-title {
+        font-size: 18px;
+      }
+    }
+
+    .offline-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      background: rgba(16, 185, 129, 0.14);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      flex-shrink: 0;
+    }
+
+    .offline-pill.is-offline {
+      background: rgba(245, 158, 11, 0.16);
+      color: #fcd34d;
+      border-color: rgba(245, 158, 11, 0.45);
+    }
+
+    .offline-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .brand-sub {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--amber);
+      line-height: 1.2;
+    }
+
+    .brand-equip {
+      margin: 2px 0 0;
+      font-size: 11px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-equip span {
+      color: #fcd34d;
+      font-weight: 700;
+    }
+
+    .header-kpis {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .header-kpi-box {
+      text-align: right;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 4px 9px;
+    }
+
+    .header-kpi-label {
+      font-size: 9px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .header-kpi-val {
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    @media (min-width: 640px) {
+      .header-kpi-val {
+        font-size: 14px;
+      }
+    }
+
+    .header-pig-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pig-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .pig-select-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 190px;
+      max-width: 320px;
+    }
+
+    .pig-select {
+      appearance: none;
+      -webkit-appearance: none;
+      background-color: var(--amber-light) !important;
+      color: #090d16 !important;
+      border-color: rgba(253, 230, 138, 0.85) !important;
+      font-size: 12px !important;
+      font-weight: 900 !important;
+      padding-right: 32px !important;
+      cursor: pointer;
+    }
+
+    .pig-select option,
+    .pig-select optgroup {
+      background-color: #111827;
+      color: #f8fafc;
+      font-weight: 600;
+    }
+
+    .pig-chevron {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      color: #090d16;
+      pointer-events: none;
+    }
+
+    .custom-pig-input {
+      flex: 1;
+      min-width: 160px;
+      max-width: 320px;
+      border-color: rgba(251, 191, 36, 0.7) !important;
+      color: #fde68a !important;
+      font-size: 12px !important;
+      font-weight: 700 !important;
+    }
+
+    /* Toast */
+    .toast-banner {
+      position: fixed;
+      top: 82px;
+      left: 50%;
+      transform: translate(-50%, -8px);
+      z-index: 50;
+      max-width: 420px;
+      width: 92%;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .toast-banner.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    .toast-inner {
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      background: rgba(23, 32, 51, 0.96);
+      color: #e0f2fe;
+      backdrop-filter: blur(8px);
+    }
+
+    .toast-inner.success {
+      background: rgba(6, 78, 59, 0.94);
+      border-color: rgba(16, 185, 129, 0.55);
+      color: #a7f3d0;
+    }
+
+    .toast-inner.warn {
+      background: rgba(120, 53, 15, 0.94);
+      border-color: rgba(245, 158, 11, 0.55);
+      color: #fde68a;
+    }
+
+    /* Cards & Layout */
+    .stack-4 > * + * {
+      margin-top: 16px;
+    }
+
+    .stack-3 > * + * {
+      margin-top: 12px;
+    }
+
+    .stack-2 > * + * {
+      margin-top: 8px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .card {
+        padding: 16px;
+      }
+    }
+
+    .card-flush {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .section-head {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    @media (min-width: 640px) {
+      .section-title {
+        font-size: 16px;
+      }
+    }
+
+    .section-desc {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border-radius: 12px;
+      padding: 8px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--card-alt);
+      color: #e2e8f0;
+    }
+
+    .btn:hover {
+      background: #22304a;
+    }
+
+    .btn-primary {
+      background: var(--amber-light);
+      border-color: var(--amber-light);
+      color: #090d16;
+      font-weight: 900;
+    }
+
+    .btn-primary:hover {
+      background: #fcd34d;
+    }
+
+    .btn-danger {
+      background: rgba(244, 63, 94, 0.15);
+      border-color: rgba(244, 63, 94, 0.38);
+      color: #fda4af;
+    }
+
+    .btn-danger:hover {
+      background: rgba(244, 63, 94, 0.25);
+    }
+
+    .btn-amber-soft {
+      background: rgba(245, 158, 11, 0.18);
+      border-color: rgba(245, 158, 11, 0.45);
+      color: #fcd34d;
+    }
+
+    .btn-emerald-soft {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
+    }
+
+    .btn-sky-soft {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: rgba(56, 189, 248, 0.45);
+      color: #7dd3fc;
+    }
+
+    .btn-xs {
+      padding: 6px 10px;
+      font-size: 11px;
+      min-height: 44px;
+    }
+
+    /* Form grids */
+    .field-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .input-with-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .grid-geom {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .grid-geom {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (min-width: 900px) {
+      .grid-geom {
+        grid-template-columns: repeat(5, 1fr);
+      }
+    }
+
+    .grid-gas {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (min-width: 900px) {
+      .grid-gas {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .kpi-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    @media (min-width: 960px) {
+      .kpi-grid {
+        grid-template-columns: repeat(7, 1fr);
+      }
+    }
+
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+    }
+
+    .kpi-card.highlight {
+      grid-column: span 2;
+      background: linear-gradient(135deg, var(--card), var(--card-alt));
+      border-color: rgba(245, 158, 11, 0.45);
+    }
+
+    @media (min-width: 640px) {
+      .kpi-card.highlight {
+        grid-column: span 1;
+      }
+    }
+
+    .kpi-title {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .kpi-value {
+      margin-top: 4px;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    @media (min-width: 640px) {
+      .kpi-value {
+        font-size: 17px;
+      }
+    }
+
+    /* Progress bar */
+    .progress-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 10px;
+      border-radius: 999px;
+      background: #1e293b;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #f59e0b, #fbbf24 55%, #34d399);
+      transition: width 0.25s ease;
+    }
+
+    /* PK Table / Rows */
+    .table-card-head {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .pk-desktop-head {
+      display: none;
+    }
+
+    @media (min-width: 820px) {
+      .pk-desktop-head {
+        display: grid;
+        grid-template-columns: 1.15fr 1.85fr 2.2fr 0.85fr 0.85fr 1fr 1.1fr;
+        gap: 8px;
+        padding: 10px 16px;
+        background: rgba(23, 32, 51, 0.85);
+        border-bottom: 1px solid var(--border);
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--text-muted);
+      }
+    }
+
+    .pk-row {
+      padding: 12px;
+      border-bottom: 1px solid rgba(36, 49, 73, 0.7);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .pk-row:last-child {
+      border-bottom: none;
+    }
+
+    .pk-row.is-launch {
+      background: rgba(245, 158, 11, 0.08);
+    }
+
+    .pk-row.is-reception {
+      background: rgba(16, 185, 129, 0.09);
+      border-top: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .pk-row:hover {
+      background-color: rgba(23, 32, 51, 0.45);
+    }
+
+    @media (min-width: 820px) {
+      .pk-row {
+        padding: 10px 16px;
+        grid-template-columns: 1.15fr 1.85fr 2.2fr 0.85fr 0.85fr 1fr 1.1fr;
+        align-items: center;
+      }
+    }
+
+    .pk-id-cell {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .pk-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 13px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .pk-badge.launch {
+      color: var(--amber-light);
+    }
+
+    .pk-badge.reception {
+      color: var(--emerald-light);
+    }
+
+    .pk-tag {
+      font-size: 9px;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(16, 185, 129, 0.18);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .pk-dist-cell {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pk-dist-input {
+      min-height: 38px !important;
+      padding: 5px 8px !important;
+      font-size: 12px !important;
+      font-weight: 700 !important;
+      color: #7dd3fc !important;
+      width: 105px !important;
+      flex-shrink: 0;
+    }
+
+    .pk-dist-input.is-custom {
+      border-color: rgba(56, 189, 248, 0.75) !important;
+      background: rgba(56, 189, 248, 0.08) !important;
+    }
+
+    .pk-dist-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.25;
+    }
+
+    .pk-time-cell {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pk-time-input {
+      min-height: 40px !important;
+      padding: 6px 10px !important;
+      font-size: 13px !important;
+      font-weight: 700 !important;
+      color: #fde68a !important;
+    }
+
+    .pk-metrics-mobile {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      padding-top: 6px;
+      border-top: 1px solid rgba(36, 49, 73, 0.45);
+      font-size: 12px;
+    }
+
+    @media (min-width: 820px) {
+      .pk-metrics-mobile {
+        display: contents;
+      }
+    }
+
+    .pk-metric-box {
+      text-align: left;
+    }
+
+    @media (min-width: 820px) {
+      .pk-metric-box {
+        text-align: right;
+      }
+    }
+
+    .pk-metric-lbl {
+      display: block;
+      font-size: 10px;
+      color: var(--text-dim);
+    }
+
+    @media (min-width: 820px) {
+      .pk-metric-lbl {
+        display: none;
+      }
+    }
+
+    /* Segmented control */
+    .seg-group {
+      display: inline-flex;
+      background: var(--bg);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .seg-btn {
+      min-height: 38px;
+      padding: 6px 14px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 800;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+    }
+
+    .seg-btn.active-sky {
+      background: rgba(56, 189, 248, 0.2);
+      color: #7dd3fc;
+      border-color: rgba(56, 189, 248, 0.5);
+    }
+
+    .seg-btn.active-emerald {
+      background: rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+      border-color: rgba(16, 185, 129, 0.5);
+    }
+
+    /* Volume result cards */
+    .res-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .res-grid-4 {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .res-box {
+      background: rgba(9, 13, 22, 0.9);
+      border: 1px solid rgba(36, 49, 73, 0.85);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .res-lbl {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .res-val {
+      margin-top: 3px;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .detail-panel {
+      background: var(--card-alt);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .detail-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .detail-row.divider {
+      padding-top: 7px;
+      border-top: 1px solid rgba(36, 49, 73, 0.8);
+    }
+
+    /* Chart */
+    .inspector-grid {
+      background: var(--card-alt);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .inspector-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .svg-box {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px;
+      overflow: hidden;
+    }
+
+    .chart-svg {
+      width: 100%;
+      height: 265px;
+      display: block;
+      user-select: none;
+      touch-action: manipulation;
+    }
+
+    .data-table-wrap {
+      overflow-x: auto;
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      text-align: left;
+    }
+
+    table.data-table th {
+      padding: 9px 12px;
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      background: rgba(9, 13, 22, 0.65);
+      border-bottom: 1px solid var(--border);
+    }
+
+    table.data-table td {
+      padding: 9px 12px;
+      border-bottom: 1px solid rgba(36, 49, 73, 0.65);
+    }
+
+    table.data-table tr.selected {
+      background: rgba(245, 158, 11, 0.14);
+    }
+
+    /* History & Preview */
+    .run-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .run-item {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .badge-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .preview-pre {
+      margin: 0;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      color: #e2e8f0;
+      white-space: pre-wrap;
+      overflow-x: auto;
+      line-height: 1.5;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      background: rgba(17, 24, 39, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding-bottom: calc(8px + var(--safe-bottom));
+    }
+
+    .bottom-nav-inner {
+      max-width: 1024px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      padding: 6px 8px 0;
+    }
+
+    .nav-tab-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      padding: 6px 4px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .nav-tab-btn.active {
+      color: var(--amber-light);
+      background: rgba(245, 158, 11, 0.14);
+      font-weight: 800;
+    }
+
+    .nav-tab-btn svg {
+      width: 20px;
+      height: 20px;
+      margin-bottom: 2px;
+    }
+
+    /* Color utilities */
+    .c-white { color: #ffffff; }
+    .c-amber { color: var(--amber-light); }
+    .c-amber-soft { color: #fde68a; }
+    .c-emerald { color: var(--emerald-light); }
+    .c-sky { color: var(--sky-light); }
+    .c-rose { color: var(--rose-light); }
+    .c-muted { color: var(--text-muted); }
+    .text-right { text-align: right; }
+    .fw-bold { font-weight: 700; }
+    .fw-extra { font-weight: 800; }
   </style>
 </head>
 
-<body class="bg-track-bg text-slate-100 antialiased selection:bg-amber-400/30 selection:text-amber-200">
-  <div id="appShell" class="min-h-dvh flex flex-col">
+<body>
+  <div id="appShell" class="app-shell">
 
     <!-- Encabezado superior fijo -->
-    <header class="sticky top-0 z-30 bg-track-bg/95 backdrop-blur-md border-b border-track-border">
-      <div class="max-w-5xl mx-auto px-3 sm:px-4 py-2.5 space-y-2">
-        <div class="flex items-center justify-between gap-2">
-          <div class="flex items-center gap-2.5 min-w-0">
-            <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-amber-400/20 via-amber-500/10 to-sky-500/15 border border-amber-400/40 flex items-center justify-center shrink-0 shadow-inner" aria-hidden="true">
-              <svg class="w-5 h-5 sm:w-6 sm:h-6 text-amber-400" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="header-top">
+          <div class="brand-wrap">
+            <div class="brand-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M5 10.5C7.2 14.5 7.2 21.5 5 25.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
                 <path d="M8.5 11.5C10.5 15 10.5 21 8.5 24.5" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" />
                 <rect x="10.5" y="13.5" width="15" height="9" rx="4" fill="#111827" stroke="currentColor" stroke-width="2.2" />
@@ -117,41 +1146,37 @@
               </svg>
             </div>
 
-            <div class="min-w-0">
-              <h1 class="text-sm sm:text-lg font-black tracking-tight text-white leading-tight truncate">
-                SCRAPER TRACK
-              </h1>
-              <div class="text-[10px] sm:text-[11px] text-amber-400 font-semibold leading-tight truncate">
-                by Fran SaLou
+            <div style="min-width: 0;">
+              <div class="brand-title-row">
+                <h1 class="brand-title">SCRAPER TRACK</h1>
+                <span id="offlineStatusBadge" class="offline-pill" title="Aplicación lista para operar sin conexión">
+                  <span class="offline-dot"></span>
+                  <span id="offlineStatusText">Offline Listo</span>
+                </span>
               </div>
-              <p class="text-[11px] sm:text-xs text-slate-400 truncate mt-0.5">
-                Equipo activo: <span id="headerActivePigLabel" class="text-amber-300 font-semibold">MFL estándar</span>
+              <div class="brand-sub">by Fran SaLou</div>
+              <p class="brand-equip">
+                Equipo activo: <span id="headerActivePigLabel">MFL estándar</span>
               </p>
             </div>
           </div>
 
-          <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-            <div class="text-right bg-track-card border border-track-border rounded-xl px-2 sm:px-2.5 py-1 sm:py-1.5">
-              <div class="text-[9px] sm:text-[10px] uppercase tracking-wider text-slate-400 font-bold">Avance</div>
-              <div id="headerProgress" class="text-xs sm:text-sm font-extrabold text-amber-400 tabular-nums">0.0%</div>
+          <div class="header-kpis">
+            <div class="header-kpi-box">
+              <div class="header-kpi-label">Avance</div>
+              <div id="headerProgress" class="header-kpi-val c-amber tabular-nums">0.0%</div>
             </div>
-            <div class="text-right bg-track-card border border-track-border rounded-xl px-2 sm:px-2.5 py-1 sm:py-1.5">
-              <div class="text-[9px] sm:text-[10px] uppercase tracking-wider text-slate-400 font-bold">Vel. Med</div>
-              <div id="headerAvgVel" class="text-xs sm:text-sm font-extrabold text-emerald-400 tabular-nums">0.00 m/s</div>
+            <div class="header-kpi-box">
+              <div class="header-kpi-label">Vel. Med</div>
+              <div id="headerAvgVel" class="header-kpi-val c-emerald tabular-nums">0.00 m/s</div>
             </div>
           </div>
         </div>
 
-        <div class="flex flex-wrap items-center gap-2">
-          <label for="headerPigTypeSelect" class="text-[11px] font-bold uppercase tracking-wider text-slate-400 shrink-0">
-            Tipo de PIG:
-          </label>
-          <div class="relative flex-1 min-w-[190px] sm:max-w-xs">
-            <select
-              id="headerPigTypeSelect"
-              aria-label="Tipo de PIG corrido"
-              class="touch-target w-full appearance-none rounded-xl pl-3 pr-8 py-1.5 text-xs font-black tracking-wide bg-amber-400 hover:bg-amber-300 text-slate-950 border border-amber-300/80 shadow-sm cursor-pointer focus:outline-none focus:ring-2 focus:ring-amber-200 transition truncate"
-            >
+        <div class="header-pig-bar">
+          <label for="headerPigTypeSelect" class="pig-label">Tipo de PIG:</label>
+          <div class="pig-select-wrap">
+            <select id="headerPigTypeSelect" aria-label="Tipo de PIG corrido" class="pig-select touch-target">
               <optgroup label="ILI / Inspección Inteligente">
                 <option value="MFL estándar" selected>MFL estándar</option>
                 <option value="MFL alta resolución (Axial/Circ.)">MFL alta resolución (Axial/Circ.)</option>
@@ -176,7 +1201,7 @@
                 <option value="Personalizado / Otro">Personalizado / Otro</option>
               </optgroup>
             </select>
-            <svg class="w-4 h-4 text-slate-950 pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <svg class="pig-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
               <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
             </svg>
           </div>
@@ -187,216 +1212,159 @@
             maxlength="60"
             placeholder="Especificar tipo de PIG..."
             aria-label="Especificar tipo de PIG personalizado"
-            class="hidden min-h-[44px] flex-1 min-w-[160px] sm:max-w-xs rounded-xl px-3 py-1.5 text-xs font-bold bg-track-card border border-amber-400/70 text-amber-200 placeholder:text-slate-500 focus:outline-none focus:border-amber-300"
+            class="custom-pig-input hidden"
           />
         </div>
       </div>
     </header>
 
-    <div id="toastBanner" role="status" aria-live="polite" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 max-w-md w-[92%] pointer-events-none opacity-0 transition-all duration-200 -translate-y-2">
-      <div id="toastInner" class="rounded-xl px-4 py-2.5 text-xs sm:text-sm font-semibold shadow-xl border backdrop-blur-md flex items-center justify-between gap-2 bg-track-cardAlt border-amber-500/40 text-amber-200">
+    <div id="toastBanner" role="status" aria-live="polite" class="toast-banner">
+      <div id="toastInner" class="toast-inner">
         <span id="toastMessage">Listo</span>
       </div>
     </div>
 
-    <main class="app-main flex-1 w-full max-w-5xl mx-auto px-3 sm:px-4 pt-4">
+    <main class="app-main">
 
       <!-- ================================================================= -->
       <!-- VISTA 1: CARRERA                                                  -->
       <!-- ================================================================= -->
-      <section id="tab-carrera" class="tab-panel space-y-4">
-        <div class="bg-track-card border border-track-border rounded-2xl p-3.5 sm:p-4 space-y-3">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+      <section id="tab-carrera" class="tab-panel stack-4">
+        <div class="card stack-3">
+          <div class="section-head">
             <div>
-              <h2 class="text-sm sm:text-base font-extrabold text-white">Seguimiento de Carrera</h2>
-              <p class="text-xs text-slate-400">Configurá lanzamiento, kilómetros totales, paso en metros y cargá horas por PK.</p>
+              <h2 class="section-title">Seguimiento de Carrera</h2>
+              <p class="section-desc">Configurá lanzamiento, longitud total, paso base o editá la distancia de cada PK hasta Recepción.</p>
             </div>
-            <div class="flex items-center gap-2">
-              <button
-                id="btnClearPasses"
-                type="button"
-                class="touch-target px-3 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/35 text-xs font-bold text-rose-300 transition active:scale-95"
-              >
-                Limpiar PKs
+            <div class="btn-row">
+              <button id="btnResetCustomDist" type="button" class="btn btn-xs hidden" title="Volver todas las distancias al paso estándar">
+                Reset Distancias
               </button>
-              <button
-                id="btnSaveQuickRun"
-                type="button"
-                class="touch-target px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-black transition active:scale-95"
-              >
+              <button id="btnClearPasses" type="button" class="btn btn-danger btn-xs">
+                Limpiar Horarios
+              </button>
+              <button id="btnSaveQuickRun" type="button" class="btn btn-primary btn-xs">
                 Guardar corrida
               </button>
             </div>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="grid-3">
             <div>
-              <label for="inputLaunchTime" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">
-                Hora de lanzamiento
-              </label>
-              <div class="flex items-center gap-1.5">
-                <input
-                  id="inputLaunchTime"
-                  type="time"
-                  step="1"
-                  class="w-full bg-track-bg border border-track-border focus:border-amber-400 focus:outline-none rounded-xl px-3 py-2 text-sm font-bold text-amber-300 tabular-nums"
-                />
-                <button
-                  id="btnNowLaunch"
-                  type="button"
-                  class="touch-target px-3 rounded-xl bg-track-cardAlt hover:bg-slate-700/80 border border-track-border text-xs font-bold text-slate-200 transition active:scale-95"
-                >
-                  Ahora
-                </button>
+              <label for="inputLaunchTime" class="field-label">Hora de lanzamiento</label>
+              <div class="input-with-btn">
+                <input id="inputLaunchTime" type="time" step="1" class="c-amber fw-bold tabular-nums" />
+                <button id="btnNowLaunch" type="button" class="btn touch-target" style="flex-shrink:0;">Ahora</button>
               </div>
             </div>
 
             <div>
-              <label for="inputKmCarrera" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">
-                Kilómetros totales (km)
-              </label>
-              <input
-                id="inputKmCarrera"
-                type="number"
-                step="0.1"
-                min="0.1"
-                class="w-full bg-track-bg border border-track-border focus:border-amber-400 focus:outline-none rounded-xl px-3 py-2 text-sm font-bold text-sky-300 tabular-nums"
-              />
+              <label for="inputKmCarrera" class="field-label">Kilómetros totales (km)</label>
+              <input id="inputKmCarrera" type="number" step="0.1" min="0.1" class="c-sky fw-bold tabular-nums" />
             </div>
 
             <div>
-              <label for="inputStepCarrera" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">
-                Paso entre PK (metros)
-              </label>
-              <input
-                id="inputStepCarrera"
-                type="number"
-                step="50"
-                min="50"
-                class="w-full bg-track-bg border border-track-border focus:border-amber-400 focus:outline-none rounded-xl px-3 py-2 text-sm font-bold text-emerald-300 tabular-nums"
-              />
+              <label for="inputStepCarrera" class="field-label">Paso base entre PK (metros)</label>
+              <input id="inputStepCarrera" type="number" step="50" min="50" class="c-emerald fw-bold tabular-nums" />
             </div>
           </div>
         </div>
 
-        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5">
-          <div class="bg-track-card border border-track-border rounded-2xl p-3">
-            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Media tiempo</div>
-            <div id="kpiMediaTiempo" class="mt-1 text-base sm:text-lg font-extrabold text-amber-300 tabular-nums">--:--</div>
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-title">Media tiempo</div>
+            <div id="kpiMediaTiempo" class="kpi-value c-amber tabular-nums">--:--</div>
           </div>
 
-          <div class="bg-track-card border border-track-border rounded-2xl p-3">
-            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Media vel</div>
-            <div id="kpiMediaVel" class="mt-1 text-base sm:text-lg font-extrabold text-emerald-400 tabular-nums">0.00 m/s</div>
+          <div class="kpi-card">
+            <div class="kpi-title">Media vel</div>
+            <div id="kpiMediaVel" class="kpi-value c-emerald tabular-nums">0.00 m/s</div>
           </div>
 
-          <div class="bg-track-card border border-track-border rounded-2xl p-3">
-            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Tiempo total est.</div>
-            <div id="kpiTiempoCarrera" class="mt-1 text-base sm:text-lg font-extrabold text-white tabular-nums">--:--</div>
+          <div class="kpi-card">
+            <div class="kpi-title">Tiempo total est.</div>
+            <div id="kpiTiempoCarrera" class="kpi-value c-white tabular-nums">--:--</div>
           </div>
 
-          <div class="bg-track-card border border-track-border rounded-2xl p-3">
-            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">% Carrera</div>
-            <div id="kpiPctCarrera" class="mt-1 text-base sm:text-lg font-extrabold text-sky-400 tabular-nums">0.0%</div>
+          <div class="kpi-card">
+            <div class="kpi-title">% Carrera</div>
+            <div id="kpiPctCarrera" class="kpi-value c-sky tabular-nums">0.0%</div>
           </div>
 
-          <div class="bg-track-card border border-track-border rounded-2xl p-3">
-            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Duración prom.</div>
-            <div id="kpiDuracionProm" class="mt-1 text-base sm:text-lg font-extrabold text-amber-400 tabular-nums">--:--</div>
+          <div class="kpi-card">
+            <div class="kpi-title">Duración prom.</div>
+            <div id="kpiDuracionProm" class="kpi-value c-amber tabular-nums">--:--</div>
           </div>
 
-          <div class="bg-track-card border border-track-border rounded-2xl p-3">
-            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Restante</div>
-            <div id="kpiRestante" class="mt-1 text-base sm:text-lg font-extrabold text-rose-300 tabular-nums">--:--</div>
+          <div class="kpi-card">
+            <div class="kpi-title">Restante</div>
+            <div id="kpiRestante" class="kpi-value c-rose tabular-nums">--:--</div>
           </div>
 
-          <div class="col-span-2 sm:col-span-1 bg-gradient-to-br from-track-card to-track-cardAlt border border-amber-500/40 rounded-2xl p-3">
-            <div class="text-[10px] font-bold uppercase tracking-wider text-amber-300">Llegada est.</div>
-            <div id="kpiHoraLlegada" class="mt-1 text-base sm:text-lg font-extrabold text-emerald-400 tabular-nums">--:--</div>
+          <div class="kpi-card highlight">
+            <div class="kpi-title c-amber">Llegada est.</div>
+            <div id="kpiHoraLlegada" class="kpi-value c-emerald tabular-nums">--:--</div>
           </div>
         </div>
 
-        <div class="bg-track-card border border-track-border rounded-2xl px-4 py-2.5 flex items-center gap-3">
-          <span class="text-xs font-bold text-slate-300 shrink-0 tabular-nums">Progreso</span>
-          <div class="flex-1 h-2.5 rounded-full bg-slate-800 overflow-hidden">
-            <div id="carreraProgressBar" class="h-full bg-gradient-to-r from-amber-500 via-amber-400 to-emerald-400 rounded-full transition-all duration-300" style="width: 0%;"></div>
+        <div class="progress-card">
+          <span class="fw-bold tabular-nums" style="font-size:12px;">Progreso</span>
+          <div class="progress-track">
+            <div id="carreraProgressBar" class="progress-fill"></div>
           </div>
-          <span id="carreraProgressText" class="text-xs font-extrabold text-amber-400 shrink-0 tabular-nums">0.0%</span>
+          <span id="carreraProgressText" class="c-amber fw-extra tabular-nums" style="font-size:12px;">0.0%</span>
         </div>
 
-        <div class="bg-track-card border border-track-border rounded-2xl overflow-hidden">
-          <div class="px-4 py-3 border-b border-track-border flex items-center justify-between">
+        <div class="card-flush">
+          <div class="table-card-head">
             <div>
-              <h2 class="text-sm font-extrabold text-white">Registro de Pasaje por PK</h2>
-              <p class="text-xs text-slate-400">Diferencia (`Dif`), tiempo estimado (`T/est`), tiempo acumulado (`T/A`) y velocidad (`Vel m/s`).</p>
+              <h2 class="section-title" style="font-size:14px;">Registro de Pasaje por PK y Recepción</h2>
+              <p class="section-desc">Podés editar los metros acumulados de cada PK manualmente; al final siempre figura Recepción.</p>
             </div>
-            <span id="pkCountLabel" class="text-xs font-bold text-amber-400 tabular-nums">0 PKs</span>
+            <span id="pkCountLabel" class="c-amber fw-bold tabular-nums" style="font-size:12px;">0 PKs + Recepción</span>
           </div>
 
-          <div class="hidden md:grid md:grid-cols-12 gap-2 px-4 py-2.5 bg-track-cardAlt/80 border-b border-track-border text-[11px] font-bold uppercase tracking-wider text-slate-400">
-            <div class="col-span-1">PK</div>
-            <div class="col-span-2">Distancia</div>
-            <div class="col-span-3">Hora Pasaje</div>
-            <div class="col-span-1 text-right">Dif</div>
-            <div class="col-span-1 text-right">T/est</div>
-            <div class="col-span-2 text-right">T/A</div>
-            <div class="col-span-2 text-right">Vel m/s</div>
+          <div class="pk-desktop-head">
+            <div>Punto</div>
+            <div>Distancia (m / tramo)</div>
+            <div>Hora Pasaje</div>
+            <div class="text-right">Dif</div>
+            <div class="text-right">T/est</div>
+            <div class="text-right">T/A</div>
+            <div class="text-right">Vel m/s</div>
           </div>
 
-          <div id="passRowsContainer" class="divide-y divide-track-border/70"></div>
+          <div id="passRowsContainer"></div>
         </div>
       </section>
 
       <!-- ================================================================= -->
       <!-- VISTA 2: VOLÚMENES                                                -->
       <!-- ================================================================= -->
-      <section id="tab-volumenes" class="tab-panel hidden space-y-4">
-        <div class="bg-track-card border border-track-border rounded-2xl p-4 space-y-4">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-track-border pb-3">
+      <section id="tab-volumenes" class="tab-panel hidden stack-4">
+        <div class="card stack-4">
+          <div class="section-head" style="border-bottom: 1px solid var(--border); padding-bottom: 12px;">
             <div>
-              <h2 class="text-sm sm:text-base font-extrabold text-white">Parámetros de Ducto y Fluido</h2>
-              <p class="text-xs text-slate-400">Alterná entre corrida en líquido o gas; en gas se aplican presión, temperatura (°C) y factor Z.</p>
+              <h2 class="section-title">Parámetros de Ducto y Fluido</h2>
+              <p class="section-desc">Alterná entre corrida en líquido o gas; en gas se aplican presión, temperatura (°C) y factor Z.</p>
             </div>
 
-            <div class="flex items-center gap-2 self-start sm:self-auto">
-              <div role="group" aria-label="Tipo de fluido de la corrida" class="inline-flex rounded-xl bg-track-bg p-1 border border-track-border">
-                <button
-                  id="btnModeLiquid"
-                  type="button"
-                  class="touch-target px-3.5 py-1.5 rounded-lg text-xs font-extrabold transition bg-sky-500/20 text-sky-300 border border-sky-400/50"
-                >
-                  Líquido
-                </button>
-                <button
-                  id="btnModeGas"
-                  type="button"
-                  class="touch-target px-3.5 py-1.5 rounded-lg text-xs font-extrabold transition text-slate-400 hover:text-slate-200 border border-transparent"
-                >
-                  Gas
-                </button>
+            <div class="btn-row">
+              <div role="group" aria-label="Tipo de fluido de la corrida" class="seg-group">
+                <button id="btnModeLiquid" type="button" class="seg-btn active-sky">Líquido</button>
+                <button id="btnModeGas" type="button" class="seg-btn">Gas</button>
               </div>
 
-              <button
-                id="btnResetVolParams"
-                type="button"
-                class="touch-target px-3 py-1.5 rounded-xl bg-track-cardAlt hover:bg-slate-700 border border-track-border text-xs font-bold text-amber-300 transition active:scale-95"
-              >
-                Base
-              </button>
+              <button id="btnResetVolParams" type="button" class="btn btn-xs c-amber">Base</button>
             </div>
           </div>
 
-          <!-- Geometría del ducto y tiempo -->
-          <div class="space-y-2">
-            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">
-              Geometría del Ducto y Tiempo
-            </div>
-            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+          <div class="stack-2">
+            <div class="field-label">Geometría del Ducto y Tiempo</div>
+            <div class="grid-geom">
               <div>
-                <label for="paramInch" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">
-                  Diámetro (")
-                </label>
-                <select id="paramInch" class="w-full bg-track-bg border border-track-border focus:border-amber-400 focus:outline-none rounded-xl px-3 py-2 text-sm font-bold text-amber-300 tabular-nums">
+                <label for="paramInch" class="field-label">Diámetro (")</label>
+                <select id="paramInch" class="c-amber fw-bold tabular-nums">
                   <option value="4">4"</option>
                   <option value="6">6"</option>
                   <option value="8" selected>8"</option>
@@ -418,196 +1386,171 @@
               </div>
 
               <div>
-                <label for="paramODmm" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">
-                  Ø Exterior (mm)
-                </label>
-                <input id="paramODmm" type="number" step="0.005" min="10" class="w-full bg-track-bg border border-track-border focus:border-amber-400 focus:outline-none rounded-xl px-3 py-2 text-sm font-bold text-white tabular-nums" />
+                <label for="paramODmm" class="field-label">Ø Exterior (mm)</label>
+                <input id="paramODmm" type="number" step="0.005" min="10" class="fw-bold tabular-nums" />
               </div>
 
               <div>
-                <label for="paramWallMm" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">
-                  Espesor (mm)
-                </label>
-                <input id="paramWallMm" type="number" step="0.1" min="0.5" class="w-full bg-track-bg border border-track-border focus:border-amber-400 focus:outline-none rounded-xl px-3 py-2 text-sm font-bold text-white tabular-nums" />
+                <label for="paramWallMm" class="field-label">Espesor (mm)</label>
+                <input id="paramWallMm" type="number" step="0.1" min="0.5" class="fw-bold tabular-nums" />
               </div>
 
               <div>
-                <label for="paramCurrentTime" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">
-                  Hora actual
-                </label>
-                <div class="flex items-center gap-1.5">
-                  <input id="paramCurrentTime" type="time" step="1" class="w-full bg-track-bg border border-track-border focus:border-amber-400 focus:outline-none rounded-xl px-2.5 py-2 text-sm font-bold text-amber-300 tabular-nums" />
-                  <button id="btnSyncNowVol" type="button" class="touch-target px-2.5 rounded-xl bg-track-cardAlt border border-track-border text-xs font-bold text-slate-200 hover:bg-slate-700">
-                    Ahora
-                  </button>
+                <label for="paramCurrentTime" class="field-label">Hora actual</label>
+                <div class="input-with-btn">
+                  <input id="paramCurrentTime" type="time" step="1" class="c-amber fw-bold tabular-nums" />
+                  <button id="btnSyncNowVol" type="button" class="btn touch-target" style="padding: 6px 10px; flex-shrink:0;">Ahora</button>
                 </div>
               </div>
 
               <div>
-                <label for="paramErrorKm" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">
-                  Margen error (± km)
-                </label>
-                <input id="paramErrorKm" type="number" step="0.1" min="0" class="w-full bg-track-bg border border-track-border focus:border-amber-400 focus:outline-none rounded-xl px-3 py-2 text-sm font-bold text-amber-300 tabular-nums" />
+                <label for="paramErrorKm" class="field-label">Margen error (± km)</label>
+                <input id="paramErrorKm" type="number" step="0.1" min="0" class="c-amber fw-bold tabular-nums" />
               </div>
             </div>
           </div>
 
-          <!-- Bloque exclusivo de parámetros de LÍQUIDO -->
-          <div id="liquidParamsSection" class="pt-3 border-t border-track-border/80 space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-sky-400">Parámetros de Bombeo (Líquido)</span>
-              <span class="text-[11px] text-slate-400">Corrida impulsada por líquido</span>
+          <div id="liquidParamsSection" class="stack-2" style="padding-top: 12px; border-top: 1px solid var(--border);">
+            <div class="detail-row">
+              <span class="field-label c-sky" style="margin:0;">Parámetros de Bombeo (Líquido)</span>
+              <span class="c-muted" style="font-size:11px;">Corrida impulsada por líquido</span>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="grid-3">
               <div>
-                <label for="paramLiquidM3h" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">
-                  Bombeo líquido (m³/h)
-                </label>
-                <input id="paramLiquidM3h" type="number" step="1" min="0" class="w-full bg-track-bg border border-sky-500/40 focus:border-sky-400 focus:outline-none rounded-xl px-3 py-2 text-sm font-bold text-sky-300 tabular-nums" />
+                <label for="paramLiquidM3h" class="field-label">Bombeo líquido (m³/h)</label>
+                <input id="paramLiquidM3h" type="number" step="1" min="0" class="c-sky fw-bold tabular-nums" style="border-color: rgba(56, 189, 248, 0.45);" />
               </div>
             </div>
           </div>
 
-          <!-- Bloque exclusivo de parámetros de GAS (con Temperatura °C y Factor Z) -->
-          <div id="gasParamsSection" class="hidden pt-3 border-t border-track-border/80 space-y-2">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Parámetros de Flujo (Gas · P, T y Z)</span>
-              <span class="text-[11px] text-slate-400">Base ref.: 1.01325 bar · 15 °C (288.15 K)</span>
+          <div id="gasParamsSection" class="hidden stack-2" style="padding-top: 12px; border-top: 1px solid var(--border);">
+            <div class="detail-row" style="flex-wrap:wrap;">
+              <span class="field-label c-emerald" style="margin:0;">Parámetros de Flujo (Gas · P, T y Z)</span>
+              <span class="c-muted" style="font-size:11px;">Base ref.: 1.01325 bar · 15 °C (288.15 K)</span>
             </div>
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="grid-gas">
               <div>
-                <label for="paramGasDay" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">
-                  Caudal gas (m³/día)
-                </label>
-                <input id="paramGasDay" type="number" step="1000" min="0" class="w-full bg-track-bg border border-emerald-500/40 focus:border-emerald-400 focus:outline-none rounded-xl px-3 py-2 text-sm font-bold text-emerald-300 tabular-nums" />
+                <label for="paramGasDay" class="field-label">Caudal gas (m³/día)</label>
+                <input id="paramGasDay" type="number" step="1000" min="0" class="c-emerald fw-bold tabular-nums" style="border-color: rgba(16, 185, 129, 0.45);" />
               </div>
 
               <div>
-                <label for="paramPressure" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">
-                  Presión op. (bar)
-                </label>
-                <input id="paramPressure" type="number" step="0.5" min="0" class="w-full bg-track-bg border border-emerald-500/40 focus:border-emerald-400 focus:outline-none rounded-xl px-3 py-2 text-sm font-bold text-white tabular-nums" />
+                <label for="paramPressure" class="field-label">Presión op. (bar)</label>
+                <input id="paramPressure" type="number" step="0.5" min="0" class="fw-bold tabular-nums" style="border-color: rgba(16, 185, 129, 0.45);" />
               </div>
 
               <div>
-                <label for="paramGasTempC" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">
-                  Temperatura gas (°C)
-                </label>
-                <input id="paramGasTempC" type="number" step="0.5" min="-60" max="250" class="w-full bg-track-bg border border-emerald-500/40 focus:border-emerald-400 focus:outline-none rounded-xl px-3 py-2 text-sm font-bold text-sky-300 tabular-nums" />
+                <label for="paramGasTempC" class="field-label">Temperatura gas (°C)</label>
+                <input id="paramGasTempC" type="number" step="0.5" min="-60" max="250" class="c-sky fw-bold tabular-nums" style="border-color: rgba(16, 185, 129, 0.45);" />
               </div>
 
               <div>
-                <label for="paramGasZ" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">
-                  Factor compresibilidad Z
-                </label>
-                <input id="paramGasZ" type="number" step="0.01" min="0.2" max="2.0" class="w-full bg-track-bg border border-emerald-500/40 focus:border-emerald-400 focus:outline-none rounded-xl px-3 py-2 text-sm font-bold text-amber-300 tabular-nums" />
+                <label for="paramGasZ" class="field-label">Factor compresibilidad Z</label>
+                <input id="paramGasZ" type="number" step="0.01" min="0.2" max="2.0" class="c-amber fw-bold tabular-nums" style="border-color: rgba(16, 185, 129, 0.45);" />
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Resultados separados según el fluido activo -->
-        <div class="space-y-4">
-          <!-- Tarjeta Líquido -->
-          <div id="liquidResultsCard" class="bg-track-card border border-sky-500/35 rounded-2xl p-4 space-y-3">
-            <div class="flex items-center justify-between">
-              <h3 class="text-sm font-extrabold text-sky-400 uppercase tracking-wider">Cálculo Líquido</h3>
-              <span id="volInnerDiam" class="text-xs font-bold text-slate-300 tabular-nums">Ø int: 0.0000 m</span>
+        <div class="stack-4">
+          <div id="liquidResultsCard" class="card stack-3" style="border-color: rgba(56, 189, 248, 0.38);">
+            <div class="detail-row">
+              <h3 class="section-title c-sky" style="font-size:14px; text-transform:uppercase; letter-spacing:0.04em;">Cálculo Líquido</h3>
+              <span id="volInnerDiam" class="fw-bold tabular-nums" style="font-size:12px; color:#cbd5e1;">Ø int: 0.0000 m</span>
             </div>
 
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-              <div class="bg-track-bg/90 border border-track-border/80 rounded-xl p-3">
-                <div class="text-[11px] text-slate-400">Capacidad Total</div>
-                <div id="resTotalCapM3" class="text-base sm:text-lg font-extrabold text-white tabular-nums mt-0.5">0.00 m³</div>
+            <div class="res-grid-4">
+              <div class="res-box">
+                <div class="res-lbl">Capacidad Total</div>
+                <div id="resTotalCapM3" class="res-val c-white tabular-nums">0.00 m³</div>
               </div>
-              <div class="bg-track-bg/90 border border-track-border/80 rounded-xl p-3">
-                <div class="text-[11px] text-slate-400">Capacidad por km</div>
-                <div id="resCapPerKm" class="text-base sm:text-lg font-extrabold text-sky-300 tabular-nums mt-0.5">0.00 m³/km</div>
+              <div class="res-box">
+                <div class="res-lbl">Capacidad por km</div>
+                <div id="resCapPerKm" class="res-val c-sky tabular-nums">0.00 m³/km</div>
               </div>
-              <div class="bg-track-bg/90 border border-track-border/80 rounded-xl p-3">
-                <div class="text-[11px] text-slate-400">Horas Transcurridas</div>
-                <div id="resElapsedHours" class="text-base sm:text-lg font-extrabold text-amber-300 tabular-nums mt-0.5">0.00 h</div>
+              <div class="res-box">
+                <div class="res-lbl">Horas Transcurridas</div>
+                <div id="resElapsedHours" class="res-val c-amber tabular-nums">0.00 h</div>
               </div>
-              <div class="bg-track-bg/90 border border-track-border/80 rounded-xl p-3">
-                <div class="text-[11px] text-slate-400">Volumen Transportado</div>
-                <div id="resTransportedM3" class="text-base sm:text-lg font-extrabold text-emerald-400 tabular-nums mt-0.5">0.00 m³</div>
+              <div class="res-box">
+                <div class="res-lbl">Volumen Transportado</div>
+                <div id="resTransportedM3" class="res-val c-emerald tabular-nums">0.00 m³</div>
               </div>
             </div>
 
-            <div class="bg-track-cardAlt border border-amber-500/30 rounded-xl p-3 space-y-1.5 text-xs">
-              <div class="flex items-center justify-between">
-                <span class="text-slate-300 font-semibold">Posición aprox. scraper:</span>
-                <span id="resApproxKm" class="text-sm font-extrabold text-amber-400 tabular-nums">0.00 km</span>
+            <div class="detail-panel" style="border: 1px solid rgba(245, 158, 11, 0.3);">
+              <div class="detail-row">
+                <span class="fw-bold" style="color:#cbd5e1;">Posición aprox. scraper:</span>
+                <span id="resApproxKm" class="c-amber fw-extra tabular-nums" style="font-size:14px;">0.00 km</span>
               </div>
-              <div class="flex items-center justify-between">
-                <span class="text-slate-400">Rango con margen (± km):</span>
-                <span id="resErrorRangeKm" class="font-bold text-slate-200 tabular-nums">0.00 km – 0.00 km</span>
+              <div class="detail-row">
+                <span class="c-muted">Rango con margen (± km):</span>
+                <span id="resErrorRangeKm" class="fw-bold tabular-nums">0.00 km – 0.00 km</span>
               </div>
-              <div class="flex items-center justify-between pt-1 border-t border-track-border/70">
-                <span class="text-slate-400">Horas de bombeo línea:</span>
-                <span id="resPumpHours" class="font-bold text-amber-300 tabular-nums">0.00 h</span>
+              <div class="detail-row divider">
+                <span class="c-muted">Horas de bombeo línea:</span>
+                <span id="resPumpHours" class="c-amber fw-bold tabular-nums">0.00 h</span>
               </div>
-              <div class="flex items-center justify-between">
-                <span class="text-slate-400">Vel. hidráulica (km/h · m/s):</span>
-                <span id="resHydMetrics" class="font-bold text-sky-300 tabular-nums">0.00 km/h · 0.00 m/s</span>
+              <div class="detail-row">
+                <span class="c-muted">Vel. hidráulica (km/h · m/s):</span>
+                <span id="resHydMetrics" class="c-sky fw-bold tabular-nums">0.00 km/h · 0.00 m/s</span>
               </div>
             </div>
           </div>
 
-          <!-- Tarjeta Gas -->
-          <div id="gasResultsCard" class="hidden bg-track-card border border-emerald-500/35 rounded-2xl p-4 space-y-3">
-            <div class="flex items-center justify-between">
-              <h3 class="text-sm font-extrabold text-emerald-400 uppercase tracking-wider">Cálculo Gas (P · T · Z)</h3>
-              <div class="flex items-center gap-2 text-xs font-bold tabular-nums">
-                <span id="volInnerDiamGas" class="text-slate-300">Ø int: 0.0000 m</span>
-                <span class="text-slate-600">·</span>
-                <span id="resGasM3hBadge" class="text-emerald-300">0 m³/h</span>
+          <div id="gasResultsCard" class="hidden card stack-3" style="border-color: rgba(16, 185, 129, 0.38);">
+            <div class="detail-row">
+              <h3 class="section-title c-emerald" style="font-size:14px; text-transform:uppercase; letter-spacing:0.04em;">Cálculo Gas (P · T · Z)</h3>
+              <div class="tabular-nums fw-bold" style="font-size:12px;">
+                <span id="volInnerDiamGas" style="color:#cbd5e1;">Ø int: 0.0000 m</span>
+                <span class="c-muted"> · </span>
+                <span id="resGasM3hBadge" class="c-emerald">0 m³/h</span>
               </div>
             </div>
 
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-              <div class="bg-track-bg/90 border border-track-border/80 rounded-xl p-3">
-                <div class="text-[11px] text-slate-400">Caudal Horario</div>
-                <div id="resGasM3h" class="text-base sm:text-lg font-extrabold text-white tabular-nums mt-0.5">0.0 m³/h</div>
+            <div class="res-grid-4">
+              <div class="res-box">
+                <div class="res-lbl">Caudal Horario</div>
+                <div id="resGasM3h" class="res-val c-white tabular-nums">0.0 m³/h</div>
               </div>
-              <div class="bg-track-bg/90 border border-track-border/80 rounded-xl p-3">
-                <div class="text-[11px] text-slate-400">Vel. real (P, T, Z)</div>
-                <div id="resGasRealVelMs" class="text-base sm:text-lg font-extrabold text-emerald-400 tabular-nums mt-0.5">0.00 m/s</div>
+              <div class="res-box">
+                <div class="res-lbl">Vel. real (P, T, Z)</div>
+                <div id="resGasRealVelMs" class="res-val c-emerald tabular-nums">0.00 m/s</div>
               </div>
-              <div class="bg-track-bg/90 border border-track-border/80 rounded-xl p-3">
-                <div class="text-[11px] text-slate-400">Vol. real acum. (P, T, Z)</div>
-                <div id="resGasPressAdjM3" class="text-base sm:text-lg font-extrabold text-sky-300 tabular-nums mt-0.5">0 m³</div>
+              <div class="res-box">
+                <div class="res-lbl">Vol. real acum. (P, T, Z)</div>
+                <div id="resGasPressAdjM3" class="res-val c-sky tabular-nums">0 m³</div>
               </div>
-              <div class="bg-track-bg/90 border border-track-border/80 rounded-xl p-3">
-                <div class="text-[11px] text-slate-400">Tiempo Recorrido (P, T, Z)</div>
-                <div id="resGasPumpTime" class="text-base sm:text-lg font-extrabold text-amber-400 tabular-nums mt-0.5">--:--</div>
+              <div class="res-box">
+                <div class="res-lbl">Tiempo Recorrido (P, T, Z)</div>
+                <div id="resGasPumpTime" class="res-val c-amber tabular-nums">--:--</div>
               </div>
             </div>
 
-            <div class="bg-track-cardAlt border border-emerald-500/25 rounded-xl p-3 space-y-1.5 text-xs">
-              <div class="flex items-center justify-between">
-                <span class="text-slate-300 font-semibold">Vel. superficial (caudal ing.):</span>
-                <span id="resGasVelMs" class="text-sm font-extrabold text-emerald-300 tabular-nums">0.00 m/s</span>
+            <div class="detail-panel" style="border: 1px solid rgba(16, 185, 129, 0.28);">
+              <div class="detail-row">
+                <span class="fw-bold" style="color:#cbd5e1;">Vel. superficial (caudal ing.):</span>
+                <span id="resGasVelMs" class="c-emerald fw-extra tabular-nums" style="font-size:14px;">0.00 m/s</span>
               </div>
-              <div class="flex items-center justify-between">
-                <span class="text-slate-300 font-semibold">Posición aprox. (flujo P, T, Z):</span>
-                <span id="resGasApproxKm" class="font-bold text-amber-400 tabular-nums">0.00 km</span>
+              <div class="detail-row">
+                <span class="fw-bold" style="color:#cbd5e1;">Posición aprox. (flujo P, T, Z):</span>
+                <span id="resGasApproxKm" class="c-amber fw-bold tabular-nums">0.00 km</span>
               </div>
-              <div class="flex items-center justify-between">
-                <span class="text-slate-400">Rango con margen (± km):</span>
-                <span id="resGasErrorRangeKm" class="font-bold text-slate-200 tabular-nums">0.00 km – 0.00 km</span>
+              <div class="detail-row">
+                <span class="c-muted">Rango con margen (± km):</span>
+                <span id="resGasErrorRangeKm" class="fw-bold tabular-nums">0.00 km – 0.00 km</span>
               </div>
-              <div class="flex items-center justify-between pt-1 border-t border-track-border/70">
-                <span class="text-slate-300 font-semibold">Volumen gas acumulado (ing.):</span>
-                <span id="resGasTranspM3" class="font-bold text-white tabular-nums">0 m³</span>
+              <div class="detail-row divider">
+                <span class="fw-bold" style="color:#cbd5e1;">Volumen gas acumulado (ing.):</span>
+                <span id="resGasTranspM3" class="c-white fw-bold tabular-nums">0 m³</span>
               </div>
-              <div class="flex items-center justify-between">
-                <span class="text-slate-400">Área interna del ducto:</span>
-                <span id="resInnerAreaM2" class="font-bold text-slate-200 tabular-nums">0.0000 m²</span>
+              <div class="detail-row">
+                <span class="c-muted">Área interna del ducto:</span>
+                <span id="resInnerAreaM2" class="fw-bold tabular-nums">0.0000 m²</span>
               </div>
-              <div class="flex items-center justify-between">
-                <span class="text-slate-400">Condiciones P · T · Z:</span>
-                <span id="resPressureEcho" class="font-bold text-emerald-300 tabular-nums">84 bar · 20.0 °C · Z=0.90</span>
+              <div class="detail-row">
+                <span class="c-muted">Condiciones P · T · Z:</span>
+                <span id="resPressureEcho" class="c-emerald fw-bold tabular-nums">84 bar · 20.0 °C · Z=0.90</span>
               </div>
             </div>
           </div>
@@ -617,82 +1560,67 @@
       <!-- ================================================================= -->
       <!-- VISTA 3: GRÁFICO                                                  -->
       <!-- ================================================================= -->
-      <section id="tab-grafico" class="tab-panel hidden space-y-4">
-        <div class="bg-track-card border border-track-border rounded-2xl p-4 space-y-4">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-track-border pb-3">
+      <section id="tab-grafico" class="tab-panel hidden stack-4">
+        <div class="card stack-4">
+          <div class="section-head" style="border-bottom: 1px solid var(--border); padding-bottom: 12px;">
             <div>
-              <h2 class="text-sm sm:text-base font-extrabold text-white">
-                Progresión Punto a Punto de Velocidad (m/s)
-              </h2>
-              <p class="text-xs text-slate-400">
-                Tocá o hacé clic en cada punto para ver velocidad, `Δ m/s` y variación `%`.
-              </p>
+              <h2 class="section-title">Progresión Punto a Punto de Velocidad (m/s)</h2>
+              <p class="section-desc">Tocá cada punto para ver velocidad, `Δ m/s` y variación `%` (incluye Recepción).</p>
             </div>
 
-            <div class="flex flex-wrap items-center gap-2">
-              <button
-                id="btnToggleAvgLine"
-                type="button"
-                class="px-3 py-1.5 rounded-xl text-xs font-bold border border-amber-500/60 bg-amber-500/20 text-amber-300 transition"
-              >
-                Vel. Promedio
-              </button>
-              <button
-                id="btnToggleHydLine"
-                type="button"
-                class="px-3 py-1.5 rounded-xl text-xs font-bold border border-sky-500/60 bg-sky-500/20 text-sky-300 transition"
-              >
-                Ref. Líquido
-              </button>
+            <div class="btn-row">
+              <button id="btnToggleAvgLine" type="button" class="btn btn-amber-soft btn-xs">Vel. Promedio</button>
+              <button id="btnToggleHydLine" type="button" class="btn btn-sky-soft btn-xs">Ref. Líquido</button>
             </div>
           </div>
 
-          <div id="chartPointInspector" class="bg-track-cardAlt border border-amber-500/35 rounded-2xl p-3.5 grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div id="chartPointInspector" class="inspector-grid">
             <div>
-              <div class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Tramo</div>
-              <div id="inspSegmentLabel" class="text-sm sm:text-base font-extrabold text-white mt-0.5 tabular-nums">—</div>
+              <div class="kpi-title">Tramo</div>
+              <div id="inspSegmentLabel" class="kpi-value c-white tabular-nums">—</div>
             </div>
             <div>
-              <div class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Velocidad</div>
-              <div id="inspVelValue" class="text-sm sm:text-base font-extrabold text-amber-400 mt-0.5 tabular-nums">0.00 m/s</div>
+              <div class="kpi-title">Velocidad</div>
+              <div id="inspVelValue" class="kpi-value c-amber tabular-nums">0.00 m/s</div>
             </div>
             <div>
-              <div class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Variación (Δ m/s)</div>
-              <div id="inspDeltaMs" class="text-sm sm:text-base font-extrabold text-emerald-400 mt-0.5 tabular-nums">—</div>
+              <div class="kpi-title">Variación (Δ m/s)</div>
+              <div id="inspDeltaMs" class="kpi-value c-emerald tabular-nums">—</div>
             </div>
             <div>
-              <div class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Variación (%)</div>
-              <div id="inspDeltaPct" class="text-sm sm:text-base font-extrabold text-sky-300 mt-0.5 tabular-nums">—</div>
+              <div class="kpi-title">Variación (%)</div>
+              <div id="inspDeltaPct" class="kpi-value c-sky tabular-nums">—</div>
             </div>
           </div>
 
-          <div class="w-full bg-track-bg border border-track-border/90 rounded-2xl p-2 sm:p-3 overflow-hidden">
+          <div class="svg-box">
             <svg
               id="velocityChartSvg"
               viewBox="0 0 680 310"
-              class="w-full h-64 sm:h-72 select-none touch-manipulation"
+              class="chart-svg"
               role="img"
               aria-label="Gráfico interactivo de velocidad en metros por segundo punto a punto"
             ></svg>
           </div>
 
-          <div class="border border-track-border rounded-2xl overflow-hidden">
-            <div class="px-3.5 py-2.5 bg-track-cardAlt/80 border-b border-track-border flex items-center justify-between">
-              <span class="text-xs font-extrabold uppercase tracking-wider text-slate-300">Tramos Registrados</span>
-              <span id="chartPointCount" class="text-xs font-bold text-amber-400 tabular-nums">0 puntos</span>
+          <div class="card-flush">
+            <div class="table-card-head" style="background: rgba(23, 32, 51, 0.8);">
+              <span class="field-label" style="margin:0; color:#cbd5e1;">Tramos Registrados</span>
+              <span id="chartPointCount" class="c-amber fw-bold tabular-nums" style="font-size:12px;">0 puntos</span>
             </div>
-            <div class="overflow-x-auto">
-              <table class="w-full text-left border-collapse text-xs tabular-nums">
+            <div class="data-table-wrap">
+              <table class="data-table tabular-nums">
                 <thead>
-                  <tr class="border-b border-track-border text-[11px] uppercase text-slate-400 bg-track-bg/60">
-                    <th class="py-2 px-3">Tramo</th>
-                    <th class="py-2 px-3 text-right">Dif</th>
-                    <th class="py-2 px-3 text-right">Vel (m/s)</th>
-                    <th class="py-2 px-3 text-right">Δ m/s</th>
-                    <th class="py-2 px-3 text-right">Var. %</th>
+                  <tr>
+                    <th>Tramo</th>
+                    <th class="text-right">Dist.</th>
+                    <th class="text-right">Dif</th>
+                    <th class="text-right">Vel (m/s)</th>
+                    <th class="text-right">Δ m/s</th>
+                    <th class="text-right">Var. %</th>
                   </tr>
                 </thead>
-                <tbody id="chartPointTableBody" class="divide-y divide-track-border/60"></tbody>
+                <tbody id="chartPointTableBody"></tbody>
               </table>
             </div>
           </div>
@@ -702,133 +1630,90 @@
       <!-- ================================================================= -->
       <!-- VISTA 4: HISTORIAL                                                -->
       <!-- ================================================================= -->
-      <section id="tab-historial" class="tab-panel hidden space-y-4">
-        <div class="bg-track-card border border-track-border rounded-2xl p-4 space-y-3">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+      <section id="tab-historial" class="tab-panel hidden stack-4">
+        <div class="card stack-3">
+          <div class="section-head">
             <div>
-              <h2 class="text-sm sm:text-base font-extrabold text-white">Historial y Exportación</h2>
-              <p class="text-xs text-slate-400">Guardá corridas, cargalas o borralas, reiniciá la corrida y exportá resumen, CSV o JSON.</p>
+              <h2 class="section-title">Historial y Exportación</h2>
+              <p class="section-desc">Guardá corridas, cargalas o borralas, reiniciá la corrida y exportá resumen, CSV o JSON offline.</p>
             </div>
-            <span id="storageModeBadge" class="self-start sm:self-auto text-[11px] font-bold px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-              Almacenamiento local
-            </span>
+            <span id="storageModeBadge" class="badge-chip btn-emerald-soft">Almacenamiento local</span>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <div class="grid-3">
             <div>
               <label for="inputRunName" class="sr-only">Nombre de la corrida</label>
-              <input
-                id="inputRunName"
-                type="text"
-                placeholder="Nombre de la corrida (opcional)"
-                class="w-full bg-track-bg border border-track-border focus:border-amber-400 focus:outline-none rounded-xl px-3 py-2 text-sm text-white"
-              />
+              <input id="inputRunName" type="text" placeholder="Nombre de la corrida (opcional)" />
             </div>
-            <button
-              id="btnSaveRunToHistory"
-              type="button"
-              class="touch-target w-full rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs sm:text-sm px-4 py-2 transition active:scale-95"
-            >
+            <button id="btnSaveRunToHistory" type="button" class="btn btn-primary touch-target">
               Guardar corrida
             </button>
-            <button
-              id="btnResetAllDefaults"
-              type="button"
-              class="touch-target w-full rounded-xl bg-track-cardAlt hover:bg-rose-500/20 border border-track-border hover:border-rose-500/40 text-slate-200 hover:text-rose-200 font-bold text-xs sm:text-sm px-4 py-2 transition active:scale-95"
-            >
+            <button id="btnResetAllDefaults" type="button" class="btn btn-danger touch-target">
               Reiniciar corrida
             </button>
           </div>
 
-          <div class="flex flex-wrap gap-2 pt-1">
-            <button
-              id="btnCopySummary"
-              type="button"
-              class="touch-target flex-1 sm:flex-initial px-3.5 py-2 rounded-xl bg-track-cardAlt hover:bg-slate-700 border border-track-border text-xs font-bold text-amber-300 transition active:scale-95"
-            >
+          <div class="btn-row">
+            <button id="btnCopySummary" type="button" class="btn touch-target c-amber" style="flex:1;">
               Copiar resumen / WhatsApp
             </button>
-            <button
-              id="btnExportCsv"
-              type="button"
-              class="touch-target flex-1 sm:flex-initial px-3.5 py-2 rounded-xl bg-track-cardAlt hover:bg-slate-700 border border-track-border text-xs font-bold text-emerald-300 transition active:scale-95"
-            >
+            <button id="btnExportCsv" type="button" class="btn touch-target c-emerald" style="flex:1;">
               Exportar CSV
             </button>
-            <button
-              id="btnExportJson"
-              type="button"
-              class="touch-target flex-1 sm:flex-initial px-3.5 py-2 rounded-xl bg-track-cardAlt hover:bg-slate-700 border border-track-border text-xs font-bold text-sky-300 transition active:scale-95"
-            >
+            <button id="btnExportJson" type="button" class="btn touch-target c-sky" style="flex:1;">
               Exportar JSON
             </button>
           </div>
         </div>
 
-        <div class="bg-track-card border border-track-border rounded-2xl p-4 space-y-3">
-          <div class="flex items-center justify-between">
-            <h3 class="text-sm font-extrabold text-white">Corridas Guardadas</h3>
-            <span id="savedRunsCount" class="text-xs font-bold text-slate-400 tabular-nums">0 corridas</span>
+        <div class="card stack-3">
+          <div class="detail-row">
+            <h3 class="section-title" style="font-size:14px;">Corridas Guardadas</h3>
+            <span id="savedRunsCount" class="c-muted fw-bold tabular-nums" style="font-size:12px;">0 corridas</span>
           </div>
-          <div id="savedRunsList" class="space-y-2.5"></div>
+          <div id="savedRunsList" class="stack-2"></div>
         </div>
 
-        <div class="bg-track-card border border-track-border rounded-2xl p-4 space-y-2">
-          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Vista Previa de Resumen</h3>
-          <pre id="reportPreviewText" class="bg-track-bg border border-track-border rounded-xl p-3 text-xs text-slate-200 overflow-x-auto whitespace-pre-wrap tabular-nums leading-relaxed"></pre>
+        <div class="card stack-2">
+          <h3 class="field-label" style="margin:0;">Vista Previa de Resumen</h3>
+          <pre id="reportPreviewText" class="preview-pre tabular-nums"></pre>
         </div>
       </section>
     </main>
 
-    <nav aria-label="Navegación principal" class="bottom-nav fixed bottom-0 inset-x-0 z-40 bg-track-card/95 backdrop-blur-md border-t border-track-border">
-      <div class="max-w-5xl mx-auto grid grid-cols-4 gap-1 px-2 pt-1.5">
-        <button
-          type="button"
-          data-tab="carrera"
-          class="nav-tab-btn touch-target flex flex-col items-center justify-center rounded-xl py-1.5 text-amber-400 bg-amber-500/12 font-bold transition"
-        >
-          <svg class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <nav aria-label="Navegación principal" class="bottom-nav">
+      <div class="bottom-nav-inner">
+        <button type="button" data-tab="carrera" class="nav-tab-btn touch-target active">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="9" />
             <path d="M12 7v5l3 2" />
           </svg>
-          <span class="text-[11px] leading-tight">Carrera</span>
+          <span>Carrera</span>
         </button>
 
-        <button
-          type="button"
-          data-tab="volumenes"
-          class="nav-tab-btn touch-target flex flex-col items-center justify-center rounded-xl py-1.5 text-slate-400 hover:text-slate-200 font-semibold transition"
-        >
-          <svg class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <button type="button" data-tab="volumenes" class="nav-tab-btn touch-target">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 3v18" />
             <path d="M5 8h14" />
             <rect x="6" y="11" width="12" height="7" rx="2" />
           </svg>
-          <span class="text-[11px] leading-tight">Volúmenes</span>
+          <span>Volúmenes</span>
         </button>
 
-        <button
-          type="button"
-          data-tab="grafico"
-          class="nav-tab-btn touch-target flex flex-col items-center justify-center rounded-xl py-1.5 text-slate-400 hover:text-slate-200 font-semibold transition"
-        >
-          <svg class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <button type="button" data-tab="grafico" class="nav-tab-btn touch-target">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M3 3v18h18" />
             <path d="m7 14 4-4 3 3 6-6" />
           </svg>
-          <span class="text-[11px] leading-tight">Gráfico</span>
+          <span>Gráfico</span>
         </button>
 
-        <button
-          type="button"
-          data-tab="historial"
-          class="nav-tab-btn touch-target flex flex-col items-center justify-center rounded-xl py-1.5 text-slate-400 hover:text-slate-200 font-semibold transition"
-        >
-          <svg class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <button type="button" data-tab="historial" class="nav-tab-btn touch-target">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 8v4l3 3" />
             <path d="M3.05 11a9 9 0 1 1 .5 4m-.5 5v-5h5" />
           </svg>
-          <span class="text-[11px] leading-tight">Historial</span>
+          <span>Historial</span>
         </button>
       </div>
     </nav>
@@ -874,7 +1759,7 @@
         'Personalizado / Otro',
       ];
 
-      const STORAGE_KEY_STATE = 'scraper_track_fran_salou_state_v1';
+      const STORAGE_KEY_STATE = 'scraper_track_fran_salou_state_v2';
       const STORAGE_KEY_HISTORY = 'scraper_track_fran_salou_history_v1';
 
       const memoryStore = new Map();
@@ -929,6 +1814,8 @@
             3: '08:19',
             4: '08:52',
           },
+          pkDistances: {}, // Distancias acumuladas personalizadas por PK (en metros)
+          receptionTime: '',
           chartShowAvg: true,
           chartShowHyd: true,
           selectedSegmentIndex: null,
@@ -960,24 +1847,15 @@
           if (!banner || !inner || !msgEl) return;
 
           msgEl.textContent = String(message || '');
-          inner.className =
-            'rounded-xl px-4 py-2.5 text-xs sm:text-sm font-semibold shadow-xl border backdrop-blur-md flex items-center justify-between gap-2 ' +
-            (tone === 'success'
-              ? 'bg-emerald-950/90 border-emerald-500/50 text-emerald-200'
-              : tone === 'warn'
-              ? 'bg-amber-950/90 border-amber-500/50 text-amber-200'
-              : 'bg-track-cardAlt/95 border-sky-500/40 text-sky-100');
-
-          banner.classList.remove('opacity-0', '-translate-y-2');
-          banner.classList.add('opacity-100', 'translate-y-0');
+          inner.className = 'toast-inner' + (tone === 'success' ? ' success' : tone === 'warn' ? ' warn' : '');
+          banner.classList.add('show');
 
           if (toastTimer) clearTimeout(toastTimer);
           toastTimer = setTimeout(() => {
-            banner.classList.remove('opacity-100', 'translate-y-0');
-            banner.classList.add('opacity-0', '-translate-y-2');
+            banner.classList.remove('show');
           }, 2200);
         } catch (_err) {
-          // Ignorar errores visuales
+          // Ignorar
         }
       }
 
@@ -1047,17 +1925,25 @@
         try {
           const kmTotal = Math.max(0.1, Number(appState.kmTotal) || 15.6);
           const stepMeters = Math.max(1, Number(appState.stepMeters) || 1000);
-          const totalMeters = kmTotal * 1000;
-          const totalPkCount = Math.max(1, Math.ceil(totalMeters / stepMeters));
+          const totalMeters = Math.round(kmTotal * 1000);
+
+          // Cantidad de PKs intermedios antes del punto final de Recepción
+          const rawCeil = Math.ceil(totalMeters / stepMeters);
+          const intermediatePkCount = Math.max(1, rawCeil * stepMeters === totalMeters ? rawCeil - 1 : rawCeil - 1);
+          const actualPkCount = totalMeters <= stepMeters ? 1 : intermediatePkCount;
 
           const launchSec = parseTimeToSeconds(appState.launchTime);
           const rows = [];
 
+          // Fila 0: Lanzamiento
           rows.push({
+            rowType: 'launch',
             pk: 0,
             label: 'Lanz',
             distanceM: 0,
+            segDistM: 0,
             distanceKm: 0,
+            isCustomDist: false,
             timeStr: appState.launchTime || '',
             timeSec: launchSec,
             difSec: null,
@@ -1067,8 +1953,51 @@
             isRegistered: launchSec !== null,
           });
 
+          // Construir lista de puntos: PK 1 .. actualPkCount + Recepción final
+          const checkpoints = [];
+          let runningDistM = 0;
+
+          for (let pk = 1; pk <= actualPkCount; pk++) {
+            const defaultDistM = Math.min(totalMeters, pk * stepMeters);
+            const hasCustom =
+              appState.pkDistances &&
+              appState.pkDistances[pk] !== undefined &&
+              Number.isFinite(Number(appState.pkDistances[pk])) &&
+              Number(appState.pkDistances[pk]) > 0;
+
+            let distM = hasCustom ? Number(appState.pkDistances[pk]) : defaultDistM;
+            distM = Math.min(totalMeters, Math.max(runningDistM + 1, distM));
+            const segDistM = Math.max(1, distM - runningDistM);
+            runningDistM = distM;
+
+            checkpoints.push({
+              rowType: 'pk',
+              pk,
+              label: `PK ${pk}`,
+              shortLabel: `PK${pk}`,
+              distanceM: distM,
+              segDistM,
+              isCustomDist: hasCustom,
+              timeStr: appState.pkTimes && appState.pkTimes[pk] ? appState.pkTimes[pk] : '',
+            });
+          }
+
+          // Punto final obligatorio: Recepción en totalMeters
+          const recSegDistM = Math.max(1, totalMeters - runningDistM);
+          checkpoints.push({
+            rowType: 'reception',
+            pk: actualPkCount + 1,
+            label: 'Recepción',
+            shortLabel: 'Recep.',
+            distanceM: totalMeters,
+            segDistM: recSegDistM,
+            isCustomDist: false,
+            timeStr: appState.receptionTime || '',
+          });
+
           let prevSec = launchSec;
-          let lastPk = 0;
+          let lastRegisteredLabel = 'Lanz';
+          let lastRegisteredDistM = 0;
           let lastTimeSec = launchSec;
           let cumElapsedSec = 0;
 
@@ -1076,54 +2005,53 @@
           const velSamples = [];
           const segments = [];
 
-          for (let pk = 1; pk <= totalPkCount; pk++) {
-            const prevDistM = (pk - 1) * stepMeters;
-            const distM = Math.min(totalMeters, pk * stepMeters);
-            const segDistM = Math.max(1, distM - prevDistM);
-            const distKm = distM / 1000;
-
-            const rawTime = appState.pkTimes && appState.pkTimes[pk] ? appState.pkTimes[pk] : '';
-            const timeSec = parseTimeToSeconds(rawTime);
+          for (let i = 0; i < checkpoints.length; i++) {
+            const cp = checkpoints[i];
+            const distKm = cp.distanceM / 1000;
+            const timeSec = parseTimeToSeconds(cp.timeStr);
 
             let difSec = null;
             let velMs = null;
 
             if (timeSec !== null && prevSec !== null) {
               const d = diffSecondsMidnightSafe(prevSec, timeSec);
+              const spanDistM = Math.max(1, cp.distanceM - lastRegisteredDistM);
               if (d !== null && d > 0) {
                 difSec = d;
                 cumElapsedSec += d;
-                velMs = segDistM / d;
+                velMs = spanDistM / d;
                 difSamples.push(d);
                 velSamples.push(velMs);
 
-                const fromLabel = lastPk === 0 ? 'Lanz' : `PK ${lastPk}`;
-                const toLabel = `PK ${pk}`;
                 segments.push({
                   index: segments.length,
-                  fromPk: lastPk,
-                  toPk: pk,
-                  label: `${fromLabel} → ${toLabel}`,
-                  shortLabel: `PK${pk}`,
+                  label: `${lastRegisteredLabel} → ${cp.label}`,
+                  shortLabel: cp.shortLabel,
+                  spanDistM,
                   difSec: d,
                   velMs,
                 });
               }
               prevSec = timeSec;
-              lastPk = pk;
+              lastRegisteredLabel = cp.label;
+              lastRegisteredDistM = cp.distanceM;
               lastTimeSec = timeSec;
             } else if (timeSec !== null) {
               prevSec = timeSec;
-              lastPk = pk;
+              lastRegisteredLabel = cp.label;
+              lastRegisteredDistM = cp.distanceM;
               lastTimeSec = timeSec;
             }
 
             rows.push({
-              pk,
-              label: `PK ${pk}`,
-              distanceM: distM,
+              rowType: cp.rowType,
+              pk: cp.pk,
+              label: cp.label,
+              distanceM: cp.distanceM,
+              segDistM: cp.segDistM,
               distanceKm: distKm,
-              timeStr: rawTime,
+              isCustomDist: cp.isCustomDist,
+              timeStr: cp.timeStr,
               timeSec,
               difSec,
               tEstSec: null,
@@ -1139,21 +2067,31 @@
             velSamples.length > 0 ? velSamples.reduce((a, b) => a + b, 0) / velSamples.length : null;
 
           for (let i = 1; i < rows.length; i++) {
-            if (!rows[i].isRegistered && avgDifSec !== null) {
-              rows[i].tEstSec = avgDifSec;
+            if (!rows[i].isRegistered) {
+              if (avgVelMs !== null && avgVelMs > 0) {
+                rows[i].tEstSec = rows[i].segDistM / avgVelMs;
+              } else if (avgDifSec !== null) {
+                rows[i].tEstSec = avgDifSec;
+              }
             }
           }
 
-          const completedMeters = Math.min(totalMeters, lastPk * stepMeters);
+          const completedMeters = Math.min(totalMeters, lastRegisteredDistM);
           const pctCarrera = totalMeters > 0 ? Math.min(100, Math.max(0, (completedMeters / totalMeters) * 100)) : 0;
 
           const avgPkDurationSec = avgDifSec !== null ? avgDifSec : null;
-          const totalStepsEquivalent = totalMeters / stepMeters;
-          const tiempoCarreraSec = avgDifSec !== null ? avgDifSec * totalStepsEquivalent : null;
+          const tiempoCarreraSec =
+            avgVelMs !== null && avgVelMs > 0
+              ? totalMeters / avgVelMs
+              : avgDifSec !== null
+              ? (totalMeters / stepMeters) * avgDifSec
+              : null;
 
           const remainingMeters = Math.max(0, totalMeters - completedMeters);
           const remainingSec =
-            avgVelMs !== null && avgVelMs > 0
+            remainingMeters === 0
+              ? 0
+              : avgVelMs !== null && avgVelMs > 0
               ? remainingMeters / avgVelMs
               : avgDifSec !== null
               ? (remainingMeters / stepMeters) * avgDifSec
@@ -1193,8 +2131,6 @@
           const avgKmh = capPerKm > 0 ? liquidM3h / capPerKm : 0;
           const hydVelMs = avgKmh / 3.6;
 
-          // Cálculo de gas con Presión (bar), Temperatura (°C) y Factor de compresibilidad Z
-          // Condiciones base de referencia: P_base = 1.01325 bar, T_base = 15 °C (288.15 K)
           const P_BASE = 1.01325;
           const T_BASE_K = 288.15;
 
@@ -1205,8 +2141,6 @@
 
           const absPressureBar = pressure + P_BASE;
           const tempK = Math.max(50, gasTempC + 273.15);
-
-          // Factor de conversión de caudal base a condiciones reales en línea (P, T, Z)
           const realLineFactor = (P_BASE / absPressureBar) * (tempK / T_BASE_K) * gasZ;
 
           const gasM3h = gasDay / 24;
@@ -1223,11 +2157,15 @@
           const gasMinKm = Math.max(0, gasApproxKm - errorKm);
           const gasMaxKm = Math.min(kmTotal, gasApproxKm + errorKm);
 
+          const hasAnyCustomDist =
+            appState.pkDistances && Object.keys(appState.pkDistances).length > 0;
+
           return {
             kmTotal,
             stepMeters,
             totalMeters,
-            totalPkCount,
+            actualPkCount,
+            hasAnyCustomDist,
             rows,
             segments,
             avgDifSec,
@@ -1271,7 +2209,8 @@
             kmTotal: 15.6,
             stepMeters: 1000,
             totalMeters: 15600,
-            totalPkCount: 16,
+            actualPkCount: 15,
+            hasAnyCustomDist: false,
             rows: [],
             segments: [],
             avgDifSec: null,
@@ -1325,12 +2264,7 @@
           });
 
           document.querySelectorAll('.nav-tab-btn').forEach((btn) => {
-            const active = btn.dataset.tab === target;
-            btn.classList.toggle('text-amber-400', active);
-            btn.classList.toggle('bg-amber-500/12', active);
-            btn.classList.toggle('font-bold', active);
-            btn.classList.toggle('text-slate-400', !active);
-            btn.classList.toggle('font-semibold', !active);
+            btn.classList.toggle('active', btn.dataset.tab === target);
           });
 
           const m = computeMetrics();
@@ -1340,7 +2274,7 @@
             renderHistoryView(m);
           }
         } catch (_err) {
-          // Evitar bloqueo ante errores de navegación
+          // Evitar bloqueo
         }
       }
 
@@ -1381,6 +2315,11 @@
             stepEl.value = appState.stepMeters;
           }
 
+          const btnResetCustomDist = document.getElementById('btnResetCustomDist');
+          if (btnResetCustomDist) {
+            btnResetCustomDist.classList.toggle('hidden', !m.hasAnyCustomDist);
+          }
+
           document.getElementById('kpiMediaTiempo').textContent = formatDuration(m.avgDifSec);
           document.getElementById('kpiMediaVel').textContent =
             m.avgVelMs !== null ? `${m.avgVelMs.toFixed(2)} m/s` : '0.00 m/s';
@@ -1392,20 +2331,25 @@
 
           document.getElementById('carreraProgressBar').style.width = `${m.pctCarrera.toFixed(1)}%`;
           document.getElementById('carreraProgressText').textContent = `${m.pctCarrera.toFixed(1)}%`;
-          document.getElementById('pkCountLabel').textContent = `${m.totalPkCount} PKs`;
+          document.getElementById('pkCountLabel').textContent = `${m.actualPkCount} PKs + Recepción`;
 
           const container = document.getElementById('passRowsContainer');
           if (!container) return;
 
-          const activeInput = document.activeElement;
-          const activePk =
-            activeInput && activeInput.classList && activeInput.classList.contains('pk-time-input')
-              ? activeInput.getAttribute('data-pk')
-              : null;
+          const activeEl = document.activeElement;
+          let restoreSelector = null;
+          if (activeEl && activeEl.classList) {
+            if (activeEl.classList.contains('pk-time-input')) {
+              restoreSelector = `.pk-time-input[data-row-type="${activeEl.getAttribute('data-row-type')}"][data-pk="${activeEl.getAttribute('data-pk')}"]`;
+            } else if (activeEl.classList.contains('pk-dist-input')) {
+              restoreSelector = `.pk-dist-input[data-pk="${activeEl.getAttribute('data-pk')}"]`;
+            }
+          }
 
           container.innerHTML = m.rows
             .map((row) => {
-              const isLaunch = row.pk === 0;
+              const isLaunch = row.rowType === 'launch';
+              const isReception = row.rowType === 'reception';
               const difDisplay = isLaunch ? '—' : formatDuration(row.difSec);
               const tEstDisplay = isLaunch
                 ? '—'
@@ -1422,61 +2366,100 @@
               const velColor =
                 !isLaunch && row.velMs !== null
                   ? row.velMs >= 0.8
-                    ? 'text-emerald-400'
+                    ? 'c-emerald'
                     : row.velMs >= 0.35
-                    ? 'text-amber-300'
-                    : 'text-sky-300'
-                  : 'text-slate-400';
+                    ? 'c-amber'
+                    : 'c-sky'
+                  : 'c-muted';
+
+              const rowClass = `pk-row ${isLaunch ? 'is-launch' : ''} ${isReception ? 'is-reception' : ''}`;
+              const badgeClass = `pk-badge ${isLaunch ? 'launch' : ''} ${isReception ? 'reception' : ''}`;
+
+              let distanceCellHtml = '';
+              if (isLaunch) {
+                distanceCellHtml = `
+                  <div class="pk-dist-cell tabular-nums">
+                    <span class="fw-bold" style="font-size:12px;">0 m</span>
+                    <span class="pk-dist-meta">(0.00 km)</span>
+                  </div>
+                `;
+              } else if (isReception) {
+                distanceCellHtml = `
+                  <div class="pk-dist-cell tabular-nums">
+                    <div>
+                      <div class="fw-extra c-emerald" style="font-size:12px;">${row.distanceM.toLocaleString('es-AR')} m (${row.distanceKm.toFixed(2)} km)</div>
+                      <div class="pk-dist-meta">Tramo final: +${row.segDistM.toLocaleString('es-AR')} m</div>
+                    </div>
+                  </div>
+                `;
+              } else {
+                distanceCellHtml = `
+                  <div class="pk-dist-cell tabular-nums">
+                    <input
+                      type="number"
+                      step="1"
+                      min="1"
+                      max="${m.totalMeters - 1}"
+                      data-pk="${row.pk}"
+                      value="${row.distanceM}"
+                      aria-label="Distancia acumulada en metros para ${escapeHtml(row.label)}"
+                      title="Editar distancia acumulada en metros"
+                      class="pk-dist-input ${row.isCustomDist ? 'is-custom' : ''}"
+                    />
+                    <div class="pk-dist-meta">
+                      <div>m (${row.distanceKm.toFixed(2)} km)</div>
+                      <div>Tramo: +${row.segDistM.toLocaleString('es-AR')} m</div>
+                    </div>
+                  </div>
+                `;
+              }
 
               return `
-                <div class="p-3 sm:px-4 sm:py-2.5 grid grid-cols-1 md:grid-cols-12 gap-2 md:items-center ${
-                  isLaunch ? 'bg-amber-500/8' : 'hover:bg-track-cardAlt/40'
-                }">
-                  <div class="flex items-center justify-between md:block md:col-span-1">
-                    <span class="text-xs sm:text-sm font-extrabold ${
-                      isLaunch ? 'text-amber-400' : 'text-white'
-                    }">${escapeHtml(row.label)}</span>
-                    <span class="md:hidden text-xs text-slate-400 tabular-nums">${(row.distanceM).toLocaleString('es-AR')} m (${row.distanceKm.toFixed(2)} km)</span>
+                <div class="${rowClass}">
+                  <div class="pk-id-cell">
+                    <span class="${badgeClass}">${escapeHtml(row.label)}</span>
+                    ${isReception ? '<span class="pk-tag">Fin</span>' : ''}
                   </div>
 
-                  <div class="hidden md:block md:col-span-2 text-xs text-slate-300 tabular-nums">
-                    ${row.distanceM.toLocaleString('es-AR')} m <span class="text-slate-500">(${row.distanceKm.toFixed(2)} km)</span>
-                  </div>
+                  ${distanceCellHtml}
 
-                  <div class="md:col-span-3 flex items-center gap-1.5">
+                  <div class="pk-time-cell">
                     <input
                       type="time"
                       step="1"
+                      data-row-type="${row.rowType}"
                       data-pk="${row.pk}"
                       value="${escapeHtml(row.timeStr || '')}"
                       aria-label="Hora de ${escapeHtml(row.label)}"
-                      class="pk-time-input w-full bg-track-bg border border-track-border focus:border-amber-400 focus:outline-none rounded-xl px-2.5 py-1.5 text-xs sm:text-sm font-bold text-amber-200 tabular-nums"
+                      class="pk-time-input"
                     />
                     <button
                       type="button"
+                      data-now-type="${row.rowType}"
                       data-now-pk="${row.pk}"
-                      class="pk-now-btn touch-target px-2.5 rounded-xl bg-track-cardAlt hover:bg-slate-700 border border-track-border text-[11px] font-bold text-slate-200 transition active:scale-95"
+                      class="pk-now-btn btn btn-xs"
+                      style="flex-shrink:0;"
                     >
                       Ahora
                     </button>
                   </div>
 
-                  <div class="grid grid-cols-4 gap-1.5 md:col-span-6 md:grid-cols-6 md:gap-2 items-center text-xs tabular-nums pt-1 md:pt-0 border-t border-track-border/40 md:border-0">
-                    <div class="md:col-span-1 md:text-right">
-                      <span class="block md:hidden text-[10px] text-slate-500">Dif</span>
-                      <span class="font-bold text-slate-200">${difDisplay}</span>
+                  <div class="pk-metrics-mobile tabular-nums">
+                    <div class="pk-metric-box">
+                      <span class="pk-metric-lbl">Dif</span>
+                      <span class="fw-bold">${difDisplay}</span>
                     </div>
-                    <div class="md:col-span-1 md:text-right">
-                      <span class="block md:hidden text-[10px] text-slate-500">T/est</span>
-                      <span class="font-semibold ${row.isRegistered ? 'text-emerald-400/80' : 'text-amber-300/90'}">${tEstDisplay}</span>
+                    <div class="pk-metric-box">
+                      <span class="pk-metric-lbl">T/est</span>
+                      <span class="fw-bold ${row.isRegistered ? 'c-emerald' : 'c-amber-soft'}">${tEstDisplay}</span>
                     </div>
-                    <div class="md:col-span-2 md:text-right">
-                      <span class="block md:hidden text-[10px] text-slate-500">T/A</span>
-                      <span class="font-bold text-sky-300">${tCumDisplay}</span>
+                    <div class="pk-metric-box">
+                      <span class="pk-metric-lbl">T/A</span>
+                      <span class="fw-bold c-sky">${tCumDisplay}</span>
                     </div>
-                    <div class="md:col-span-2 md:text-right">
-                      <span class="block md:hidden text-[10px] text-slate-500">Vel m/s</span>
-                      <span class="font-extrabold ${velColor}">${velDisplay}</span>
+                    <div class="pk-metric-box">
+                      <span class="pk-metric-lbl">Vel m/s</span>
+                      <span class="fw-extra ${velColor}">${velDisplay}</span>
                     </div>
                   </div>
                 </div>
@@ -1484,14 +2467,14 @@
             })
             .join('');
 
-          if (activePk !== null) {
-            const restore = container.querySelector(`.pk-time-input[data-pk="${activePk}"]`);
+          if (restoreSelector) {
+            const restore = container.querySelector(restoreSelector);
             if (restore && document.activeElement !== restore) {
               restore.focus();
             }
           }
         } catch (_err) {
-          // Evitar fallo si algún elemento no existe
+          // Evitar fallo
         }
       }
 
@@ -1505,16 +2488,8 @@
           const liqCard = document.getElementById('liquidResultsCard');
           const gasCard = document.getElementById('gasResultsCard');
 
-          if (btnLiq) {
-            btnLiq.className = !isGas
-              ? 'touch-target px-3.5 py-1.5 rounded-lg text-xs font-extrabold transition bg-sky-500/20 text-sky-300 border border-sky-400/50'
-              : 'touch-target px-3.5 py-1.5 rounded-lg text-xs font-extrabold transition text-slate-400 hover:text-slate-200 border border-transparent';
-          }
-          if (btnGas) {
-            btnGas.className = isGas
-              ? 'touch-target px-3.5 py-1.5 rounded-lg text-xs font-extrabold transition bg-emerald-500/20 text-emerald-300 border border-emerald-400/50'
-              : 'touch-target px-3.5 py-1.5 rounded-lg text-xs font-extrabold transition text-slate-400 hover:text-slate-200 border border-transparent';
-          }
+          if (btnLiq) btnLiq.className = !isGas ? 'seg-btn active-sky' : 'seg-btn';
+          if (btnGas) btnGas.className = isGas ? 'seg-btn active-emerald' : 'seg-btn';
 
           if (liqParams) liqParams.classList.toggle('hidden', isGas);
           if (gasParams) gasParams.classList.toggle('hidden', !isGas);
@@ -1568,7 +2543,7 @@
           document.getElementById('resPressureEcho').textContent =
             `${m.pressure} bar · ${m.gasTempC.toFixed(1)} °C · Z=${m.gasZ.toFixed(2)}`;
         } catch (_err) {
-          // Ignorar error de renderizado parcial
+          // Ignorar
         }
       }
 
@@ -1586,17 +2561,15 @@
           const btnAvg = document.getElementById('btnToggleAvgLine');
           const btnHyd = document.getElementById('btnToggleHydLine');
           if (btnAvg) {
-            btnAvg.className = appState.chartShowAvg
-              ? 'px-3 py-1.5 rounded-xl text-xs font-bold border border-amber-500/60 bg-amber-500/20 text-amber-300 transition'
-              : 'px-3 py-1.5 rounded-xl text-xs font-bold border border-track-border bg-track-bg text-slate-400 transition';
+            btnAvg.className = appState.chartShowAvg ? 'btn btn-amber-soft btn-xs' : 'btn btn-xs c-muted';
           }
           if (btnHyd) {
             btnHyd.textContent = `Ref. ${refLabel}`;
             btnHyd.className = appState.chartShowHyd
               ? isGas
-                ? 'px-3 py-1.5 rounded-xl text-xs font-bold border border-emerald-500/60 bg-emerald-500/20 text-emerald-300 transition'
-                : 'px-3 py-1.5 rounded-xl text-xs font-bold border border-sky-500/60 bg-sky-500/20 text-sky-300 transition'
-              : 'px-3 py-1.5 rounded-xl text-xs font-bold border border-track-border bg-track-bg text-slate-400 transition';
+                ? 'btn btn-emerald-soft btn-xs'
+                : 'btn btn-sky-soft btn-xs'
+              : 'btn btn-xs c-muted';
           }
 
           const segments = m.segments || [];
@@ -1611,13 +2584,13 @@
             document.getElementById('inspDeltaPct').textContent = '—';
 
             svg.innerHTML = `
-              <text x="340" y="155" text-anchor="middle" fill="#94a3b8" font-size="14" font-family="Inter, sans-serif">
+              <text x="340" y="155" text-anchor="middle" fill="#94a3b8" font-size="14" font-family="system-ui, sans-serif">
                 Cargá horarios en Carrera para ver la progresión punto a punto en m/s.
               </text>
             `;
             tableBody.innerHTML = `
               <tr>
-                <td colspan="5" class="py-4 px-3 text-center text-slate-400">Sin tramos registrados todavía.</td>
+                <td colspan="6" style="padding:16px; text-align:center; color:#94a3b8;">Sin tramos registrados todavía.</td>
               </tr>
             `;
             return;
@@ -1645,13 +2618,11 @@
             const pct = (diff / prevSeg.velMs) * 100;
             const sign = diff >= 0 ? '+' : '';
             deltaMsEl.textContent = `${sign}${diff.toFixed(2)} m/s`;
-            deltaMsEl.className =
-              'text-sm sm:text-base font-extrabold mt-0.5 tabular-nums ' +
-              (diff >= 0 ? 'text-emerald-400' : 'text-rose-400');
+            deltaMsEl.className = 'kpi-value tabular-nums ' + (diff >= 0 ? 'c-emerald' : 'c-rose');
             deltaPctEl.textContent = `${sign}${pct.toFixed(1)}%`;
           } else {
             deltaMsEl.textContent = 'Inicial';
-            deltaMsEl.className = 'text-sm sm:text-base font-extrabold text-slate-300 mt-0.5 tabular-nums';
+            deltaMsEl.className = 'kpi-value tabular-nums c-muted';
             deltaPctEl.textContent = '—';
           }
 
@@ -1697,7 +2668,7 @@
             const yPos = getY(val);
             parts.push(`
               <line x1="${padLeft}" y1="${yPos.toFixed(1)}" x2="${width - padRight}" y2="${yPos.toFixed(1)}" stroke="#1e293b" stroke-width="1" stroke-dasharray="3 3" />
-              <text x="${padLeft - 8}" y="${(yPos + 4).toFixed(1)}" text-anchor="end" fill="#94a3b8" font-size="11" font-family="Inter, sans-serif">${val.toFixed(2)}</text>
+              <text x="${padLeft - 8}" y="${(yPos + 4).toFixed(1)}" text-anchor="end" fill="#94a3b8" font-size="11" font-family="system-ui, sans-serif">${val.toFixed(2)}</text>
             `);
           }
 
@@ -1705,7 +2676,7 @@
             const yAvg = getY(avgVel);
             parts.push(`
               <line x1="${padLeft}" y1="${yAvg.toFixed(1)}" x2="${width - padRight}" y2="${yAvg.toFixed(1)}" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="6 4" opacity="0.9" />
-              <text x="${width - padRight}" y="${(yAvg - 5).toFixed(1)}" text-anchor="end" fill="#fbbf24" font-size="10" font-weight="700" font-family="Inter, sans-serif">Prom. ${avgVel.toFixed(2)} m/s</text>
+              <text x="${width - padRight}" y="${(yAvg - 5).toFixed(1)}" text-anchor="end" fill="#fbbf24" font-size="10" font-weight="700" font-family="system-ui, sans-serif">Prom. ${avgVel.toFixed(2)} m/s</text>
             `);
           }
 
@@ -1715,7 +2686,7 @@
             const refTextFill = isGas ? '#6ee7b7' : '#7dd3fc';
             parts.push(`
               <line x1="${padLeft}" y1="${yRef.toFixed(1)}" x2="${width - padRight}" y2="${yRef.toFixed(1)}" stroke="${refStroke}" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.85" />
-              <text x="${padLeft + 6}" y="${(yRef - 5).toFixed(1)}" text-anchor="start" fill="${refTextFill}" font-size="10" font-weight="700" font-family="Inter, sans-serif">${refLabel} ${refVelMs.toFixed(2)} m/s</text>
+              <text x="${padLeft + 6}" y="${(yRef - 5).toFixed(1)}" text-anchor="start" fill="${refTextFill}" font-size="10" font-weight="700" font-family="system-ui, sans-serif">${refLabel} ${refVelMs.toFixed(2)} m/s</text>
             `);
           }
 
@@ -1740,22 +2711,22 @@
           coords.forEach((c) => {
             const isSel = c.idx === selIdx;
             parts.push(`
-              <text x="${c.x.toFixed(1)}" y="${height - padBottom + 18}" text-anchor="middle" fill="${isSel ? '#fbbf24' : '#94a3b8'}" font-size="11" font-weight="${isSel ? '800' : '600'}" font-family="Inter, sans-serif">${c.seg.shortLabel}</text>
+              <text x="${c.x.toFixed(1)}" y="${height - padBottom + 18}" text-anchor="middle" fill="${isSel ? '#fbbf24' : '#94a3b8'}" font-size="11" font-weight="${isSel ? '800' : '600'}" font-family="system-ui, sans-serif">${c.seg.shortLabel}</text>
             `);
             if (isSel || coords.length <= 7) {
               parts.push(`
-                <text x="${c.x.toFixed(1)}" y="${(c.y - 12).toFixed(1)}" text-anchor="middle" fill="${isSel ? '#ffffff' : '#fde68a'}" font-size="11" font-weight="700" font-family="Inter, sans-serif">${c.seg.velMs.toFixed(2)}</text>
+                <text x="${c.x.toFixed(1)}" y="${(c.y - 12).toFixed(1)}" text-anchor="middle" fill="${isSel ? '#ffffff' : '#fde68a'}" font-size="11" font-weight="700" font-family="system-ui, sans-serif">${c.seg.velMs.toFixed(2)}</text>
               `);
             }
             parts.push(`
               <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="${isSel ? 9 : 6}" fill="${isSel ? 'rgba(245, 158, 11, 0.28)' : 'rgba(16, 185, 129, 0.18)'}" />
               <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="${isSel ? 5 : 3.5}" fill="${isSel ? '#f59e0b' : '#10b981'}" stroke="#090d16" stroke-width="1.5" />
-              <circle data-chart-idx="${c.idx}" cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="18" fill="transparent" class="chart-hit cursor-pointer" />
+              <circle data-chart-idx="${c.idx}" cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="18" fill="transparent" class="chart-hit" style="cursor:pointer;" />
             `);
           });
 
           parts.push(`
-            <text x="${padLeft}" y="13" text-anchor="start" fill="#cbd5e1" font-size="11" font-weight="700" font-family="Inter, sans-serif">Velocidad (m/s)</text>
+            <text x="${padLeft}" y="13" text-anchor="start" fill="#cbd5e1" font-size="11" font-weight="700" font-family="system-ui, sans-serif">Velocidad (m/s)</text>
           `);
 
           svg.innerHTML = parts.join('');
@@ -1777,7 +2748,7 @@
               const prev = idx > 0 ? segments[idx - 1] : null;
               let deltaMsStr = '—';
               let deltaPctStr = '—';
-              let deltaClass = 'text-slate-400';
+              let deltaClass = 'c-muted';
 
               if (prev && prev.velMs > 0) {
                 const dMs = seg.velMs - prev.velMs;
@@ -1785,18 +2756,17 @@
                 const sgn = dMs >= 0 ? '+' : '';
                 deltaMsStr = `${sgn}${dMs.toFixed(2)}`;
                 deltaPctStr = `${sgn}${dPct.toFixed(1)}%`;
-                deltaClass = dMs >= 0 ? 'text-emerald-400' : 'text-rose-400';
+                deltaClass = dMs >= 0 ? 'c-emerald' : 'c-rose';
               }
 
-              const rowHighlight = idx === selIdx ? 'bg-amber-500/12' : 'hover:bg-track-cardAlt/50';
-
               return `
-                <tr data-row-idx="${idx}" class="chart-table-row cursor-pointer transition ${rowHighlight}">
-                  <td class="py-2 px-3 font-bold text-white">${escapeHtml(seg.label)}</td>
-                  <td class="py-2 px-3 text-right text-slate-300">${formatDuration(seg.difSec)}</td>
-                  <td class="py-2 px-3 text-right font-extrabold text-amber-300">${seg.velMs.toFixed(2)}</td>
-                  <td class="py-2 px-3 text-right font-bold ${deltaClass}">${deltaMsStr}</td>
-                  <td class="py-2 px-3 text-right font-bold ${deltaClass}">${deltaPctStr}</td>
+                <tr data-row-idx="${idx}" class="chart-table-row ${idx === selIdx ? 'selected' : ''}" style="cursor:pointer;">
+                  <td class="fw-bold c-white">${escapeHtml(seg.label)}</td>
+                  <td class="text-right c-sky">${seg.spanDistM.toLocaleString('es-AR')} m</td>
+                  <td class="text-right" style="color:#cbd5e1;">${formatDuration(seg.difSec)}</td>
+                  <td class="text-right fw-extra c-amber">${seg.velMs.toFixed(2)}</td>
+                  <td class="text-right fw-bold ${deltaClass}">${deltaMsStr}</td>
+                  <td class="text-right fw-bold ${deltaClass}">${deltaPctStr}</td>
                 </tr>
               `;
             })
@@ -1811,7 +2781,7 @@
             });
           });
         } catch (_err) {
-          // Ignorar error de gráfico
+          // Ignorar
         }
       }
 
@@ -1825,19 +2795,19 @@
         const lines = [
           `SCRAPER TRACK by Fran SaLou`,
           `Tipo de PIG / Equipo: ${pigName}`,
-          `Lanzamiento: ${appState.launchTime || '--:--'} | Longitud: ${m.kmTotal.toFixed(1)} km | Paso: ${m.stepMeters} m`,
+          `Lanzamiento: ${appState.launchTime || '--:--'} | Longitud: ${m.kmTotal.toFixed(1)} km | Paso base: ${m.stepMeters} m`,
           `Ducto: ${appState.inchNominal}" (Ø ext ${appState.odMm} mm, esp ${appState.wallMm} mm)${isGas ? ` | P: ${m.pressure} bar · T: ${m.gasTempC.toFixed(1)} °C · Z: ${m.gasZ.toFixed(2)}` : ''}`,
           `Media tiempo: ${formatDuration(m.avgDifSec)} | Media vel: ${
             m.avgVelMs !== null ? m.avgVelMs.toFixed(2) + ' m/s' : '--'
           } | % Carrera: ${m.pctCarrera.toFixed(1)}% | Llegada est.: ${formatClockFromSeconds(m.horaLlegadaSec)}`,
           fluidLine,
-          '--- Registro por PK ---',
+          '--- Registro por PK y Recepción ---',
         ];
 
         m.rows.forEach((r) => {
-          const difStr = r.pk === 0 ? '—' : formatDuration(r.difSec);
-          const velStr = r.pk === 0 ? '—' : r.velMs !== null ? `${r.velMs.toFixed(2)} m/s` : '--';
-          lines.push(`${r.label.padEnd(5)} | ${r.distanceKm.toFixed(2)} km | Hora: ${r.timeStr || '--:--'} | Dif: ${difStr} | Vel: ${velStr}`);
+          const difStr = r.rowType === 'launch' ? '—' : formatDuration(r.difSec);
+          const velStr = r.rowType === 'launch' ? '—' : r.velMs !== null ? `${r.velMs.toFixed(2)} m/s` : '--';
+          lines.push(`${r.label.padEnd(9)} | ${r.distanceM} m (${r.distanceKm.toFixed(2)} km) | Hora: ${r.timeStr || '--:--'} | Dif: ${difStr} | Vel: ${velStr}`);
         });
 
         return lines.join('\n');
@@ -1845,16 +2815,18 @@
 
       function buildCsvText(m) {
         const pigName = getEffectivePigType(appState);
-        const header = ['Tipo_PIG', 'Fluido', 'PK', 'Distancia_km', 'Hora_Pasaje', 'Dif_seg', 'Dif', 'TA_seg', 'TA', 'Vel_ms'].join(',');
+        const header = ['Tipo_PIG', 'Fluido', 'Punto', 'Distancia_m', 'Distancia_km', 'Tramo_m', 'Hora_Pasaje', 'Dif_seg', 'Dif', 'TA_seg', 'TA', 'Vel_ms'].join(',');
         const body = m.rows.map((r) =>
           [
             `"${pigName.replace(/"/g, '""')}"`,
             `"${appState.fluidMode === 'gas' ? 'Gas' : 'Liquido'}"`,
             `"${r.label}"`,
-            r.distanceKm.toFixed(2),
+            r.distanceM,
+            r.distanceKm.toFixed(3),
+            r.segDistM,
             `"${r.timeStr || ''}"`,
             r.difSec !== null ? r.difSec : '',
-            `"${r.pk === 0 ? '' : formatDuration(r.difSec)}"`,
+            `"${r.rowType === 'launch' ? '' : formatDuration(r.difSec)}"`,
             r.tCumSec !== null ? r.tCumSec : '',
             `"${formatDuration(r.tCumSec)}"`,
             r.velMs !== null ? r.velMs.toFixed(3) : '',
@@ -1929,6 +2901,7 @@
               const def = createDefaultState();
               appState = Object.assign({}, def, parsed, {
                 pkTimes: Object.assign({}, def.pkTimes, parsed.pkTimes || {}),
+                pkDistances: Object.assign({}, def.pkDistances, parsed.pkDistances || {}),
               });
             }
           }
@@ -1993,7 +2966,7 @@
         try {
           const badge = document.getElementById('storageModeBadge');
           if (badge) {
-            badge.textContent = usingMemoryFallback ? 'Memoria temporal segura' : 'Almacenamiento local';
+            badge.textContent = usingMemoryFallback ? 'Memoria temporal segura' : 'Almacenamiento local offline';
           }
 
           const countEl = document.getElementById('savedRunsCount');
@@ -2011,7 +2984,7 @@
 
           if (savedRuns.length === 0) {
             listEl.innerHTML = `
-              <div class="rounded-xl border border-dashed border-track-border p-4 text-center text-xs text-slate-400">
+              <div style="border: 1px dashed var(--border); border-radius: 12px; padding: 16px; text-align: center; font-size: 12px; color: #94a3b8;">
                 No hay corridas guardadas todavía. Tocá "Guardar corrida" para registrar una.
               </div>
             `;
@@ -2023,14 +2996,14 @@
               const runPig = run.pigType || (run.summary && run.summary.pigType) || getEffectivePigType(run.snapshot);
               const runFluid = ((run.summary && run.summary.fluidMode) || (run.snapshot && run.snapshot.fluidMode)) === 'gas' ? 'Gas' : 'Líquido';
               return `
-                <div class="rounded-xl bg-track-bg border border-track-border p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-                  <div class="min-w-0">
-                    <div class="flex items-center gap-2 flex-wrap">
-                      <span class="text-sm font-extrabold text-white truncate">${escapeHtml(run.name)}</span>
-                      <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-amber-500/15 text-amber-300 border border-amber-500/35">${escapeHtml(runPig)}</span>
-                      <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-extrabold ${runFluid === 'Gas' ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/35' : 'bg-sky-500/15 text-sky-300 border border-sky-500/35'}">${runFluid}</span>
+                <div class="run-item">
+                  <div style="min-width:0;">
+                    <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                      <span class="fw-extra c-white" style="font-size:14px;">${escapeHtml(run.name)}</span>
+                      <span class="badge-chip btn-amber-soft">${escapeHtml(runPig)}</span>
+                      <span class="badge-chip ${runFluid === 'Gas' ? 'btn-emerald-soft' : 'btn-sky-soft'}">${runFluid}</span>
                     </div>
-                    <div class="text-xs text-slate-400 tabular-nums mt-0.5">
+                    <div class="c-muted tabular-nums" style="font-size:12px; margin-top:3px;">
                       ${escapeHtml(run.savedAt)} · Lanz ${escapeHtml((run.summary && run.summary.launchTime) || '--:--')} · ${Number((run.summary && run.summary.pctCarrera) || 0).toFixed(1)}% · Vel ${
                         run.summary && run.summary.avgVelMs !== null && run.summary.avgVelMs !== undefined
                           ? Number(run.summary.avgVelMs).toFixed(2) + ' m/s'
@@ -2038,19 +3011,11 @@
                       }
                     </div>
                   </div>
-                  <div class="flex items-center gap-2 shrink-0">
-                    <button
-                      type="button"
-                      data-load-run="${escapeHtml(run.id)}"
-                      class="load-run-btn touch-target px-3 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-xs font-bold text-amber-300 transition active:scale-95"
-                    >
+                  <div class="btn-row" style="flex-shrink:0;">
+                    <button type="button" data-load-run="${escapeHtml(run.id)}" class="load-run-btn btn btn-amber-soft btn-xs">
                       Cargar
                     </button>
-                    <button
-                      type="button"
-                      data-del-run="${escapeHtml(run.id)}"
-                      class="del-run-btn touch-target px-3 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/35 text-xs font-bold text-rose-300 transition active:scale-95"
-                    >
+                    <button type="button" data-del-run="${escapeHtml(run.id)}" class="del-run-btn btn btn-danger btn-xs">
                       Borrar
                     </button>
                   </div>
@@ -2084,7 +3049,7 @@
             });
           });
         } catch (_err) {
-          // Ignorar error de renderizado del historial
+          // Ignorar
         }
       }
 
@@ -2108,12 +3073,34 @@
             renderHistoryView(m);
           }
         } catch (_err) {
-          // Evitar pantalla en blanco ante cualquier error puntual
+          // Evitar bloqueo
+        }
+      }
+
+      function updateNetworkBadge() {
+        try {
+          const badge = document.getElementById('offlineStatusBadge');
+          const txt = document.getElementById('offlineStatusText');
+          if (!badge || !txt) return;
+          const online = typeof navigator !== 'undefined' && navigator.onLine !== false;
+          badge.classList.toggle('is-offline', !online);
+          txt.textContent = online ? 'Offline Listo' : 'Modo Offline';
+        } catch (_err) {
+          // Ignorar
         }
       }
 
       function bindEvents() {
         try {
+          window.addEventListener('online', () => {
+            updateNetworkBadge();
+            showToast('Conexión restablecida', 'info');
+          });
+          window.addEventListener('offline', () => {
+            updateNetworkBadge();
+            showToast('Sin internet — operando 100% offline', 'warn');
+          });
+
           document.querySelectorAll('.nav-tab-btn').forEach((btn) => {
             btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
           });
@@ -2217,15 +3204,46 @@
           bindNum('paramGasZ', 'gasZ', 0.1, 0.90);
           bindNum('paramErrorKm', 'errorKm', 0, 1.5);
 
+          const btnResetCustomDist = document.getElementById('btnResetCustomDist');
+          if (btnResetCustomDist) {
+            btnResetCustomDist.addEventListener('click', () => {
+              appState.pkDistances = {};
+              persistState();
+              renderAll();
+              showToast('Distancias de PK restablecidas al paso base', 'info');
+            });
+          }
+
           const passContainer = document.getElementById('passRowsContainer');
           if (passContainer) {
             passContainer.addEventListener('change', (e) => {
-              const input = e.target.closest('.pk-time-input');
-              if (!input) return;
-              const pk = Number(input.getAttribute('data-pk'));
-              const val = input.value || '';
-              if (pk === 0) {
+              const distInput = e.target.closest('.pk-dist-input');
+              if (distInput) {
+                const pk = Number(distInput.getAttribute('data-pk'));
+                const val = Number(distInput.value);
+                const maxMeters = Math.max(1, Math.round((Number(appState.kmTotal) || 15.6) * 1000) - 1);
+                if (!appState.pkDistances) appState.pkDistances = {};
+
+                if (Number.isFinite(val) && val > 0) {
+                  appState.pkDistances[pk] = Math.min(maxMeters, Math.round(val));
+                } else {
+                  delete appState.pkDistances[pk];
+                }
+                persistState();
+                renderAll();
+                return;
+              }
+
+              const timeInput = e.target.closest('.pk-time-input');
+              if (!timeInput) return;
+              const rowType = timeInput.getAttribute('data-row-type');
+              const pk = Number(timeInput.getAttribute('data-pk'));
+              const val = timeInput.value || '';
+
+              if (rowType === 'launch') {
                 appState.launchTime = val;
+              } else if (rowType === 'reception') {
+                appState.receptionTime = val;
               } else {
                 if (!appState.pkTimes) appState.pkTimes = {};
                 if (val) appState.pkTimes[pk] = val;
@@ -2238,17 +3256,25 @@
             passContainer.addEventListener('click', (e) => {
               const btn = e.target.closest('.pk-now-btn');
               if (!btn) return;
+              const rowType = btn.getAttribute('data-now-type');
               const pk = Number(btn.getAttribute('data-now-pk'));
               const nowStr = getNowTimeString();
-              if (pk === 0) {
+              let labelToast = '';
+
+              if (rowType === 'launch') {
                 appState.launchTime = nowStr;
+                labelToast = 'Lanz';
+              } else if (rowType === 'reception') {
+                appState.receptionTime = nowStr;
+                labelToast = 'Recepción';
               } else {
                 if (!appState.pkTimes) appState.pkTimes = {};
                 appState.pkTimes[pk] = nowStr;
+                labelToast = 'PK ' + pk;
               }
               persistState();
               renderAll();
-              showToast(`${pk === 0 ? 'Lanz' : 'PK ' + pk}: ${nowStr}`, 'info');
+              showToast(`${labelToast}: ${nowStr}`, 'info');
             });
           }
 
@@ -2256,10 +3282,11 @@
           if (btnClear) {
             btnClear.addEventListener('click', () => {
               appState.pkTimes = {};
+              appState.receptionTime = '';
               appState.selectedSegmentIndex = null;
               persistState();
               renderAll();
-              showToast('Horarios de PK limpiados', 'warn');
+              showToast('Horarios de PK y Recepción limpiados', 'warn');
             });
           }
 
@@ -2406,12 +3433,15 @@
             });
           }
         } catch (_err) {
-          // Ignorar errores de enlace de eventos
+          // Ignorar
         }
       }
 
-      function setupPwaSafe() {
+      function setupOfflinePwa() {
         try {
+          const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="40" fill="#090d16"/><rect x="44" y="72" width="104" height="48" rx="22" fill="#111827" stroke="#f59e0b" stroke-width="10"/><line x1="72" y1="74" x2="72" y2="118" stroke="#fbbf24" stroke-width="8"/><line x1="96" y1="74" x2="96" y2="118" stroke="#10b981" stroke-width="8"/><line x1="120" y1="74" x2="120" y2="118" stroke="#38bdf8" stroke-width="8"/></svg>`;
+          const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(iconSvg);
+
           const manifest = {
             name: 'SCRAPER TRACK by Fran SaLou',
             short_name: 'Scraper Track',
@@ -2420,52 +3450,75 @@
             background_color: '#090d16',
             theme_color: '#090d16',
             orientation: 'portrait-primary',
+            icons: [
+              {
+                src: iconUrl,
+                sizes: '192x192',
+                type: 'image/svg+xml',
+              },
+            ],
           };
-          const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
-          const url = URL.createObjectURL(blob);
-          const link = document.createElement('link');
-          link.rel = 'manifest';
-          link.href = url;
-          document.head.appendChild(link);
+
+          const manifestLink = document.createElement('link');
+          manifestLink.rel = 'manifest';
+          manifestLink.href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest));
+          document.head.appendChild(manifestLink);
         } catch (_err) {
-          // Ignorar si el navegador bloquea manifest dinámico
+          // Ignorar
         }
 
         try {
           if ('serviceWorker' in navigator && window.isSecureContext) {
             const swCode = `
-              const CACHE_NAME = 'scraper-track-fran-salou-v1';
-              self.addEventListener('install', (e) => self.skipWaiting());
-              self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
-              self.addEventListener('fetch', (e) => {
-                if (e.request.method !== 'GET') return;
-                e.respondWith(
-                  caches.match(e.request).then((cached) => cached || fetch(e.request).then((res) => {
-                    const copy = res.clone();
-                    caches.open(CACHE_NAME).then((c) => c.put(e.request, copy)).catch(() => {});
-                    return res;
-                  }).catch(() => cached))
+              const CACHE_NAME = 'scraper-track-offline-v2';
+              self.addEventListener('install', (event) => {
+                event.waitUntil(
+                  caches.open(CACHE_NAME).then((cache) => cache.addAll(['./']).catch(() => {})).then(() => self.skipWaiting())
+                );
+              });
+              self.addEventListener('activate', (event) => {
+                event.waitUntil(
+                  caches.keys().then((keys) =>
+                    Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+                  ).then(() => self.clients.claim())
+                );
+              });
+              self.addEventListener('fetch', (event) => {
+                if (event.request.method !== 'GET') return;
+                event.respondWith(
+                  caches.match(event.request, { ignoreSearch: true }).then((cached) => {
+                    const networkFetch = fetch(event.request)
+                      .then((res) => {
+                        if (res && res.status === 200) {
+                          const copy = res.clone();
+                          caches.open(CACHE_NAME).then((c) => c.put(event.request, copy)).catch(() => {});
+                        }
+                        return res;
+                      })
+                      .catch(() => cached);
+                    return cached || networkFetch;
+                  })
                 );
               });
             `;
-            const swBlob = new Blob([swCode], { type: 'application/javascript' });
-            const swUrl = URL.createObjectURL(swBlob);
+            const swUrl = 'data:application/javascript;charset=utf-8,' + encodeURIComponent(swCode);
             navigator.serviceWorker.register(swUrl).catch(() => {});
           }
         } catch (_err) {
-          // Ignorar errores de service worker
+          // Ignorar si se abre desde file://
         }
       }
 
       function bootApp() {
         try {
           loadPersistedData();
+          updateNetworkBadge();
           bindEvents();
           renderAll();
           switchTab(appState.activeTab || 'carrera');
-          setupPwaSafe();
+          setupOfflinePwa();
         } catch (_err) {
-          // Garantizar que la interfaz siga visible y funcional
+          // Garantizar renderizado
         }
       }
 
