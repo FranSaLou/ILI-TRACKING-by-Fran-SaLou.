@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Scraper Track" />
-  <meta name="description" content="SCRAPER TRACK by Fran SaLou — PWA móvil offline para seguimiento de pasaje de scrapers, distancias por PK, recepción, volúmenes de líquido y gas con P, T y factor Z, gráfico de velocidad en m/s e historial." />
+  <meta name="description" content="SCRAPER TRACK by Fran SaLou — PWA móvil offline para seguimiento de pasaje de scrapers, distancias por PK, recepción, volúmenes de líquido y gas con P, T y factor Z, gráfico de velocidad en m/s, historial y configuración." />
   <title>SCRAPER TRACK by Fran SaLou</title>
 
   <style>
@@ -18,9 +18,11 @@
       --card: #111827;
       --card-alt: #172033;
       --border: #243149;
-      --amber: #f59e0b;
-      --amber-light: #fbbf24;
-      --amber-pale: #fde68a;
+      --accent: #f59e0b;
+      --accent-light: #fbbf24;
+      --accent-pale: #fde68a;
+      --accent-rgb: 245, 158, 11;
+      --accent-light-rgb: 251, 191, 36;
       --emerald: #10b981;
       --emerald-light: #34d399;
       --sky: #38bdf8;
@@ -30,6 +32,71 @@
       --text: #f8fafc;
       --text-muted: #94a3b8;
       --text-dim: #64748b;
+      --input-bg: #090d16;
+      --table-head-bg: rgba(9, 13, 22, 0.72);
+      --row-hover-bg: rgba(23, 32, 51, 0.45);
+      --bar-track: #1e293b;
+      --select-option-bg: #111827;
+      --select-option-text: #f8fafc;
+      --base-font-size: 14px;
+    }
+
+    /* Tema: Alto Contraste / Sol */
+    html[data-theme="sun"] {
+      color-scheme: light;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --card-alt: #f1f5f9;
+      --border: #94a3b8;
+      --accent: #b45309;
+      --accent-light: #d97706;
+      --accent-pale: #78350f;
+      --accent-rgb: 180, 83, 9;
+      --accent-light-rgb: 217, 119, 6;
+      --emerald: #047857;
+      --emerald-light: #059669;
+      --sky: #0369a1;
+      --sky-light: #0284c7;
+      --rose: #be123c;
+      --rose-light: #e11d48;
+      --text: #0f172a;
+      --text-muted: #334155;
+      --text-dim: #475569;
+      --input-bg: #ffffff;
+      --table-head-bg: #e2e8f0;
+      --row-hover-bg: rgba(226, 232, 240, 0.75);
+      --bar-track: #cbd5e1;
+      --select-option-bg: #ffffff;
+      --select-option-text: #0f172a;
+    }
+
+    /* Tema: Cian / Esmeralda (ahorro en pantalla oscura) */
+    html[data-theme="cyan"] {
+      color-scheme: dark;
+      --bg: #070d12;
+      --card: #0e1821;
+      --card-alt: #132230;
+      --border: #1e3548;
+      --accent: #06b6d4;
+      --accent-light: #22d3ee;
+      --accent-pale: #a5f3fc;
+      --accent-rgb: 6, 182, 212;
+      --accent-light-rgb: 34, 211, 238;
+      --emerald: #10b981;
+      --emerald-light: #34d399;
+      --sky: #38bdf8;
+      --sky-light: #7dd3fc;
+      --rose: #fb7185;
+      --rose-light: #fda4af;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --input-bg: #070d12;
+      --table-head-bg: rgba(7, 13, 18, 0.75);
+      --row-hover-bg: rgba(19, 34, 48, 0.55);
+      --bar-track: #16293a;
+      --select-option-bg: #0e1821;
+      --select-option-text: #f1f5f9;
     }
 
     *, *::before, *::after {
@@ -42,6 +109,7 @@
       background-color: var(--bg);
       color: var(--text);
       font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      font-size: var(--base-font-size);
       -webkit-tap-highlight-color: transparent;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
@@ -50,9 +118,23 @@
       pointer-events: auto !important;
     }
 
+    html.field-large .app-main {
+      font-size: 1.08em;
+    }
+
+    html.field-large .touch-target,
+    html.field-large button.btn,
+    html.field-large input[type="time"],
+    html.field-large input[type="number"],
+    html.field-large input[type="text"],
+    html.field-large select {
+      min-height: 50px;
+      font-size: 15px;
+    }
+
     ::selection {
-      background: rgba(251, 191, 36, 0.3);
-      color: #fde68a;
+      background: rgba(var(--accent-light-rgb), 0.28);
+      color: var(--text);
     }
 
     .tabular-nums {
@@ -85,9 +167,9 @@
     .app-main {
       flex: 1;
       width: 100%;
-      max-width: 1024px;
+      max-width: 1040px;
       margin: 0 auto;
-      padding: 16px 12px calc(98px + var(--safe-bottom));
+      padding: 16px 12px calc(104px + var(--safe-bottom));
     }
 
     @media (min-width: 640px) {
@@ -120,7 +202,7 @@
       font-variant-numeric: tabular-nums;
       min-height: 44px;
       color: var(--text);
-      background-color: var(--bg);
+      background-color: var(--input-bg);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 8px 12px;
@@ -132,8 +214,8 @@
     input:focus,
     select:focus {
       outline: none;
-      border-color: var(--amber);
-      box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.2);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(var(--accent-rgb), 0.22);
     }
 
     input[type="time"]::-webkit-calendar-picker-indicator {
@@ -141,18 +223,20 @@
       cursor: pointer;
     }
 
+    html[data-theme="sun"] input[type="time"]::-webkit-calendar-picker-indicator {
+      filter: none;
+    }
+
     .app-header {
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(9, 13, 22, 0.95);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: var(--card);
       border-bottom: 1px solid var(--border);
     }
 
     .header-inner {
-      max-width: 1024px;
+      max-width: 1040px;
       margin: 0 auto;
       padding: 10px 12px;
       display: flex;
@@ -161,9 +245,7 @@
     }
 
     @media (min-width: 640px) {
-      .header-inner {
-        padding: 10px 16px;
-      }
+      .header-inner { padding: 10px 16px; }
     }
 
     .header-top {
@@ -184,26 +266,24 @@
       width: 38px;
       height: 38px;
       border-radius: 14px;
-      background: linear-gradient(135deg, rgba(251, 191, 36, 0.22), rgba(245, 158, 11, 0.08) 55%, rgba(56, 189, 248, 0.16));
-      border: 1px solid rgba(251, 191, 36, 0.42);
+      background: rgba(var(--accent-rgb), 0.16);
+      border: 1px solid rgba(var(--accent-light-rgb), 0.45);
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      color: var(--amber);
+      color: var(--accent);
     }
 
     @media (min-width: 640px) {
-      .brand-icon {
-        width: 44px;
-        height: 44px;
-      }
+      .brand-icon { width: 44px; height: 44px; }
     }
 
     .brand-title-row {
       display: flex;
       align-items: center;
       gap: 6px;
+      flex-wrap: wrap;
     }
 
     .brand-title {
@@ -211,7 +291,7 @@
       font-size: 15px;
       font-weight: 900;
       letter-spacing: -0.02em;
-      color: #fff;
+      color: var(--text);
       line-height: 1.15;
       white-space: nowrap;
       overflow: hidden;
@@ -219,9 +299,19 @@
     }
 
     @media (min-width: 640px) {
-      .brand-title {
-        font-size: 18px;
-      }
+      .brand-title { font-size: 18px; }
+    }
+
+    .version-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 10px;
+      font-weight: 800;
+      background: rgba(var(--accent-rgb), 0.15);
+      color: var(--accent-light);
+      border: 1px solid rgba(var(--accent-rgb), 0.35);
     }
 
     .offline-pill {
@@ -234,16 +324,16 @@
       font-weight: 800;
       letter-spacing: 0.03em;
       text-transform: uppercase;
-      background: rgba(16, 185, 129, 0.14);
-      color: #6ee7b7;
-      border: 1px solid rgba(16, 185, 129, 0.35);
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--emerald-light);
+      border: 1px solid rgba(16, 185, 129, 0.38);
       flex-shrink: 0;
     }
 
     .offline-pill.is-offline {
-      background: rgba(245, 158, 11, 0.16);
-      color: #fcd34d;
-      border-color: rgba(245, 158, 11, 0.45);
+      background: rgba(var(--accent-rgb), 0.18);
+      color: var(--accent-light);
+      border-color: rgba(var(--accent-rgb), 0.48);
     }
 
     .offline-dot {
@@ -256,7 +346,7 @@
     .brand-sub {
       font-size: 10px;
       font-weight: 700;
-      color: var(--amber);
+      color: var(--accent);
       line-height: 1.2;
     }
 
@@ -270,7 +360,7 @@
     }
 
     .brand-equip span {
-      color: #fcd34d;
+      color: var(--accent-light);
       font-weight: 700;
     }
 
@@ -283,19 +373,14 @@
 
     .header-kpi-box {
       text-align: right;
-      background: var(--card);
+      background: var(--card-alt);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 4px 9px;
     }
 
-    .header-kpi-box.clickable {
-      cursor: pointer;
-    }
-
-    .header-kpi-box.clickable:hover {
-      border-color: rgba(16, 185, 129, 0.55);
-    }
+    .header-kpi-box.clickable { cursor: pointer; }
+    .header-kpi-box.clickable:hover { border-color: var(--emerald); }
 
     .header-kpi-label {
       font-size: 9px;
@@ -311,9 +396,7 @@
     }
 
     @media (min-width: 640px) {
-      .header-kpi-val {
-        font-size: 14px;
-      }
+      .header-kpi-val { font-size: 14px; }
     }
 
     .header-pig-bar {
@@ -342,19 +425,24 @@
     .pig-select {
       appearance: none;
       -webkit-appearance: none;
-      background-color: var(--amber-light) !important;
+      background-color: var(--accent-light) !important;
       color: #090d16 !important;
-      border-color: rgba(253, 230, 138, 0.85) !important;
+      border-color: var(--accent) !important;
       font-size: 12px !important;
       font-weight: 900 !important;
       padding-right: 32px !important;
       cursor: pointer;
     }
 
+    html[data-theme="sun"] .pig-select {
+      color: #ffffff !important;
+      background-color: #b45309 !important;
+    }
+
     .pig-select option,
     .pig-select optgroup {
-      background-color: #111827;
-      color: #f8fafc;
+      background-color: var(--select-option-bg);
+      color: var(--select-option-text);
       font-weight: 600;
     }
 
@@ -369,12 +457,16 @@
       pointer-events: none;
     }
 
+    html[data-theme="sun"] .pig-chevron {
+      color: #ffffff;
+    }
+
     .custom-pig-input {
       flex: 1;
       min-width: 160px;
       max-width: 320px;
-      border-color: rgba(251, 191, 36, 0.7) !important;
-      color: #fde68a !important;
+      border-color: var(--accent) !important;
+      color: var(--accent-light) !important;
       font-size: 12px !important;
       font-weight: 700 !important;
     }
@@ -402,23 +494,20 @@
       padding: 10px 16px;
       font-size: 13px;
       font-weight: 600;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
-      border: 1px solid rgba(56, 189, 248, 0.4);
-      background: rgba(23, 32, 51, 0.96);
-      color: #e0f2fe;
-      backdrop-filter: blur(8px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--sky);
+      background: var(--card-alt);
+      color: var(--text);
     }
 
     .toast-inner.success {
-      background: rgba(6, 78, 59, 0.94);
-      border-color: rgba(16, 185, 129, 0.55);
-      color: #a7f3d0;
+      border-color: var(--emerald);
+      color: var(--emerald-light);
     }
 
     .toast-inner.warn {
-      background: rgba(120, 53, 15, 0.94);
-      border-color: rgba(245, 158, 11, 0.55);
-      color: #fde68a;
+      border-color: var(--accent);
+      color: var(--accent-light);
     }
 
     .stack-4 > * + * { margin-top: 16px; }
@@ -461,7 +550,7 @@
       margin: 0;
       font-size: 15px;
       font-weight: 800;
-      color: #fff;
+      color: var(--text);
     }
 
     @media (min-width: 640px) {
@@ -492,44 +581,45 @@
       font-weight: 700;
       border: 1px solid var(--border);
       background: var(--card-alt);
-      color: #e2e8f0;
+      color: var(--text);
     }
 
-    .btn:hover { background: #22304a; }
+    .btn:hover { border-color: var(--accent); }
 
     .btn-primary {
-      background: var(--amber-light);
-      border-color: var(--amber-light);
+      background: var(--accent-light);
+      border-color: var(--accent);
       color: #090d16;
       font-weight: 900;
     }
 
-    .btn-primary:hover { background: #fcd34d; }
-
-    .btn-danger {
-      background: rgba(244, 63, 94, 0.15);
-      border-color: rgba(244, 63, 94, 0.38);
-      color: #fda4af;
+    html[data-theme="sun"] .btn-primary {
+      color: #ffffff;
+      background: #b45309;
     }
 
-    .btn-danger:hover { background: rgba(244, 63, 94, 0.25); }
+    .btn-danger {
+      background: rgba(244, 63, 94, 0.14);
+      border-color: rgba(244, 63, 94, 0.42);
+      color: var(--rose-light);
+    }
 
     .btn-amber-soft {
-      background: rgba(245, 158, 11, 0.18);
-      border-color: rgba(245, 158, 11, 0.45);
-      color: #fcd34d;
+      background: rgba(var(--accent-rgb), 0.16);
+      border-color: rgba(var(--accent-rgb), 0.45);
+      color: var(--accent-light);
     }
 
     .btn-emerald-soft {
-      background: rgba(16, 185, 129, 0.18);
-      border-color: rgba(16, 185, 129, 0.45);
-      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.15);
+      border-color: rgba(16, 185, 129, 0.42);
+      color: var(--emerald-light);
     }
 
     .btn-sky-soft {
-      background: rgba(56, 189, 248, 0.18);
-      border-color: rgba(56, 189, 248, 0.45);
-      color: #7dd3fc;
+      background: rgba(56, 189, 248, 0.15);
+      border-color: rgba(56, 189, 248, 0.42);
+      color: var(--sky-light);
     }
 
     .btn-xs {
@@ -552,6 +642,16 @@
       display: flex;
       align-items: center;
       gap: 6px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, 1fr); }
     }
 
     .grid-3 {
@@ -611,8 +711,8 @@
 
     .kpi-card.highlight {
       grid-column: span 2;
-      background: linear-gradient(135deg, var(--card), var(--card-alt));
-      border-color: rgba(245, 158, 11, 0.45);
+      background: var(--card-alt);
+      border-color: rgba(var(--accent-rgb), 0.5);
     }
 
     @media (min-width: 640px) {
@@ -637,7 +737,7 @@
     .unit-toggle-pill {
       display: inline-flex;
       align-items: center;
-      background: var(--bg);
+      background: var(--input-bg);
       border: 1px solid var(--border);
       border-radius: 7px;
       padding: 1px;
@@ -685,7 +785,7 @@
       flex: 1;
       height: 10px;
       border-radius: 999px;
-      background: #1e293b;
+      background: var(--bar-track);
       overflow: hidden;
     }
 
@@ -693,7 +793,7 @@
       height: 100%;
       width: 0%;
       border-radius: 999px;
-      background: linear-gradient(90deg, #f59e0b, #fbbf24 55%, #34d399);
+      background: linear-gradient(90deg, var(--accent), var(--accent-light) 55%, var(--emerald-light));
       transition: width 0.25s ease;
     }
 
@@ -715,7 +815,7 @@
         grid-template-columns: 1.15fr 1.85fr 2.2fr 0.85fr 0.85fr 1fr 1.1fr;
         gap: 8px;
         padding: 10px 16px;
-        background: rgba(23, 32, 51, 0.85);
+        background: var(--card-alt);
         border-bottom: 1px solid var(--border);
         font-size: 11px;
         font-weight: 700;
@@ -727,19 +827,27 @@
 
     .pk-row {
       padding: 12px;
-      border-bottom: 1px solid rgba(36, 49, 73, 0.7);
+      border-bottom: 1px solid var(--border);
       display: grid;
       grid-template-columns: 1fr;
       gap: 8px;
     }
 
     .pk-row:last-child { border-bottom: none; }
-    .pk-row.is-launch { background: rgba(245, 158, 11, 0.08); }
+    .pk-row.is-launch { background: rgba(var(--accent-rgb), 0.08); }
     .pk-row.is-reception {
       background: rgba(16, 185, 129, 0.09);
       border-top: 1px solid rgba(16, 185, 129, 0.35);
     }
-    .pk-row:hover { background-color: rgba(23, 32, 51, 0.45); }
+    .pk-row.vel-alert-low {
+      background: rgba(244, 63, 94, 0.1);
+      border-left: 3px solid var(--rose);
+    }
+    .pk-row.vel-alert-high {
+      background: rgba(var(--accent-rgb), 0.12);
+      border-left: 3px solid var(--accent);
+    }
+    .pk-row:hover { background-color: var(--row-hover-bg); }
 
     @media (min-width: 820px) {
       .pk-row {
@@ -762,10 +870,10 @@
       gap: 4px;
       font-size: 13px;
       font-weight: 800;
-      color: #fff;
+      color: var(--text);
     }
 
-    .pk-badge.launch { color: var(--amber-light); }
+    .pk-badge.launch { color: var(--accent-light); }
     .pk-badge.reception { color: var(--emerald-light); }
 
     .pk-tag {
@@ -774,9 +882,29 @@
       text-transform: uppercase;
       padding: 2px 6px;
       border-radius: 6px;
-      background: rgba(16, 185, 129, 0.18);
-      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.16);
+      color: var(--emerald-light);
       border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .pk-alert-pill {
+      font-size: 9px;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    .pk-alert-pill.low {
+      background: rgba(244, 63, 94, 0.18);
+      color: var(--rose-light);
+      border: 1px solid rgba(244, 63, 94, 0.4);
+    }
+
+    .pk-alert-pill.high {
+      background: rgba(var(--accent-rgb), 0.2);
+      color: var(--accent-light);
+      border: 1px solid rgba(var(--accent-rgb), 0.45);
     }
 
     .pk-dist-cell {
@@ -790,14 +918,13 @@
       padding: 5px 8px !important;
       font-size: 12px !important;
       font-weight: 700 !important;
-      color: #7dd3fc !important;
+      color: var(--sky-light) !important;
       width: 105px !important;
       flex-shrink: 0;
     }
 
     .pk-dist-input.is-custom {
-      border-color: rgba(56, 189, 248, 0.75) !important;
-      background: rgba(56, 189, 248, 0.08) !important;
+      border-color: var(--sky) !important;
     }
 
     .pk-dist-meta {
@@ -817,7 +944,7 @@
       padding: 6px 10px !important;
       font-size: 13px !important;
       font-weight: 700 !important;
-      color: #fde68a !important;
+      color: var(--accent-light) !important;
     }
 
     .pk-metrics-mobile {
@@ -825,7 +952,7 @@
       grid-template-columns: repeat(4, 1fr);
       gap: 6px;
       padding-top: 6px;
-      border-top: 1px solid rgba(36, 49, 73, 0.45);
+      border-top: 1px solid var(--border);
       font-size: 12px;
     }
 
@@ -851,15 +978,17 @@
 
     .seg-group {
       display: inline-flex;
-      background: var(--bg);
+      background: var(--input-bg);
       padding: 4px;
       border-radius: 12px;
       border: 1px solid var(--border);
+      flex-wrap: wrap;
+      gap: 2px;
     }
 
     .seg-btn {
       min-height: 38px;
-      padding: 6px 14px;
+      padding: 6px 12px;
       border-radius: 9px;
       font-size: 12px;
       font-weight: 800;
@@ -870,14 +999,20 @@
 
     .seg-btn.active-sky {
       background: rgba(56, 189, 248, 0.2);
-      color: #7dd3fc;
-      border-color: rgba(56, 189, 248, 0.5);
+      color: var(--sky-light);
+      border-color: var(--sky);
     }
 
     .seg-btn.active-emerald {
       background: rgba(16, 185, 129, 0.2);
-      color: #6ee7b7;
-      border-color: rgba(16, 185, 129, 0.5);
+      color: var(--emerald-light);
+      border-color: var(--emerald);
+    }
+
+    .seg-btn.active-amber {
+      background: rgba(var(--accent-rgb), 0.22);
+      color: var(--accent-light);
+      border-color: var(--accent);
     }
 
     .res-grid-4 {
@@ -891,8 +1026,8 @@
     }
 
     .res-box {
-      background: rgba(9, 13, 22, 0.9);
-      border: 1px solid rgba(36, 49, 73, 0.85);
+      background: var(--input-bg);
+      border: 1px solid var(--border);
       border-radius: 12px;
       padding: 12px;
     }
@@ -919,12 +1054,12 @@
 
     .detail-row.divider {
       padding-top: 7px;
-      border-top: 1px solid rgba(36, 49, 73, 0.8);
+      border-top: 1px solid var(--border);
     }
 
     .inspector-grid {
       background: var(--card-alt);
-      border: 1px solid rgba(245, 158, 11, 0.35);
+      border: 1px solid rgba(var(--accent-rgb), 0.4);
       border-radius: 14px;
       padding: 12px 14px;
       display: grid;
@@ -938,7 +1073,7 @@
 
     .svg-box {
       width: 100%;
-      background: var(--bg);
+      background: var(--input-bg);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 10px;
@@ -966,19 +1101,19 @@
       font-size: 11px;
       text-transform: uppercase;
       color: var(--text-muted);
-      background: rgba(9, 13, 22, 0.65);
+      background: var(--table-head-bg);
       border-bottom: 1px solid var(--border);
     }
 
     table.data-table td {
       padding: 9px 12px;
-      border-bottom: 1px solid rgba(36, 49, 73, 0.65);
+      border-bottom: 1px solid var(--border);
     }
 
-    table.data-table tr.selected { background: rgba(245, 158, 11, 0.14); }
+    table.data-table tr.selected { background: rgba(var(--accent-rgb), 0.16); }
 
     .run-item {
-      background: var(--bg);
+      background: var(--input-bg);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 12px;
@@ -1006,16 +1141,75 @@
 
     .preview-pre {
       margin: 0;
-      background: var(--bg);
+      background: var(--input-bg);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 12px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 12px;
-      color: #e2e8f0;
+      color: var(--text);
       white-space: pre-wrap;
       overflow-x: auto;
       line-height: 1.5;
+    }
+
+    /* Configuración */
+    .setting-box {
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .switch-btn {
+      min-width: 62px;
+      min-height: 36px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      border: 1px solid var(--border);
+      background: var(--card-alt);
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .switch-btn.on {
+      background: rgba(16, 185, 129, 0.22);
+      border-color: var(--emerald);
+      color: var(--emerald-light);
+    }
+
+    .preset-card {
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    @media (min-width: 640px) {
+      .preset-card {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
     }
 
     .bottom-nav {
@@ -1024,20 +1218,18 @@
       left: 0;
       right: 0;
       z-index: 40;
-      background: rgba(17, 24, 39, 0.96);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: var(--card);
       border-top: 1px solid var(--border);
       padding-bottom: calc(8px + var(--safe-bottom));
     }
 
     .bottom-nav-inner {
-      max-width: 1024px;
+      max-width: 1040px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 4px;
-      padding: 6px 8px 0;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 2px;
+      padding: 6px 6px 0;
     }
 
     .nav-tab-btn {
@@ -1046,29 +1238,33 @@
       align-items: center;
       justify-content: center;
       border-radius: 12px;
-      padding: 6px 4px;
+      padding: 6px 2px;
       border: none;
       background: transparent;
       color: var(--text-muted);
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 600;
     }
 
+    @media (min-width: 640px) {
+      .nav-tab-btn { font-size: 11px; padding: 6px 4px; }
+    }
+
     .nav-tab-btn.active {
-      color: var(--amber-light);
-      background: rgba(245, 158, 11, 0.14);
+      color: var(--accent-light);
+      background: rgba(var(--accent-rgb), 0.16);
       font-weight: 800;
     }
 
     .nav-tab-btn svg {
-      width: 20px;
-      height: 20px;
+      width: 19px;
+      height: 19px;
       margin-bottom: 2px;
     }
 
-    .c-white { color: #ffffff; }
-    .c-amber { color: var(--amber-light); }
-    .c-amber-soft { color: #fde68a; }
+    .c-white { color: var(--text); }
+    .c-amber { color: var(--accent-light); }
+    .c-amber-soft { color: var(--accent-pale); }
     .c-emerald { color: var(--emerald-light); }
     .c-sky { color: var(--sky-light); }
     .c-rose { color: var(--rose-light); }
@@ -1089,8 +1285,8 @@
               <svg width="24" height="24" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M5 10.5C7.2 14.5 7.2 21.5 5 25.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
                 <path d="M8.5 11.5C10.5 15 10.5 21 8.5 24.5" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" />
-                <rect x="10.5" y="13.5" width="15" height="9" rx="4" fill="#111827" stroke="currentColor" stroke-width="2.2" />
-                <line x1="14.5" y1="14" x2="14.5" y2="22" stroke="#fbbf24" stroke-width="2" />
+                <rect x="10.5" y="13.5" width="15" height="9" rx="4" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="2.2" />
+                <line x1="14.5" y1="14" x2="14.5" y2="22" stroke="currentColor" stroke-width="2" />
                 <line x1="18" y1="14" x2="18" y2="22" stroke="#10b981" stroke-width="2" />
                 <line x1="21.5" y1="14" x2="21.5" y2="22" stroke="#38bdf8" stroke-width="2" />
                 <path d="M25.5 14.5C29 15 31 16.5 31 18C31 19.5 29 21 25.5 21.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
@@ -1100,6 +1296,7 @@
             <div style="min-width: 0;">
               <div class="brand-title-row">
                 <h1 class="brand-title">SCRAPER TRACK</h1>
+                <span id="headerVersionTag" class="version-chip tabular-nums">v2.2.0</span>
                 <span id="offlineStatusBadge" class="offline-pill" title="Aplicación lista para operar sin conexión">
                   <span class="offline-dot"></span>
                   <span id="offlineStatusText">Offline Listo</span>
@@ -1107,25 +1304,25 @@
               </div>
               <div class="brand-sub">by Fran SaLou</div>
               <p class="brand-equip">
-                Equipo activo: <span id="headerActivePigLabel">MFL estándar</span>
+                <span id="lblActiveEquipPrefix">Equipo activo:</span> <span id="headerActivePigLabel">MFL estándar</span>
               </p>
             </div>
           </div>
 
           <div class="header-kpis">
             <div class="header-kpi-box">
-              <div class="header-kpi-label">Avance</div>
+              <div id="lblHeaderProgress" class="header-kpi-label">Avance</div>
               <div id="headerProgress" class="header-kpi-val c-amber tabular-nums">0.0%</div>
             </div>
-            <div id="headerAvgVelBox" class="header-kpi-box clickable" title="Tocá para alternar entre m/s y km/h">
-              <div class="header-kpi-label">Vel. Med</div>
+            <div id="headerAvgVelBox" class="header-kpi-box clickable" title="Tocá para alternar unidad de velocidad">
+              <div id="lblHeaderAvgVel" class="header-kpi-label">Vel. Med</div>
               <div id="headerAvgVel" class="header-kpi-val c-emerald tabular-nums">0.00 m/s</div>
             </div>
           </div>
         </div>
 
         <div class="header-pig-bar">
-          <label for="headerPigTypeSelect" class="pig-label">Tipo de PIG:</label>
+          <label id="lblHeaderPigSelect" for="headerPigTypeSelect" class="pig-label">Tipo de PIG:</label>
           <div class="pig-select-wrap">
             <select id="headerPigTypeSelect" aria-label="Tipo de PIG corrido" class="pig-select touch-target">
               <optgroup label="ILI / Inspección Inteligente">
@@ -1181,8 +1378,8 @@
         <div class="card stack-3">
           <div class="section-head">
             <div>
-              <h2 class="section-title">Seguimiento de Carrera</h2>
-              <p class="section-desc">Configurá lanzamiento, longitud total, paso base o editá la distancia de cada PK hasta Recepción.</p>
+              <h2 id="titleCarrera" class="section-title">Seguimiento de Carrera</h2>
+              <p id="descCarrera" class="section-desc">Configurá lanzamiento, longitud total, paso base o editá la distancia de cada PK hasta Recepción.</p>
             </div>
             <div class="btn-row">
               <button id="btnResetCustomDist" type="button" class="btn btn-xs hidden" title="Volver todas las distancias al paso estándar">
@@ -1199,20 +1396,20 @@
 
           <div class="grid-3">
             <div>
-              <label for="inputLaunchTime" class="field-label">Hora de lanzamiento</label>
+              <label id="lblLaunchTime" for="inputLaunchTime" class="field-label">Hora de lanzamiento</label>
               <div class="input-with-btn">
                 <input id="inputLaunchTime" type="time" step="1" class="c-amber fw-bold tabular-nums" />
-                <button id="btnNowLaunch" type="button" class="btn touch-target" style="flex-shrink:0;">Ahora</button>
+                <button id="btnNowLaunch" type="button" class="btn touch-target btn-now-label" style="flex-shrink:0;">Ahora</button>
               </div>
             </div>
 
             <div>
-              <label for="inputKmCarrera" class="field-label">Kilómetros totales (km)</label>
+              <label id="lblKmCarrera" for="inputKmCarrera" class="field-label">Kilómetros totales (km)</label>
               <input id="inputKmCarrera" type="number" step="0.1" min="0.1" class="c-sky fw-bold tabular-nums" />
             </div>
 
             <div>
-              <label for="inputStepCarrera" class="field-label">Paso base entre PK (metros)</label>
+              <label id="lblStepCarrera" for="inputStepCarrera" class="field-label">Paso base entre PK (metros)</label>
               <input id="inputStepCarrera" type="number" step="50" min="50" class="c-emerald fw-bold tabular-nums" />
             </div>
           </div>
@@ -1220,13 +1417,13 @@
 
         <div class="kpi-grid">
           <div class="kpi-card">
-            <div class="kpi-title">Media tiempo</div>
+            <div id="kpiLblMediaTiempo" class="kpi-title">Media tiempo</div>
             <div id="kpiMediaTiempo" class="kpi-value c-amber tabular-nums">--:--</div>
           </div>
 
           <div class="kpi-card">
             <div class="kpi-head-row">
-              <div class="kpi-title">Vel. media</div>
+              <div id="kpiLblMediaVel" class="kpi-title">Vel. media</div>
               <div class="unit-toggle-pill" role="group" aria-label="Unidad de velocidad media">
                 <button type="button" id="btnVelUnitMs" class="unit-toggle-btn active">m/s</button>
                 <button type="button" id="btnVelUnitKmh" class="unit-toggle-btn">km/h</button>
@@ -1236,33 +1433,33 @@
           </div>
 
           <div class="kpi-card">
-            <div class="kpi-title">Tiempo total est.</div>
+            <div id="kpiLblTiempoCarrera" class="kpi-title">Tiempo total est.</div>
             <div id="kpiTiempoCarrera" class="kpi-value c-white tabular-nums">--:--</div>
           </div>
 
           <div class="kpi-card">
-            <div class="kpi-title">% Carrera</div>
+            <div id="kpiLblPctCarrera" class="kpi-title">% Carrera</div>
             <div id="kpiPctCarrera" class="kpi-value c-sky tabular-nums">0.0%</div>
           </div>
 
           <div class="kpi-card">
-            <div class="kpi-title">Duración prom.</div>
+            <div id="kpiLblDuracionProm" class="kpi-title">Duración prom.</div>
             <div id="kpiDuracionProm" class="kpi-value c-amber tabular-nums">--:--</div>
           </div>
 
           <div class="kpi-card">
-            <div class="kpi-title">Restante</div>
+            <div id="kpiLblRestante" class="kpi-title">Restante</div>
             <div id="kpiRestante" class="kpi-value c-rose tabular-nums">--:--</div>
           </div>
 
           <div class="kpi-card highlight">
-            <div class="kpi-title c-amber">Llegada est.</div>
+            <div id="kpiLblHoraLlegada" class="kpi-title c-amber">Llegada est.</div>
             <div id="kpiHoraLlegada" class="kpi-value c-emerald tabular-nums">--:--</div>
           </div>
         </div>
 
         <div class="progress-card">
-          <span class="fw-bold tabular-nums" style="font-size:12px;">Progreso</span>
+          <span id="lblProgresoBar" class="fw-bold tabular-nums" style="font-size:12px;">Progreso</span>
           <div class="progress-track">
             <div id="carreraProgressBar" class="progress-fill"></div>
           </div>
@@ -1272,20 +1469,20 @@
         <div class="card-flush">
           <div class="table-card-head">
             <div>
-              <h2 class="section-title" style="font-size:14px;">Registro de Pasaje por PK y Recepción</h2>
-              <p class="section-desc">Podés editar los metros acumulados de cada PK manualmente; al final siempre figura Recepción.</p>
+              <h2 id="titlePassTable" class="section-title" style="font-size:14px;">Registro de Pasaje por PK y Recepción</h2>
+              <p id="descPassTable" class="section-desc">Podés editar los metros acumulados de cada PK manualmente; al final siempre figura Recepción.</p>
             </div>
             <span id="pkCountLabel" class="c-amber fw-bold tabular-nums" style="font-size:12px;">0 PKs + Recepción</span>
           </div>
 
           <div class="pk-desktop-head">
-            <div>Punto</div>
-            <div>Distancia (m / tramo)</div>
-            <div>Hora Pasaje</div>
-            <div class="text-right">Dif</div>
-            <div class="text-right">T/est</div>
-            <div class="text-right">T/A</div>
-            <div class="text-right">Vel m/s</div>
+            <div id="colPunto">Punto</div>
+            <div id="colDist">Distancia (m / tramo)</div>
+            <div id="colHora">Hora Pasaje</div>
+            <div id="colDif" class="text-right">Dif</div>
+            <div id="colTest" class="text-right">T/est</div>
+            <div id="colTa" class="text-right">T/A</div>
+            <div id="colVel" class="text-right">Vel m/s</div>
           </div>
 
           <div id="passRowsContainer"></div>
@@ -1297,8 +1494,8 @@
         <div class="card stack-4">
           <div class="section-head" style="border-bottom: 1px solid var(--border); padding-bottom: 12px;">
             <div>
-              <h2 class="section-title">Parámetros de Ducto y Fluido</h2>
-              <p class="section-desc">Alterná entre corrida en líquido o gas; en gas se aplican presión, temperatura (°C) y factor Z.</p>
+              <h2 id="titleVolParams" class="section-title">Parámetros de Ducto y Fluido</h2>
+              <p id="descVolParams" class="section-desc">Alterná entre corrida en líquido o gas; en gas se aplican presión, temperatura (°C) y factor Z.</p>
             </div>
 
             <div class="btn-row">
@@ -1312,10 +1509,10 @@
           </div>
 
           <div class="stack-2">
-            <div class="field-label">Geometría del Ducto y Tiempo</div>
+            <div id="lblGeomSection" class="field-label">Geometría del Ducto y Tiempo</div>
             <div class="grid-geom">
               <div>
-                <label for="paramInch" class="field-label">Diámetro (")</label>
+                <label id="lblParamInch" for="paramInch" class="field-label">Diámetro (")</label>
                 <select id="paramInch" class="c-amber fw-bold tabular-nums">
                   <option value="4">4"</option>
                   <option value="6">6"</option>
@@ -1338,25 +1535,25 @@
               </div>
 
               <div>
-                <label for="paramODmm" class="field-label">Ø Exterior (mm)</label>
+                <label id="lblParamOD" for="paramODmm" class="field-label">Ø Exterior (mm)</label>
                 <input id="paramODmm" type="number" step="0.005" min="10" class="fw-bold tabular-nums" />
               </div>
 
               <div>
-                <label for="paramWallMm" class="field-label">Espesor (mm)</label>
+                <label id="lblParamWall" for="paramWallMm" class="field-label">Espesor (mm)</label>
                 <input id="paramWallMm" type="number" step="0.1" min="0.5" class="fw-bold tabular-nums" />
               </div>
 
               <div>
-                <label for="paramCurrentTime" class="field-label">Hora actual</label>
+                <label id="lblParamTime" for="paramCurrentTime" class="field-label">Hora actual</label>
                 <div class="input-with-btn">
                   <input id="paramCurrentTime" type="time" step="1" class="c-amber fw-bold tabular-nums" />
-                  <button id="btnSyncNowVol" type="button" class="btn touch-target" style="padding: 6px 10px; flex-shrink:0;">Ahora</button>
+                  <button id="btnSyncNowVol" type="button" class="btn touch-target btn-now-label" style="padding: 6px 10px; flex-shrink:0;">Ahora</button>
                 </div>
               </div>
 
               <div>
-                <label for="paramErrorKm" class="field-label">Margen error (± km)</label>
+                <label id="lblParamError" for="paramErrorKm" class="field-label">Margen error (± km)</label>
                 <input id="paramErrorKm" type="number" step="0.1" min="0" class="c-amber fw-bold tabular-nums" />
               </div>
             </div>
@@ -1364,97 +1561,97 @@
 
           <div id="liquidParamsSection" class="stack-2" style="padding-top: 12px; border-top: 1px solid var(--border);">
             <div class="detail-row">
-              <span class="field-label c-sky" style="margin:0;">Parámetros de Bombeo (Líquido)</span>
-              <span class="c-muted" style="font-size:11px;">Corrida impulsada por líquido</span>
+              <span id="lblLiquidSection" class="field-label c-sky" style="margin:0;">Parámetros de Bombeo (Líquido)</span>
+              <span id="lblLiquidHint" class="c-muted" style="font-size:11px;">Corrida impulsada por líquido</span>
             </div>
             <div class="grid-3">
               <div>
-                <label for="paramLiquidM3h" class="field-label">Bombeo líquido (m³/h)</label>
-                <input id="paramLiquidM3h" type="number" step="1" min="0" class="c-sky fw-bold tabular-nums" style="border-color: rgba(56, 189, 248, 0.45);" />
+                <label id="lblParamLiquidM3h" for="paramLiquidM3h" class="field-label">Bombeo líquido (m³/h)</label>
+                <input id="paramLiquidM3h" type="number" step="1" min="0" class="c-sky fw-bold tabular-nums" style="border-color: var(--sky);" />
               </div>
             </div>
           </div>
 
           <div id="gasParamsSection" class="hidden stack-2" style="padding-top: 12px; border-top: 1px solid var(--border);">
             <div class="detail-row" style="flex-wrap:wrap;">
-              <span class="field-label c-emerald" style="margin:0;">Parámetros de Flujo (Gas · P, T y Z)</span>
+              <span id="lblGasSection" class="field-label c-emerald" style="margin:0;">Parámetros de Flujo (Gas · P, T y Z)</span>
               <span class="c-muted" style="font-size:11px;">Base ref.: 1.01325 bar · 15 °C (288.15 K)</span>
             </div>
             <div class="grid-gas">
               <div>
-                <label for="paramGasDay" class="field-label">Caudal gas (m³/día)</label>
-                <input id="paramGasDay" type="number" step="1000" min="0" class="c-emerald fw-bold tabular-nums" style="border-color: rgba(16, 185, 129, 0.45);" />
+                <label id="lblParamGasDay" for="paramGasDay" class="field-label">Caudal gas (m³/día)</label>
+                <input id="paramGasDay" type="number" step="1000" min="0" class="c-emerald fw-bold tabular-nums" style="border-color: var(--emerald);" />
               </div>
 
               <div>
-                <label for="paramPressure" class="field-label">Presión op. (bar)</label>
-                <input id="paramPressure" type="number" step="0.5" min="0" class="fw-bold tabular-nums" style="border-color: rgba(16, 185, 129, 0.45);" />
+                <label id="lblParamPressure" for="paramPressure" class="field-label">Presión op. (bar)</label>
+                <input id="paramPressure" type="number" step="0.5" min="0" class="fw-bold tabular-nums" style="border-color: var(--emerald);" />
               </div>
 
               <div>
-                <label for="paramGasTempC" class="field-label">Temperatura gas (°C)</label>
-                <input id="paramGasTempC" type="number" step="0.5" min="-60" max="250" class="c-sky fw-bold tabular-nums" style="border-color: rgba(16, 185, 129, 0.45);" />
+                <label id="lblParamTempC" for="paramGasTempC" class="field-label">Temperatura gas (°C)</label>
+                <input id="paramGasTempC" type="number" step="0.5" min="-60" max="250" class="c-sky fw-bold tabular-nums" style="border-color: var(--emerald);" />
               </div>
 
               <div>
-                <label for="paramGasZ" class="field-label">Factor compresibilidad Z</label>
-                <input id="paramGasZ" type="number" step="0.01" min="0.2" max="2.0" class="c-amber fw-bold tabular-nums" style="border-color: rgba(16, 185, 129, 0.45);" />
+                <label id="lblParamZ" for="paramGasZ" class="field-label">Factor compresibilidad Z</label>
+                <input id="paramGasZ" type="number" step="0.01" min="0.2" max="2.0" class="c-amber fw-bold tabular-nums" style="border-color: var(--emerald);" />
               </div>
             </div>
           </div>
         </div>
 
         <div class="stack-4">
-          <div id="liquidResultsCard" class="card stack-3" style="border-color: rgba(56, 189, 248, 0.38);">
+          <div id="liquidResultsCard" class="card stack-3" style="border-color: var(--sky);">
             <div class="detail-row">
-              <h3 class="section-title c-sky" style="font-size:14px; text-transform:uppercase; letter-spacing:0.04em;">Cálculo Líquido</h3>
-              <span id="volInnerDiam" class="fw-bold tabular-nums" style="font-size:12px; color:#cbd5e1;">Ø int: 0.0000 m</span>
+              <h3 id="titleLiquidCalc" class="section-title c-sky" style="font-size:14px; text-transform:uppercase; letter-spacing:0.04em;">Cálculo Líquido</h3>
+              <span id="volInnerDiam" class="fw-bold tabular-nums" style="font-size:12px;">Ø int: 0.0000 m</span>
             </div>
 
             <div class="res-grid-4">
               <div class="res-box">
-                <div class="res-lbl">Capacidad Total</div>
+                <div id="resLblTotalCap" class="res-lbl">Capacidad Total</div>
                 <div id="resTotalCapM3" class="res-val c-white tabular-nums">0.00 m³</div>
               </div>
               <div class="res-box">
-                <div class="res-lbl">Capacidad por km</div>
+                <div id="resLblCapKm" class="res-lbl">Capacidad por km</div>
                 <div id="resCapPerKm" class="res-val c-sky tabular-nums">0.00 m³/km</div>
               </div>
               <div class="res-box">
-                <div class="res-lbl">Horas Transcurridas</div>
+                <div id="resLblElapsed" class="res-lbl">Horas Transcurridas</div>
                 <div id="resElapsedHours" class="res-val c-amber tabular-nums">0.00 h</div>
               </div>
               <div class="res-box">
-                <div class="res-lbl">Volumen Transportado</div>
+                <div id="resLblTransp" class="res-lbl">Volumen Transportado</div>
                 <div id="resTransportedM3" class="res-val c-emerald tabular-nums">0.00 m³</div>
               </div>
             </div>
 
-            <div class="detail-panel" style="border: 1px solid rgba(245, 158, 11, 0.3);">
+            <div class="detail-panel" style="border: 1px solid rgba(var(--accent-rgb), 0.35);">
               <div class="detail-row">
-                <span class="fw-bold" style="color:#cbd5e1;">Posición aprox. scraper:</span>
+                <span id="detLblApproxPos" class="fw-bold">Posición aprox. scraper:</span>
                 <span id="resApproxKm" class="c-amber fw-extra tabular-nums" style="font-size:14px;">0.00 km</span>
               </div>
               <div class="detail-row">
-                <span class="c-muted">Rango con margen (± km):</span>
+                <span id="detLblErrorRange" class="c-muted">Rango con margen (± km):</span>
                 <span id="resErrorRangeKm" class="fw-bold tabular-nums">0.00 km – 0.00 km</span>
               </div>
               <div class="detail-row divider">
-                <span class="c-muted">Horas de bombeo línea:</span>
+                <span id="detLblPumpHours" class="c-muted">Horas de bombeo línea:</span>
                 <span id="resPumpHours" class="c-amber fw-bold tabular-nums">0.00 h</span>
               </div>
               <div class="detail-row">
-                <span class="c-muted">Vel. hidráulica (km/h · m/s):</span>
+                <span id="detLblHydVel" class="c-muted">Vel. hidráulica (km/h · m/s):</span>
                 <span id="resHydMetrics" class="c-sky fw-bold tabular-nums">0.00 km/h · 0.00 m/s</span>
               </div>
             </div>
           </div>
 
-          <div id="gasResultsCard" class="hidden card stack-3" style="border-color: rgba(16, 185, 129, 0.38);">
+          <div id="gasResultsCard" class="hidden card stack-3" style="border-color: var(--emerald);">
             <div class="detail-row">
-              <h3 class="section-title c-emerald" style="font-size:14px; text-transform:uppercase; letter-spacing:0.04em;">Cálculo Gas (P · T · Z)</h3>
+              <h3 id="titleGasCalc" class="section-title c-emerald" style="font-size:14px; text-transform:uppercase; letter-spacing:0.04em;">Cálculo Gas (P · T · Z)</h3>
               <div class="tabular-nums fw-bold" style="font-size:12px;">
-                <span id="volInnerDiamGas" style="color:#cbd5e1;">Ø int: 0.0000 m</span>
+                <span id="volInnerDiamGas">Ø int: 0.0000 m</span>
                 <span class="c-muted"> · </span>
                 <span id="resGasM3hBadge" class="c-emerald">0 m³/h</span>
               </div>
@@ -1462,46 +1659,46 @@
 
             <div class="res-grid-4">
               <div class="res-box">
-                <div class="res-lbl">Caudal Horario</div>
+                <div id="gasLblHourly" class="res-lbl">Caudal Horario</div>
                 <div id="resGasM3h" class="res-val c-white tabular-nums">0.0 m³/h</div>
               </div>
               <div class="res-box">
-                <div class="res-lbl">Vel. real (P, T, Z)</div>
+                <div id="gasLblRealVel" class="res-lbl">Vel. real (P, T, Z)</div>
                 <div id="resGasRealVelMs" class="res-val c-emerald tabular-nums">0.00 m/s</div>
               </div>
               <div class="res-box">
-                <div class="res-lbl">Vol. real acum. (P, T, Z)</div>
+                <div id="gasLblRealVol" class="res-lbl">Vol. real acum. (P, T, Z)</div>
                 <div id="resGasPressAdjM3" class="res-val c-sky tabular-nums">0 m³</div>
               </div>
               <div class="res-box">
-                <div class="res-lbl">Tiempo Recorrido (P, T, Z)</div>
+                <div id="gasLblPumpTime" class="res-lbl">Tiempo Recorrido (P, T, Z)</div>
                 <div id="resGasPumpTime" class="res-val c-amber tabular-nums">--:--</div>
               </div>
             </div>
 
-            <div class="detail-panel" style="border: 1px solid rgba(16, 185, 129, 0.28);">
+            <div class="detail-panel" style="border: 1px solid rgba(16, 185, 129, 0.35);">
               <div class="detail-row">
-                <span class="fw-bold" style="color:#cbd5e1;">Vel. superficial (caudal ing.):</span>
+                <span id="gasDetSupVel" class="fw-bold">Vel. superficial (caudal ing.):</span>
                 <span id="resGasVelMs" class="c-emerald fw-extra tabular-nums" style="font-size:14px;">0.00 m/s</span>
               </div>
               <div class="detail-row">
-                <span class="fw-bold" style="color:#cbd5e1;">Posición aprox. (flujo P, T, Z):</span>
+                <span id="gasDetPos" class="fw-bold">Posición aprox. (flujo P, T, Z):</span>
                 <span id="resGasApproxKm" class="c-amber fw-bold tabular-nums">0.00 km</span>
               </div>
               <div class="detail-row">
-                <span class="c-muted">Rango con margen (± km):</span>
+                <span id="gasDetRange" class="c-muted">Rango con margen (± km):</span>
                 <span id="resGasErrorRangeKm" class="fw-bold tabular-nums">0.00 km – 0.00 km</span>
               </div>
               <div class="detail-row divider">
-                <span class="fw-bold" style="color:#cbd5e1;">Volumen gas acumulado (ing.):</span>
+                <span id="gasDetTransp" class="fw-bold">Volumen gas acumulado (ing.):</span>
                 <span id="resGasTranspM3" class="c-white fw-bold tabular-nums">0 m³</span>
               </div>
               <div class="detail-row">
-                <span class="c-muted">Área interna del ducto:</span>
+                <span id="gasDetArea" class="c-muted">Área interna del ducto:</span>
                 <span id="resInnerAreaM2" class="fw-bold tabular-nums">0.0000 m²</span>
               </div>
               <div class="detail-row">
-                <span class="c-muted">Condiciones P · T · Z:</span>
+                <span id="gasDetCond" class="c-muted">Condiciones P · T · Z:</span>
                 <span id="resPressureEcho" class="c-emerald fw-bold tabular-nums">84 bar · 20.0 °C · Z=0.90</span>
               </div>
             </div>
@@ -1514,8 +1711,8 @@
         <div class="card stack-4">
           <div class="section-head" style="border-bottom: 1px solid var(--border); padding-bottom: 12px;">
             <div>
-              <h2 class="section-title">Progresión Punto a Punto de Velocidad (m/s)</h2>
-              <p class="section-desc">Tocá cada punto para ver velocidad, `Δ m/s` y variación `%` (incluye Recepción).</p>
+              <h2 id="titleChart" class="section-title">Progresión Punto a Punto de Velocidad (m/s)</h2>
+              <p id="descChart" class="section-desc">Tocá cada punto para ver velocidad, Δ m/s y variación % (incluye Recepción).</p>
             </div>
 
             <div class="btn-row">
@@ -1526,19 +1723,19 @@
 
           <div id="chartPointInspector" class="inspector-grid">
             <div>
-              <div class="kpi-title">Tramo</div>
+              <div id="inspLblSeg" class="kpi-title">Tramo</div>
               <div id="inspSegmentLabel" class="kpi-value c-white tabular-nums">—</div>
             </div>
             <div>
-              <div class="kpi-title">Velocidad</div>
+              <div id="inspLblVel" class="kpi-title">Velocidad</div>
               <div id="inspVelValue" class="kpi-value c-amber tabular-nums">0.00 m/s</div>
             </div>
             <div>
-              <div class="kpi-title">Variación (Δ m/s)</div>
+              <div id="inspLblDeltaMs" class="kpi-title">Variación (Δ m/s)</div>
               <div id="inspDeltaMs" class="kpi-value c-emerald tabular-nums">—</div>
             </div>
             <div>
-              <div class="kpi-title">Variación (%)</div>
+              <div id="inspLblDeltaPct" class="kpi-title">Variación (%)</div>
               <div id="inspDeltaPct" class="kpi-value c-sky tabular-nums">—</div>
             </div>
           </div>
@@ -1554,20 +1751,20 @@
           </div>
 
           <div class="card-flush">
-            <div class="table-card-head" style="background: rgba(23, 32, 51, 0.8);">
-              <span class="field-label" style="margin:0; color:#cbd5e1;">Tramos Registrados</span>
+            <div class="table-card-head" style="background: var(--card-alt);">
+              <span id="lblChartSegments" class="field-label" style="margin:0;">Tramos Registrados</span>
               <span id="chartPointCount" class="c-amber fw-bold tabular-nums" style="font-size:12px;">0 puntos</span>
             </div>
             <div class="data-table-wrap">
               <table class="data-table tabular-nums">
                 <thead>
                   <tr>
-                    <th>Tramo</th>
-                    <th class="text-right">Dist.</th>
-                    <th class="text-right">Dif</th>
-                    <th class="text-right">Vel (m/s)</th>
-                    <th class="text-right">Δ m/s</th>
-                    <th class="text-right">Var. %</th>
+                    <th id="thSeg">Tramo</th>
+                    <th id="thDist" class="text-right">Dist.</th>
+                    <th id="thDif" class="text-right">Dif</th>
+                    <th id="thVel" class="text-right">Vel (m/s)</th>
+                    <th id="thDeltaMs" class="text-right">Δ m/s</th>
+                    <th id="thDeltaPct" class="text-right">Var. %</th>
                   </tr>
                 </thead>
                 <tbody id="chartPointTableBody"></tbody>
@@ -1582,8 +1779,8 @@
         <div class="card stack-3">
           <div class="section-head">
             <div>
-              <h2 class="section-title">Historial y Exportación</h2>
-              <p class="section-desc">Guardá corridas, cargalas o borralas, reiniciá la corrida y exportá resumen, CSV o JSON offline.</p>
+              <h2 id="titleHistory" class="section-title">Historial y Exportación</h2>
+              <p id="descHistory" class="section-desc">Guardá corridas, cargalas o borralas, reiniciá la corrida y exportá resumen, CSV o JSON offline.</p>
             </div>
             <span id="storageModeBadge" class="badge-chip btn-emerald-soft">Almacenamiento local</span>
           </div>
@@ -1616,15 +1813,188 @@
 
         <div class="card stack-3">
           <div class="detail-row">
-            <h3 class="section-title" style="font-size:14px;">Corridas Guardadas</h3>
+            <h3 id="titleSavedRuns" class="section-title" style="font-size:14px;">Corridas Guardadas</h3>
             <span id="savedRunsCount" class="c-muted fw-bold tabular-nums" style="font-size:12px;">0 corridas</span>
           </div>
           <div id="savedRunsList" class="stack-2"></div>
         </div>
 
         <div class="card stack-2">
-          <h3 class="field-label" style="margin:0;">Vista Previa de Resumen</h3>
+          <h3 id="lblReportPreview" class="field-label" style="margin:0;">Vista Previa de Resumen</h3>
           <pre id="reportPreviewText" class="preview-pre tabular-nums"></pre>
+        </div>
+      </section>
+
+      <!-- VISTA 5: CONFIGURACIÓN -->
+      <section id="tab-configuracion" class="tab-panel hidden stack-4">
+        <!-- Tema, Idioma y Versión -->
+        <div class="card stack-3">
+          <div class="section-head">
+            <div>
+              <h2 id="titleConfigMain" class="section-title">Apariencia, Idioma y Versión</h2>
+              <p id="descConfigMain" class="section-desc">Adaptá el contraste al entorno de campo, el idioma de la interfaz y el sello de versión.</p>
+            </div>
+            <button id="btnResetConfigAll" type="button" class="btn btn-xs c-amber">Restablecer ajustes</button>
+          </div>
+
+          <div class="grid-3">
+            <div class="setting-box">
+              <label id="lblCfgTheme" class="field-label" style="margin:0;">Color del tema</label>
+              <div id="themeSegGroup" class="seg-group" role="group" aria-label="Color del tema">
+                <button type="button" data-theme-val="amber" class="seg-btn active-amber">Ámbar</button>
+                <button type="button" data-theme-val="sun" class="seg-btn">Sol / Claro</button>
+                <button type="button" data-theme-val="cyan" class="seg-btn">Cian</button>
+              </div>
+              <span id="hintCfgTheme" class="c-muted" style="font-size:11px;">Sol / Claro mejora la lectura a pleno día.</span>
+            </div>
+
+            <div class="setting-box">
+              <label id="lblCfgLang" class="field-label" style="margin:0;">Idioma</label>
+              <div id="langSegGroup" class="seg-group" role="group" aria-label="Idioma">
+                <button type="button" data-lang-val="es" class="seg-btn active-emerald">Español</button>
+                <button type="button" data-lang-val="en" class="seg-btn">English</button>
+              </div>
+              <span id="hintCfgLang" class="c-muted" style="font-size:11px;">Aplica a etiquetas, tablas y reportes.</span>
+            </div>
+
+            <div class="setting-box">
+              <label id="lblCfgVersion" for="inputAppVersion" class="field-label" style="margin:0;">Número / etiqueta de versión</label>
+              <div class="input-with-btn">
+                <input id="inputAppVersion" type="text" maxlength="24" class="c-amber fw-bold tabular-nums" />
+                <button id="btnDefaultVersion" type="button" class="btn btn-xs">v2.2.0</button>
+              </div>
+              <span id="hintCfgVersion" class="c-muted" style="font-size:11px;">Se muestra en el encabezado y exportaciones.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Unidades de medida y Rangos de velocidad -->
+        <div class="card stack-3">
+          <div>
+            <h3 id="titleConfigUnits" class="section-title" style="font-size:14px;">Unidades de Medida y Alertas de Velocidad</h3>
+            <p id="descConfigUnits" class="section-desc">Configurá unidades de visualización y umbrales de referencia en m/s para marcar tramos.</p>
+          </div>
+
+          <div class="grid-2">
+            <div class="setting-box">
+              <label id="lblCfgVelUnit" class="field-label" style="margin:0;">Unidad de velocidad media</label>
+              <div class="seg-group" role="group" aria-label="Unidad de velocidad media en configuración">
+                <button type="button" id="cfgBtnVelMs" class="seg-btn active-emerald">m/s</button>
+                <button type="button" id="cfgBtnVelKmh" class="seg-btn">km/h</button>
+              </div>
+            </div>
+
+            <div class="setting-box">
+              <label id="lblCfgDistUnit" class="field-label" style="margin:0;">Referencia secundaria de distancia</label>
+              <div class="seg-group" role="group" aria-label="Unidad secundaria de distancia">
+                <button type="button" data-dist-unit="km_m" class="seg-btn active-sky">km / m</button>
+                <button type="button" data-dist-unit="mi_ft" class="seg-btn">mi / ft</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div>
+              <label id="lblVelMinAlert" for="inputVelMinAlert" class="field-label">Velocidad mínima ref. (m/s)</label>
+              <input id="inputVelMinAlert" type="number" step="0.05" min="0" class="c-rose fw-bold tabular-nums" />
+            </div>
+            <div>
+              <label id="lblVelMaxAlert" for="inputVelMaxAlert" class="field-label">Velocidad máxima ref. (m/s)</label>
+              <input id="inputVelMaxAlert" type="number" step="0.05" min="0" class="c-amber fw-bold tabular-nums" />
+            </div>
+            <div class="setting-box" style="justify-content:center;">
+              <div class="detail-row">
+                <span id="lblVelAlertActive" class="fw-bold" style="font-size:12px;">Marcar fuera de rango</span>
+                <button id="btnToggleVelAlert" type="button" class="switch-btn on">ACTIVO</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Operación en campo (confirmaciones, segundos, hora auto, tamaño) -->
+        <div class="card stack-3">
+          <div>
+            <h3 id="titleConfigField" class="section-title" style="font-size:14px;">Comportamiento en Campo</h3>
+            <p id="descConfigField" class="section-desc">Opciones prácticas para evitar borrados accidentales o facilitar el uso con guantes.</p>
+          </div>
+
+          <div class="grid-2">
+            <div class="switch-row">
+              <div>
+                <div id="swTitleConfirm" class="fw-bold" style="font-size:13px;">Confirmar antes de limpiar/reiniciar</div>
+                <div id="swDescConfirm" class="c-muted" style="font-size:11px;">Pide doble toque para evitar borrados accidentales.</div>
+              </div>
+              <button id="btnSwConfirm" type="button" class="switch-btn on">ON</button>
+            </div>
+
+            <div class="switch-row">
+              <div>
+                <div id="swTitleSeconds" class="fw-bold" style="font-size:13px;">Mostrar segundos en horas</div>
+                <div id="swDescSeconds" class="c-muted" style="font-size:11px;">Incluye :SS en relojes de llegada y tramos.</div>
+              </div>
+              <button id="btnSwSeconds" type="button" class="switch-btn">OFF</button>
+            </div>
+
+            <div class="switch-row">
+              <div>
+                <div id="swTitleLarge" class="fw-bold" style="font-size:13px;">Modo campo (botones grandes)</div>
+                <div id="swDescLarge" class="c-muted" style="font-size:11px;">Aumenta altura y tamaño de controles táctiles.</div>
+              </div>
+              <button id="btnSwLarge" type="button" class="switch-btn">OFF</button>
+            </div>
+
+            <div class="switch-row">
+              <div>
+                <div id="swTitleAutoClock" class="fw-bold" style="font-size:13px;">Sincronizar hora al abrir Volúmenes</div>
+                <div id="swDescAutoClock" class="c-muted" style="font-size:11px;">Actualiza "Hora actual" con el reloj del equipo.</div>
+              </div>
+              <button id="btnSwAutoClock" type="button" class="switch-btn">OFF</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Presets rápidos de ducto y fluido -->
+        <div class="card stack-3">
+          <div class="section-head">
+            <div>
+              <h3 id="titleConfigPresets" class="section-title" style="font-size:14px;">Perfiles Rápidos de Ducto y Fluido</h3>
+              <p id="descConfigPresets" class="section-desc">Guardá los parámetros actuales como perfil rápido para cargarlos en un toque.</p>
+            </div>
+            <button id="btnSaveCurrentAsPreset" type="button" class="btn btn-primary btn-xs">+ Guardar perfil actual</button>
+          </div>
+
+          <div id="presetsListContainer" class="stack-2"></div>
+        </div>
+
+        <!-- Diagnóstico y limpieza de memoria -->
+        <div class="card stack-3">
+          <div class="section-head">
+            <div>
+              <h3 id="titleConfigDiag" class="section-title" style="font-size:14px;">Almacenamiento y Diagnóstico</h3>
+              <p id="descConfigDiag" class="section-desc">Revisá el uso de memoria local o limpiá solo el historial guardado.</p>
+            </div>
+            <span id="diagStorageSize" class="badge-chip btn-sky-soft tabular-nums">0.0 KB</span>
+          </div>
+
+          <div class="detail-panel">
+            <div class="detail-row">
+              <span class="c-muted">Estado de persistencia:</span>
+              <span id="diagStorageStatus" class="fw-bold c-emerald">localStorage activo</span>
+            </div>
+            <div class="detail-row">
+              <span class="c-muted">Corridas guardadas en historial:</span>
+              <span id="diagHistoryCount" class="fw-bold tabular-nums">0</span>
+            </div>
+            <div class="detail-row">
+              <span class="c-muted">Perfiles guardados:</span>
+              <span id="diagPresetsCount" class="fw-bold tabular-nums">0</span>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button id="btnClearHistoryOnly" type="button" class="btn btn-danger btn-xs">Borrar solo historial</button>
+            <button id="btnTestStorageToast" type="button" class="btn btn-xs c-sky">Probar guardado local</button>
+          </div>
         </div>
       </section>
     </main>
@@ -1636,7 +2006,7 @@
             <circle cx="12" cy="12" r="9" />
             <path d="M12 7v5l3 2" />
           </svg>
-          <span>Carrera</span>
+          <span class="nav-lbl" data-i18n="nav_carrera">Carrera</span>
         </button>
 
         <button type="button" data-tab="volumenes" class="nav-tab-btn touch-target">
@@ -1645,7 +2015,7 @@
             <path d="M5 8h14" />
             <rect x="6" y="11" width="12" height="7" rx="2" />
           </svg>
-          <span>Volúmenes</span>
+          <span class="nav-lbl" data-i18n="nav_volumenes">Volúmenes</span>
         </button>
 
         <button type="button" data-tab="grafico" class="nav-tab-btn touch-target">
@@ -1653,7 +2023,7 @@
             <path d="M3 3v18h18" />
             <path d="m7 14 4-4 3 3 6-6" />
           </svg>
-          <span>Gráfico</span>
+          <span class="nav-lbl" data-i18n="nav_grafico">Gráfico</span>
         </button>
 
         <button type="button" data-tab="historial" class="nav-tab-btn touch-target">
@@ -1661,7 +2031,15 @@
             <path d="M12 8v4l3 3" />
             <path d="M3.05 11a9 9 0 1 1 .5 4m-.5 5v-5h5" />
           </svg>
-          <span>Historial</span>
+          <span class="nav-lbl" data-i18n="nav_historial">Historial</span>
+        </button>
+
+        <button type="button" data-tab="configuracion" class="nav-tab-btn touch-target">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+          </svg>
+          <span class="nav-lbl" data-i18n="nav_config">Config.</span>
         </button>
       </div>
     </nav>
@@ -1707,8 +2085,234 @@
         'Personalizado / Otro',
       ];
 
+      const I18N = {
+        es: {
+          nav_carrera: 'Carrera',
+          nav_volumenes: 'Volúmenes',
+          nav_grafico: 'Gráfico',
+          nav_historial: 'Historial',
+          nav_config: 'Config.',
+          activeEquipPrefix: 'Equipo activo:',
+          headerProgress: 'Avance',
+          headerAvgVel: 'Vel. Med',
+          headerPigSelect: 'Tipo de PIG:',
+          titleCarrera: 'Seguimiento de Carrera',
+          descCarrera: 'Configurá lanzamiento, longitud total, paso base o editá la distancia de cada PK hasta Recepción.',
+          btnResetDist: 'Reset Distancias',
+          btnClearPasses: 'Limpiar Horarios',
+          btnSaveQuick: 'Guardar corrida',
+          lblLaunchTime: 'Hora de lanzamiento',
+          lblKmCarrera: 'Kilómetros totales (km)',
+          lblStepCarrera: 'Paso base entre PK (metros)',
+          nowLabel: 'Ahora',
+          kpiMediaTiempo: 'Media tiempo',
+          kpiMediaVel: 'Vel. media',
+          kpiTiempoCarrera: 'Tiempo total est.',
+          kpiPctCarrera: '% Carrera',
+          kpiDuracionProm: 'Duración prom.',
+          kpiRestante: 'Restante',
+          kpiHoraLlegada: 'Llegada est.',
+          lblProgresoBar: 'Progreso',
+          titlePassTable: 'Registro de Pasaje por PK y Recepción',
+          descPassTable: 'Podés editar los metros acumulados de cada PK manualmente; al final siempre figura Recepción.',
+          colPunto: 'Punto',
+          colDist: 'Distancia (m / tramo)',
+          colHora: 'Hora Pasaje',
+          colDif: 'Dif',
+          colTest: 'T/est',
+          colTa: 'T/A',
+          colVel: 'Vel m/s',
+          launchLabel: 'Lanz',
+          receptionLabel: 'Recep.',
+          receptionFull: 'Recepción',
+          titleVolParams: 'Parámetros de Ducto y Fluido',
+          descVolParams: 'Alterná entre corrida en líquido o gas; en gas se aplican presión, temperatura (°C) y factor Z.',
+          btnLiquid: 'Líquido',
+          btnGas: 'Gas',
+          btnBase: 'Base',
+          lblGeomSection: 'Geometría del Ducto y Tiempo',
+          lblParamInch: 'Diámetro (")',
+          lblParamOD: 'Ø Exterior (mm)',
+          lblParamWall: 'Espesor (mm)',
+          lblParamTime: 'Hora actual',
+          lblParamError: 'Margen error (± km)',
+          lblLiquidSection: 'Parámetros de Bombeo (Líquido)',
+          lblLiquidHint: 'Corrida impulsada por líquido',
+          lblParamLiquidM3h: 'Bombeo líquido (m³/h)',
+          lblGasSection: 'Parámetros de Flujo (Gas · P, T y Z)',
+          lblParamGasDay: 'Caudal gas (m³/día)',
+          lblParamPressure: 'Presión op. (bar)',
+          lblParamTempC: 'Temperatura gas (°C)',
+          lblParamZ: 'Factor compresibilidad Z',
+          titleLiquidCalc: 'Cálculo Líquido',
+          resLblTotalCap: 'Capacidad Total',
+          resLblCapKm: 'Capacidad por km',
+          resLblElapsed: 'Horas Transcurridas',
+          resLblTransp: 'Volumen Transportado',
+          detLblApproxPos: 'Posición aprox. scraper:',
+          detLblErrorRange: 'Rango con margen (± km):',
+          detLblPumpHours: 'Horas de bombeo línea:',
+          detLblHydVel: 'Vel. hidráulica (km/h · m/s):',
+          titleGasCalc: 'Cálculo Gas (P · T · Z)',
+          gasLblHourly: 'Caudal Horario',
+          gasLblRealVel: 'Vel. real (P, T, Z)',
+          gasLblRealVol: 'Vol. real acum. (P, T, Z)',
+          gasLblPumpTime: 'Tiempo Recorrido (P, T, Z)',
+          gasDetSupVel: 'Vel. superficial (caudal ing.):',
+          gasDetPos: 'Posición aprox. (flujo P, T, Z):',
+          gasDetRange: 'Rango con margen (± km):',
+          gasDetTransp: 'Volumen gas acumulado (ing.):',
+          gasDetArea: 'Área interna del ducto:',
+          gasDetCond: 'Condiciones P · T · Z:',
+          titleChart: 'Progresión Punto a Punto de Velocidad (m/s)',
+          descChart: 'Tocá cada punto para ver velocidad, Δ m/s y variación % (incluye Recepción).',
+          btnAvgLine: 'Vel. Promedio',
+          inspLblSeg: 'Tramo',
+          inspLblVel: 'Velocidad',
+          inspLblDeltaMs: 'Variación (Δ m/s)',
+          inspLblDeltaPct: 'Variación (%)',
+          lblChartSegments: 'Tramos Registrados',
+          thSeg: 'Tramo',
+          thDist: 'Dist.',
+          thDif: 'Dif',
+          thVel: 'Vel (m/s)',
+          thDeltaMs: 'Δ m/s',
+          thDeltaPct: 'Var. %',
+          titleHistory: 'Historial y Exportación',
+          descHistory: 'Guardá corridas, cargalas o borralas, reiniciá la corrida y exportá resumen, CSV o JSON offline.',
+          btnSaveRun: 'Guardar corrida',
+          btnResetRun: 'Reiniciar corrida',
+          btnCopySummary: 'Copiar resumen / WhatsApp',
+          btnExportCsv: 'Exportar CSV',
+          btnExportJson: 'Exportar JSON',
+          titleSavedRuns: 'Corridas Guardadas',
+          lblReportPreview: 'Vista Previa de Resumen',
+          titleConfigMain: 'Apariencia, Idioma y Versión',
+          descConfigMain: 'Adaptá el contraste al entorno de campo, el idioma de la interfaz y el sello de versión.',
+          btnResetCfg: 'Restablecer ajustes',
+          lblCfgTheme: 'Color del tema',
+          hintCfgTheme: 'Sol / Claro mejora la lectura a pleno día.',
+          lblCfgLang: 'Idioma',
+          hintCfgLang: 'Aplica a etiquetas, tablas y reportes.',
+          lblCfgVersion: 'Número / etiqueta de versión',
+          hintCfgVersion: 'Se muestra en el encabezado y exportaciones.',
+        },
+        en: {
+          nav_carrera: 'Run',
+          nav_volumenes: 'Volumes',
+          nav_grafico: 'Chart',
+          nav_historial: 'History',
+          nav_config: 'Settings',
+          activeEquipPrefix: 'Active tool:',
+          headerProgress: 'Progress',
+          headerAvgVel: 'Avg. Vel',
+          headerPigSelect: 'PIG Type:',
+          titleCarrera: 'Pig Run Tracking',
+          descCarrera: 'Set launch time, total length, base PK step, or edit each PK distance up to Receipt.',
+          btnResetDist: 'Reset Distances',
+          btnClearPasses: 'Clear Times',
+          btnSaveQuick: 'Save run',
+          lblLaunchTime: 'Launch time',
+          lblKmCarrera: 'Total length (km)',
+          lblStepCarrera: 'Base PK step (meters)',
+          nowLabel: 'Now',
+          kpiMediaTiempo: 'Avg. time',
+          kpiMediaVel: 'Avg. vel.',
+          kpiTiempoCarrera: 'Est. total time',
+          kpiPctCarrera: '% Run',
+          kpiDuracionProm: 'Avg. leg time',
+          kpiRestante: 'Remaining',
+          kpiHoraLlegada: 'Est. arrival',
+          lblProgresoBar: 'Progress',
+          titlePassTable: 'PK & Receipt Passage Log',
+          descPassTable: 'Edit cumulative meters per PK manually; final point is always Receipt.',
+          colPunto: 'Point',
+          colDist: 'Distance (m / leg)',
+          colHora: 'Passage Time',
+          colDif: 'Diff',
+          colTest: 'Est.T',
+          colTa: 'Cum.T',
+          colVel: 'Vel m/s',
+          launchLabel: 'Launch',
+          receptionLabel: 'Receipt',
+          receptionFull: 'Receipt',
+          titleVolParams: 'Pipeline & Fluid Parameters',
+          descVolParams: 'Switch between liquid and gas runs; gas applies operating pressure, temperature (°C) and Z factor.',
+          btnLiquid: 'Liquid',
+          btnGas: 'Gas',
+          btnBase: 'Reset',
+          lblGeomSection: 'Pipeline Geometry & Time',
+          lblParamInch: 'Nominal size (")',
+          lblParamOD: 'Outer Ø (mm)',
+          lblParamWall: 'Wall thickness (mm)',
+          lblParamTime: 'Current time',
+          lblParamError: 'Error margin (± km)',
+          lblLiquidSection: 'Pumping Parameters (Liquid)',
+          lblLiquidHint: 'Liquid-driven pig run',
+          lblParamLiquidM3h: 'Liquid flow (m³/h)',
+          lblGasSection: 'Flow Parameters (Gas · P, T & Z)',
+          lblParamGasDay: 'Gas flow (m³/day)',
+          lblParamPressure: 'Op. pressure (bar)',
+          lblParamTempC: 'Gas temperature (°C)',
+          lblParamZ: 'Compressibility factor Z',
+          titleLiquidCalc: 'Liquid Calculation',
+          resLblTotalCap: 'Total Capacity',
+          resLblCapKm: 'Capacity per km',
+          resLblElapsed: 'Elapsed Hours',
+          resLblTransp: 'Volume Pumped',
+          detLblApproxPos: 'Approx. PIG position:',
+          detLblErrorRange: 'Margin range (± km):',
+          detLblPumpHours: 'Line fill/pump hours:',
+          detLblHydVel: 'Hydraulic vel. (km/h · m/s):',
+          titleGasCalc: 'Gas Calculation (P · T · Z)',
+          gasLblHourly: 'Hourly Flow',
+          gasLblRealVel: 'Actual vel. (P, T, Z)',
+          gasLblRealVol: 'Actual cum. vol. (P, T, Z)',
+          gasLblPumpTime: 'Transit Time (P, T, Z)',
+          gasDetSupVel: 'Superficial vel. (base flow):',
+          gasDetPos: 'Approx. position (P, T, Z):',
+          gasDetRange: 'Margin range (± km):',
+          gasDetTransp: 'Cum. gas volume (base):',
+          gasDetArea: 'Pipe internal area:',
+          gasDetCond: 'Conditions P · T · Z:',
+          titleChart: 'Point-to-Point Velocity Progression (m/s)',
+          descChart: 'Tap any point to inspect velocity, Δ m/s and % change (includes Receipt).',
+          btnAvgLine: 'Avg. Vel.',
+          inspLblSeg: 'Segment',
+          inspLblVel: 'Velocity',
+          inspLblDeltaMs: 'Change (Δ m/s)',
+          inspLblDeltaPct: 'Change (%)',
+          lblChartSegments: 'Logged Segments',
+          thSeg: 'Segment',
+          thDist: 'Dist.',
+          thDif: 'Diff',
+          thVel: 'Vel (m/s)',
+          thDeltaMs: 'Δ m/s',
+          thDeltaPct: 'Chg. %',
+          titleHistory: 'History & Export',
+          descHistory: 'Save runs, load or delete them, reset run, and export summary, CSV or JSON offline.',
+          btnSaveRun: 'Save run',
+          btnResetRun: 'Reset run',
+          btnCopySummary: 'Copy summary / WhatsApp',
+          btnExportCsv: 'Export CSV',
+          btnExportJson: 'Export JSON',
+          titleSavedRuns: 'Saved Runs',
+          lblReportPreview: 'Summary Preview',
+          titleConfigMain: 'Appearance, Language & Version',
+          descConfigMain: 'Adjust contrast for field conditions, UI language, and version tag.',
+          btnResetCfg: 'Reset settings',
+          lblCfgTheme: 'Theme color',
+          hintCfgTheme: 'Sun / Light improves daytime outdoor visibility.',
+          lblCfgLang: 'Language',
+          hintCfgLang: 'Applies to labels, tables and exports.',
+          lblCfgVersion: 'Version number / label',
+          hintCfgVersion: 'Shown in header and exported reports.',
+        },
+      };
+
       const STORAGE_KEY_STATE = 'scraper_track_fran_salou_state_v2';
       const STORAGE_KEY_HISTORY = 'scraper_track_fran_salou_history_v1';
+      const STORAGE_KEY_CONFIG = 'scraper_track_fran_salou_config_v1';
 
       const memoryStore = new Map();
       let usingMemoryFallback = false;
@@ -1735,6 +2339,52 @@
         }
         memoryStore.set(key, value);
         return false;
+      }
+
+      function createDefaultConfig() {
+        return {
+          theme: 'amber',
+          lang: 'es',
+          appVersion: 'v2.2.0',
+          distUnit: 'km_m',
+          velMinAlert: 0.25,
+          velMaxAlert: 5.0,
+          velAlertEnabled: true,
+          confirmDestructive: true,
+          showSeconds: false,
+          fieldLargeMode: false,
+          autoSyncClockOnVol: false,
+          presets: [
+            {
+              id: 'preset_gas_8',
+              name: 'Gas 8" · 84 bar (Ref.)',
+              fluidMode: 'gas',
+              inchNominal: 8,
+              odMm: 219.075,
+              wallMm: 6.4,
+              liquidM3h: 64,
+              gasDay: 900000,
+              pressure: 84,
+              gasTempC: 20,
+              gasZ: 0.9,
+              errorKm: 1.5,
+            },
+            {
+              id: 'preset_liq_12',
+              name: 'Líquido 12" · 120 m³/h',
+              fluidMode: 'liquid',
+              inchNominal: 12,
+              odMm: 323.85,
+              wallMm: 7.9,
+              liquidM3h: 120,
+              gasDay: 900000,
+              pressure: 50,
+              gasTempC: 18,
+              gasZ: 0.92,
+              errorKm: 1.0,
+            },
+          ],
+        };
       }
 
       function createDefaultState() {
@@ -1771,9 +2421,16 @@
         };
       }
 
+      let appConfig = createDefaultConfig();
       let appState = createDefaultState();
       let savedRuns = [];
       let toastTimer = null;
+      let pendingConfirmAction = null;
+
+      function tr(key) {
+        const langDict = I18N[appConfig.lang] || I18N.es;
+        return langDict[key] !== undefined ? langDict[key] : I18N.es[key] || key;
+      }
 
       function formatAvgSpeed(velMs, unit = appState.avgVelUnit) {
         const useKmh = unit === 'kmh';
@@ -1781,6 +2438,16 @@
           return useKmh ? '0.00 km/h' : '0.00 m/s';
         }
         return useKmh ? `${(velMs * 3.6).toFixed(2)} km/h` : `${velMs.toFixed(2)} m/s`;
+      }
+
+      function formatDistSecondary(meters) {
+        const m = Number(meters) || 0;
+        if (appConfig.distUnit === 'mi_ft') {
+          const miles = m / 1609.344;
+          const feet = m * 3.28084;
+          return `${miles.toFixed(2)} mi · ${Math.round(feet).toLocaleString('es-AR')} ft`;
+        }
+        return `${(m / 1000).toFixed(2)} km`;
       }
 
       function getEffectivePigType(stateObj = appState) {
@@ -1810,10 +2477,28 @@
           if (toastTimer) clearTimeout(toastTimer);
           toastTimer = setTimeout(() => {
             banner.classList.remove('show');
-          }, 2200);
+          }, 2400);
         } catch (_err) {
           // Ignorar
         }
+      }
+
+      function runGuardedAction(actionKey, confirmMsg, fn) {
+        if (!appConfig.confirmDestructive) {
+          pendingConfirmAction = null;
+          fn();
+          return;
+        }
+        if (pendingConfirmAction === actionKey) {
+          pendingConfirmAction = null;
+          fn();
+          return;
+        }
+        pendingConfirmAction = actionKey;
+        showToast(confirmMsg, 'warn');
+        setTimeout(() => {
+          if (pendingConfirmAction === actionKey) pendingConfirmAction = null;
+        }, 3500);
       }
 
       function parseTimeToSeconds(timeStr) {
@@ -1841,7 +2526,13 @@
       function getNowTimeString() {
         try {
           const now = new Date();
-          return `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+          const hh = String(now.getHours()).padStart(2, '0');
+          const mm = String(now.getMinutes()).padStart(2, '0');
+          if (appConfig.showSeconds) {
+            const ss = String(now.getSeconds()).padStart(2, '0');
+            return `${hh}:${mm}:${ss}`;
+          }
+          return `${hh}:${mm}`;
         } catch (_err) {
           return '00:00';
         }
@@ -1863,7 +2554,13 @@
         const m = Math.floor((rounded % 3600) / 60);
         const s = rounded % 60;
         const pad = (n) => String(n).padStart(2, '0');
-        return h > 0 ? `${pad(h)}:${pad(m)}:${pad(s)}` : `${pad(m)}:${pad(s)}`;
+        if (appConfig.showSeconds) {
+          return h > 0 ? `${pad(h)}:${pad(m)}:${pad(s)}` : `${pad(m)}:${pad(s)}`;
+        }
+        const minsRounded = Math.round(rounded / 60);
+        const hr = Math.floor(minsRounded / 60);
+        const mn = minsRounded % 60;
+        return hr > 0 ? `${pad(hr)}:${pad(mn)}` : `${pad(mn)}m`;
       }
 
       function formatClockFromSeconds(secOfDay) {
@@ -1875,7 +2572,18 @@
         const m = Math.floor((wrapped % 3600) / 60);
         const s = wrapped % 60;
         const pad = (n) => String(n).padStart(2, '0');
-        return s > 0 ? `${pad(h)}:${pad(m)}:${pad(s)}` : `${pad(h)}:${pad(m)}`;
+        return appConfig.showSeconds ? `${pad(h)}:${pad(m)}:${pad(s)}` : `${pad(h)}:${pad(m)}`;
+      }
+
+      function getVelAlertStatus(velMs) {
+        if (!appConfig.velAlertEnabled || velMs === null || velMs === undefined || !Number.isFinite(velMs)) {
+          return null;
+        }
+        const minV = Number(appConfig.velMinAlert);
+        const maxV = Number(appConfig.velMaxAlert);
+        if (Number.isFinite(minV) && minV > 0 && velMs < minV) return 'low';
+        if (Number.isFinite(maxV) && maxV > 0 && velMs > maxV) return 'high';
+        return null;
       }
 
       function computeMetrics() {
@@ -1894,7 +2602,7 @@
           rows.push({
             rowType: 'launch',
             pk: 0,
-            label: 'Lanz',
+            label: tr('launchLabel'),
             distanceM: 0,
             segDistM: 0,
             distanceKm: 0,
@@ -1940,8 +2648,8 @@
           checkpoints.push({
             rowType: 'reception',
             pk: actualPkCount + 1,
-            label: 'Recepción',
-            shortLabel: 'Recep.',
+            label: tr('receptionFull'),
+            shortLabel: tr('receptionLabel'),
             distanceM: totalMeters,
             segDistM: recSegDistM,
             isCustomDist: false,
@@ -1949,7 +2657,7 @@
           });
 
           let prevSec = launchSec;
-          let lastRegisteredLabel = 'Lanz';
+          let lastRegisteredLabel = tr('launchLabel');
           let lastRegisteredDistM = 0;
           let lastTimeSec = launchSec;
           let cumElapsedSec = 0;
@@ -2205,11 +2913,150 @@
         }
       }
 
+      function applyAppearanceSettings() {
+        try {
+          const root = document.documentElement;
+          const themeVal = ['amber', 'sun', 'cyan'].includes(appConfig.theme) ? appConfig.theme : 'amber';
+          root.setAttribute('data-theme', themeVal);
+          root.classList.toggle('dark', themeVal !== 'sun');
+          root.classList.toggle('field-large', Boolean(appConfig.fieldLargeMode));
+
+          const verTag = document.getElementById('headerVersionTag');
+          if (verTag) {
+            verTag.textContent = (appConfig.appVersion || 'v2.2.0').trim() || 'v2.2.0';
+          }
+
+          document.querySelectorAll('[data-i18n]').forEach((el) => {
+            const k = el.getAttribute('data-i18n');
+            if (k) el.textContent = tr(k);
+          });
+
+          const textMap = {
+            lblActiveEquipPrefix: tr('activeEquipPrefix'),
+            lblHeaderProgress: tr('headerProgress'),
+            lblHeaderAvgVel: tr('headerAvgVel'),
+            lblHeaderPigSelect: tr('headerPigSelect'),
+            titleCarrera: tr('titleCarrera'),
+            descCarrera: tr('descCarrera'),
+            btnResetCustomDist: tr('btnResetDist'),
+            btnClearPasses: tr('btnClearPasses'),
+            btnSaveQuickRun: tr('btnSaveQuick'),
+            lblLaunchTime: tr('lblLaunchTime'),
+            lblKmCarrera: tr('lblKmCarrera'),
+            lblStepCarrera: tr('lblStepCarrera'),
+            kpiLblMediaTiempo: tr('kpiMediaTiempo'),
+            kpiLblMediaVel: tr('kpiMediaVel'),
+            kpiLblTiempoCarrera: tr('kpiTiempoCarrera'),
+            kpiLblPctCarrera: tr('kpiPctCarrera'),
+            kpiLblDuracionProm: tr('kpiDuracionProm'),
+            kpiLblRestante: tr('kpiRestante'),
+            kpiLblHoraLlegada: tr('kpiHoraLlegada'),
+            lblProgresoBar: tr('lblProgresoBar'),
+            titlePassTable: tr('titlePassTable'),
+            descPassTable: tr('descPassTable'),
+            colPunto: tr('colPunto'),
+            colDist: tr('colDist'),
+            colHora: tr('colHora'),
+            colDif: tr('colDif'),
+            colTest: tr('colTest'),
+            colTa: tr('colTa'),
+            colVel: tr('colVel'),
+            titleVolParams: tr('titleVolParams'),
+            descVolParams: tr('descVolParams'),
+            btnModeLiquid: tr('btnLiquid'),
+            btnModeGas: tr('btnGas'),
+            btnResetVolParams: tr('btnBase'),
+            lblGeomSection: tr('lblGeomSection'),
+            lblParamInch: tr('lblParamInch'),
+            lblParamOD: tr('lblParamOD'),
+            lblParamWall: tr('lblParamWall'),
+            lblParamTime: tr('lblParamTime'),
+            lblParamError: tr('lblParamError'),
+            lblLiquidSection: tr('lblLiquidSection'),
+            lblLiquidHint: tr('lblLiquidHint'),
+            lblParamLiquidM3h: tr('lblParamLiquidM3h'),
+            lblGasSection: tr('lblGasSection'),
+            lblParamGasDay: tr('lblParamGasDay'),
+            lblParamPressure: tr('lblParamPressure'),
+            lblParamTempC: tr('lblParamTempC'),
+            lblParamZ: tr('lblParamZ'),
+            titleLiquidCalc: tr('titleLiquidCalc'),
+            resLblTotalCap: tr('resLblTotalCap'),
+            resLblCapKm: tr('resLblCapKm'),
+            resLblElapsed: tr('resLblElapsed'),
+            resLblTransp: tr('resLblTransp'),
+            detLblApproxPos: tr('detLblApproxPos'),
+            detLblErrorRange: tr('detLblErrorRange'),
+            detLblPumpHours: tr('detLblPumpHours'),
+            detLblHydVel: tr('detLblHydVel'),
+            titleGasCalc: tr('titleGasCalc'),
+            gasLblHourly: tr('gasLblHourly'),
+            gasLblRealVel: tr('gasLblRealVel'),
+            gasLblRealVol: tr('gasLblRealVol'),
+            gasLblPumpTime: tr('gasLblPumpTime'),
+            gasDetSupVel: tr('gasDetSupVel'),
+            gasDetPos: tr('gasDetPos'),
+            gasDetRange: tr('gasDetRange'),
+            gasDetTransp: tr('gasDetTransp'),
+            gasDetArea: tr('gasDetArea'),
+            gasDetCond: tr('gasDetCond'),
+            titleChart: tr('titleChart'),
+            descChart: tr('descChart'),
+            btnToggleAvgLine: tr('btnAvgLine'),
+            inspLblSeg: tr('inspLblSeg'),
+            inspLblVel: tr('inspLblVel'),
+            inspLblDeltaMs: tr('inspLblDeltaMs'),
+            inspLblDeltaPct: tr('inspLblDeltaPct'),
+            lblChartSegments: tr('lblChartSegments'),
+            thSeg: tr('thSeg'),
+            thDist: tr('thDist'),
+            thDif: tr('thDif'),
+            thVel: tr('thVel'),
+            thDeltaMs: tr('thDeltaMs'),
+            thDeltaPct: tr('thDeltaPct'),
+            titleHistory: tr('titleHistory'),
+            descHistory: tr('descHistory'),
+            btnSaveRunToHistory: tr('btnSaveRun'),
+            btnResetAllDefaults: tr('btnResetRun'),
+            btnCopySummary: tr('btnCopySummary'),
+            btnExportCsv: tr('btnExportCsv'),
+            btnExportJson: tr('btnExportJson'),
+            titleSavedRuns: tr('titleSavedRuns'),
+            lblReportPreview: tr('lblReportPreview'),
+            titleConfigMain: tr('titleConfigMain'),
+            descConfigMain: tr('descConfigMain'),
+            btnResetConfigAll: tr('btnResetCfg'),
+            lblCfgTheme: tr('lblCfgTheme'),
+            hintCfgTheme: tr('hintCfgTheme'),
+            lblCfgLang: tr('lblCfgLang'),
+            hintCfgLang: tr('hintCfgLang'),
+            lblCfgVersion: tr('lblCfgVersion'),
+            hintCfgVersion: tr('hintCfgVersion'),
+          };
+
+          Object.keys(textMap).forEach((id) => {
+            const el = document.getElementById(id);
+            if (el) el.textContent = textMap[id];
+          });
+
+          document.querySelectorAll('.btn-now-label').forEach((btn) => {
+            btn.textContent = tr('nowLabel');
+          });
+        } catch (_err) {
+          // Ignorar
+        }
+      }
+
       function switchTab(tabName) {
         try {
-          const valid = ['carrera', 'volumenes', 'grafico', 'historial'];
+          const valid = ['carrera', 'volumenes', 'grafico', 'historial', 'configuracion'];
           const target = valid.includes(tabName) ? tabName : 'carrera';
           appState.activeTab = target;
+
+          if (target === 'volumenes' && appConfig.autoSyncClockOnVol) {
+            appState.currentTime = getNowTimeString();
+          }
+
           persistState();
 
           document.querySelectorAll('.tab-panel').forEach((panel) => {
@@ -2221,10 +3068,14 @@
           });
 
           const m = computeMetrics();
-          if (target === 'grafico') {
+          if (target === 'volumenes') {
+            renderVolumenesView(m);
+          } else if (target === 'grafico') {
             renderChartView(m);
           } else if (target === 'historial') {
             renderHistoryView(m);
+          } else if (target === 'configuracion') {
+            renderConfigView(m);
           }
         } catch (_err) {
           // Evitar bloqueo
@@ -2253,7 +3104,7 @@
 
         document.getElementById('carreraProgressBar').style.width = `${m.pctCarrera.toFixed(1)}%`;
         document.getElementById('carreraProgressText').textContent = `${m.pctCarrera.toFixed(1)}%`;
-        document.getElementById('pkCountLabel').textContent = `${m.actualPkCount} PKs + Recepción`;
+        document.getElementById('pkCountLabel').textContent = `${m.actualPkCount} PKs + ${tr('receptionFull')}`;
       }
 
       function renderHeaderAndCarrera(m, rebuildRows = true) {
@@ -2315,6 +3166,8 @@
             .map((row) => {
               const isLaunch = row.rowType === 'launch';
               const isReception = row.rowType === 'reception';
+              const alertKind = !isLaunch ? getVelAlertStatus(row.velMs) : null;
+
               const difDisplay = isLaunch ? '—' : formatDuration(row.difSec);
               const tEstDisplay = isLaunch
                 ? '—'
@@ -2330,30 +3183,44 @@
 
               const velColor =
                 !isLaunch && row.velMs !== null
-                  ? row.velMs >= 0.8
+                  ? alertKind === 'low'
+                    ? 'c-rose'
+                    : alertKind === 'high'
+                    ? 'c-amber'
+                    : row.velMs >= 0.8
                     ? 'c-emerald'
                     : row.velMs >= 0.35
                     ? 'c-amber'
                     : 'c-sky'
                   : 'c-muted';
 
-              const rowClass = `pk-row ${isLaunch ? 'is-launch' : ''} ${isReception ? 'is-reception' : ''}`;
+              const rowClass = [
+                'pk-row',
+                isLaunch ? 'is-launch' : '',
+                isReception ? 'is-reception' : '',
+                alertKind === 'low' ? 'vel-alert-low' : '',
+                alertKind === 'high' ? 'vel-alert-high' : '',
+              ]
+                .filter(Boolean)
+                .join(' ');
+
               const badgeClass = `pk-badge ${isLaunch ? 'launch' : ''} ${isReception ? 'reception' : ''}`;
+              const extraDistText = formatDistSecondary(row.distanceM);
 
               let distanceCellHtml = '';
               if (isLaunch) {
                 distanceCellHtml = `
                   <div class="pk-dist-cell tabular-nums">
                     <span class="fw-bold" style="font-size:12px;">0 m</span>
-                    <span class="pk-dist-meta">(0.00 km)</span>
+                    <span class="pk-dist-meta">(${escapeHtml(extraDistText)})</span>
                   </div>
                 `;
               } else if (isReception) {
                 distanceCellHtml = `
                   <div class="pk-dist-cell tabular-nums">
                     <div>
-                      <div class="fw-extra c-emerald" style="font-size:12px;">${row.distanceM.toLocaleString('es-AR')} m (${row.distanceKm.toFixed(2)} km)</div>
-                      <div class="pk-dist-meta">Tramo final: +${row.segDistM.toLocaleString('es-AR')} m</div>
+                      <div class="fw-extra c-emerald" style="font-size:12px;">${row.distanceM.toLocaleString('es-AR')} m (${escapeHtml(extraDistText)})</div>
+                      <div class="pk-dist-meta">+${row.segDistM.toLocaleString('es-AR')} m</div>
                     </div>
                   </div>
                 `;
@@ -2368,22 +3235,31 @@
                       data-pk="${row.pk}"
                       value="${row.distanceM}"
                       aria-label="Distancia acumulada en metros para ${escapeHtml(row.label)}"
-                      title="Editar distancia acumulada en metros"
                       class="pk-dist-input ${row.isCustomDist ? 'is-custom' : ''}"
                     />
                     <div class="pk-dist-meta">
-                      <div>m (${row.distanceKm.toFixed(2)} km)</div>
-                      <div>Tramo: +${row.segDistM.toLocaleString('es-AR')} m</div>
+                      <div>${escapeHtml(extraDistText)}</div>
+                      <div>+${row.segDistM.toLocaleString('es-AR')} m</div>
                     </div>
                   </div>
                 `;
               }
 
+              const alertBadgeHtml =
+                alertKind === 'low'
+                  ? `<span class="pk-alert-pill low">${appConfig.lang === 'en' ? 'LOW' : 'BAJA'}</span>`
+                  : alertKind === 'high'
+                  ? `<span class="pk-alert-pill high">${appConfig.lang === 'en' ? 'HIGH' : 'ALTA'}</span>`
+                  : '';
+
               return `
                 <div class="${rowClass}">
                   <div class="pk-id-cell">
                     <span class="${badgeClass}">${escapeHtml(row.label)}</span>
-                    ${isReception ? '<span class="pk-tag">Fin</span>' : ''}
+                    <div style="display:flex; gap:4px; align-items:center;">
+                      ${alertBadgeHtml}
+                      ${isReception ? '<span class="pk-tag">END</span>' : ''}
+                    </div>
                   </div>
 
                   ${distanceCellHtml}
@@ -2405,25 +3281,25 @@
                       class="pk-now-btn btn btn-xs"
                       style="flex-shrink:0;"
                     >
-                      Ahora
+                      ${escapeHtml(tr('nowLabel'))}
                     </button>
                   </div>
 
                   <div class="pk-metrics-mobile tabular-nums">
                     <div class="pk-metric-box">
-                      <span class="pk-metric-lbl">Dif</span>
+                      <span class="pk-metric-lbl">${escapeHtml(tr('colDif'))}</span>
                       <span class="fw-bold">${difDisplay}</span>
                     </div>
                     <div class="pk-metric-box">
-                      <span class="pk-metric-lbl">T/est</span>
+                      <span class="pk-metric-lbl">${escapeHtml(tr('colTest'))}</span>
                       <span class="fw-bold ${row.isRegistered ? 'c-emerald' : 'c-amber-soft'}">${tEstDisplay}</span>
                     </div>
                     <div class="pk-metric-box">
-                      <span class="pk-metric-lbl">T/A</span>
+                      <span class="pk-metric-lbl">${escapeHtml(tr('colTa'))}</span>
                       <span class="fw-bold c-sky">${tCumDisplay}</span>
                     </div>
                     <div class="pk-metric-box">
-                      <span class="pk-metric-lbl">Vel m/s</span>
+                      <span class="pk-metric-lbl">${escapeHtml(tr('colVel'))}</span>
                       <span class="fw-extra ${velColor}">${velDisplay}</span>
                     </div>
                   </div>
@@ -2521,7 +3397,7 @@
 
           const isGas = appState.fluidMode === 'gas';
           const refVelMs = isGas ? m.gasRealVelMs : m.hydVelMs;
-          const refLabel = isGas ? 'Gas (P,T,Z)' : 'Líquido';
+          const refLabel = isGas ? 'Gas (P,T,Z)' : tr('btnLiquid');
 
           const btnAvg = document.getElementById('btnToggleAvgLine');
           const btnHyd = document.getElementById('btnToggleHydLine');
@@ -2543,19 +3419,19 @@
           }
 
           if (segments.length === 0) {
-            document.getElementById('inspSegmentLabel').textContent = 'Sin datos';
+            document.getElementById('inspSegmentLabel').textContent = '—';
             document.getElementById('inspVelValue').textContent = '0.00 m/s';
             document.getElementById('inspDeltaMs').textContent = '—';
             document.getElementById('inspDeltaPct').textContent = '—';
 
             svg.innerHTML = `
               <text x="340" y="155" text-anchor="middle" fill="#94a3b8" font-size="14" font-family="system-ui, sans-serif">
-                Cargá horarios en Carrera para ver la progresión punto a punto en m/s.
+                ${appConfig.lang === 'en' ? 'Enter times in Run to view velocity progression.' : 'Cargá horarios en Carrera para ver la progresión punto a punto en m/s.'}
               </text>
             `;
             tableBody.innerHTML = `
               <tr>
-                <td colspan="6" style="padding:16px; text-align:center; color:#94a3b8;">Sin tramos registrados todavía.</td>
+                <td colspan="6" style="padding:16px; text-align:center; color:#94a3b8;">—</td>
               </tr>
             `;
             return;
@@ -2586,7 +3462,7 @@
             deltaMsEl.className = 'kpi-value tabular-nums ' + (diff >= 0 ? 'c-emerald' : 'c-rose');
             deltaPctEl.textContent = `${sign}${pct.toFixed(1)}%`;
           } else {
-            deltaMsEl.textContent = 'Inicial';
+            deltaMsEl.textContent = '—';
             deltaMsEl.className = 'kpi-value tabular-nums c-muted';
             deltaPctEl.textContent = '—';
           }
@@ -2632,7 +3508,7 @@
             const val = yMin + ((yMax - yMin) * t) / 4;
             const yPos = getY(val);
             parts.push(`
-              <line x1="${padLeft}" y1="${yPos.toFixed(1)}" x2="${width - padRight}" y2="${yPos.toFixed(1)}" stroke="#1e293b" stroke-width="1" stroke-dasharray="3 3" />
+              <line x1="${padLeft}" y1="${yPos.toFixed(1)}" x2="${width - padRight}" y2="${yPos.toFixed(1)}" stroke="#64748b" stroke-opacity="0.25" stroke-width="1" stroke-dasharray="3 3" />
               <text x="${padLeft - 8}" y="${(yPos + 4).toFixed(1)}" text-anchor="end" fill="#94a3b8" font-size="11" font-family="system-ui, sans-serif">${val.toFixed(2)}</text>
             `);
           }
@@ -2641,14 +3517,14 @@
             const yAvg = getY(avgVel);
             parts.push(`
               <line x1="${padLeft}" y1="${yAvg.toFixed(1)}" x2="${width - padRight}" y2="${yAvg.toFixed(1)}" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="6 4" opacity="0.9" />
-              <text x="${width - padRight}" y="${(yAvg - 5).toFixed(1)}" text-anchor="end" fill="#fbbf24" font-size="10" font-weight="700" font-family="system-ui, sans-serif">Prom. ${avgVel.toFixed(2)} m/s</text>
+              <text x="${width - padRight}" y="${(yAvg - 5).toFixed(1)}" text-anchor="end" fill="#fbbf24" font-size="10" font-weight="700" font-family="system-ui, sans-serif">Avg ${avgVel.toFixed(2)} m/s</text>
             `);
           }
 
           if (appState.chartShowHyd && refVelMs > 0) {
             const yRef = getY(refVelMs);
             const refStroke = isGas ? '#10b981' : '#38bdf8';
-            const refTextFill = isGas ? '#6ee7b7' : '#7dd3fc';
+            const refTextFill = isGas ? '#34d399' : '#38bdf8';
             parts.push(`
               <line x1="${padLeft}" y1="${yRef.toFixed(1)}" x2="${width - padRight}" y2="${yRef.toFixed(1)}" stroke="${refStroke}" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.85" />
               <text x="${padLeft + 6}" y="${(yRef - 5).toFixed(1)}" text-anchor="start" fill="${refTextFill}" font-size="10" font-weight="700" font-family="system-ui, sans-serif">${refLabel} ${refVelMs.toFixed(2)} m/s</text>
@@ -2676,11 +3552,11 @@
           coords.forEach((c) => {
             const isSel = c.idx === selIdx;
             parts.push(`
-              <text x="${c.x.toFixed(1)}" y="${height - padBottom + 18}" text-anchor="middle" fill="${isSel ? '#fbbf24' : '#94a3b8'}" font-size="11" font-weight="${isSel ? '800' : '600'}" font-family="system-ui, sans-serif">${c.seg.shortLabel}</text>
+              <text x="${c.x.toFixed(1)}" y="${height - padBottom + 18}" text-anchor="middle" fill="${isSel ? '#f59e0b' : '#94a3b8'}" font-size="11" font-weight="${isSel ? '800' : '600'}" font-family="system-ui, sans-serif">${c.seg.shortLabel}</text>
             `);
             if (isSel || coords.length <= 7) {
               parts.push(`
-                <text x="${c.x.toFixed(1)}" y="${(c.y - 12).toFixed(1)}" text-anchor="middle" fill="${isSel ? '#ffffff' : '#fde68a'}" font-size="11" font-weight="700" font-family="system-ui, sans-serif">${c.seg.velMs.toFixed(2)}</text>
+                <text x="${c.x.toFixed(1)}" y="${(c.y - 12).toFixed(1)}" text-anchor="middle" fill="${isSel ? '#f59e0b' : '#94a3b8'}" font-size="11" font-weight="700" font-family="system-ui, sans-serif">${c.seg.velMs.toFixed(2)}</text>
               `);
             }
             parts.push(`
@@ -2691,7 +3567,7 @@
           });
 
           parts.push(`
-            <text x="${padLeft}" y="13" text-anchor="start" fill="#cbd5e1" font-size="11" font-weight="700" font-family="system-ui, sans-serif">Velocidad (m/s)</text>
+            <text x="${padLeft}" y="13" text-anchor="start" fill="#94a3b8" font-size="11" font-weight="700" font-family="system-ui, sans-serif">m/s</text>
           `);
 
           svg.innerHTML = parts.join('');
@@ -2725,7 +3601,7 @@
                 <tr data-row-idx="${idx}" class="chart-table-row ${idx === selIdx ? 'selected' : ''}" style="cursor:pointer;">
                   <td class="fw-bold c-white">${escapeHtml(seg.label)}</td>
                   <td class="text-right c-sky">${seg.spanDistM.toLocaleString('es-AR')} m</td>
-                  <td class="text-right" style="color:#cbd5e1;">${formatDuration(seg.difSec)}</td>
+                  <td class="text-right">${formatDuration(seg.difSec)}</td>
                   <td class="text-right fw-extra c-amber">${seg.velMs.toFixed(2)}</td>
                   <td class="text-right fw-bold ${deltaClass}">${deltaMsStr}</td>
                   <td class="text-right fw-bold ${deltaClass}">${deltaPctStr}</td>
@@ -2750,6 +3626,7 @@
       function buildSummaryText(m) {
         const pigName = getEffectivePigType(appState);
         const isGas = appState.fluidMode === 'gas';
+        const verTag = (appConfig.appVersion || 'v2.2.0').trim();
         const fluidLine = isGas
           ? `Fluido: Gas | ${m.gasDay.toLocaleString('es-AR')} m³/día (${m.gasM3h.toFixed(1)} m³/h · Vel. real P,T,Z: ${m.gasRealVelMs.toFixed(2)} m/s · Sup.: ${m.gasVelMs.toFixed(2)} m/s)`
           : `Fluido: Líquido | ${m.liquidM3h} m³/h | Cap. total: ${m.totalCapM3.toFixed(2)} m³ | Pos. aprox.: ${m.approxKm.toFixed(2)} km (±${appState.errorKm} km)`;
@@ -2760,19 +3637,19 @@
             : '--';
 
         const lines = [
-          `SCRAPER TRACK by Fran SaLou`,
-          `Tipo de PIG / Equipo: ${pigName}`,
+          `SCRAPER TRACK (${verTag}) by Fran SaLou`,
+          `PIG: ${pigName}`,
           `Lanzamiento: ${appState.launchTime || '--:--'} | Longitud: ${m.kmTotal.toFixed(1)} km | Paso base: ${m.stepMeters} m`,
           `Ducto: ${appState.inchNominal}" (Ø ext ${appState.odMm} mm, esp ${appState.wallMm} mm)${isGas ? ` | P: ${m.pressure} bar · T: ${m.gasTempC.toFixed(1)} °C · Z: ${m.gasZ.toFixed(2)}` : ''}`,
           `Media tiempo: ${formatDuration(m.avgDifSec)} | Vel. media: ${avgVelSummary} | % Carrera: ${m.pctCarrera.toFixed(1)}% | Llegada est.: ${formatClockFromSeconds(m.horaLlegadaSec)}`,
           fluidLine,
-          '--- Registro por PK y Recepción ---',
+          '--- PK & Recepción ---',
         ];
 
         m.rows.forEach((r) => {
           const difStr = r.rowType === 'launch' ? '—' : formatDuration(r.difSec);
           const velStr = r.rowType === 'launch' ? '—' : r.velMs !== null ? `${r.velMs.toFixed(2)} m/s` : '--';
-          lines.push(`${r.label.padEnd(9)} | ${r.distanceM} m (${r.distanceKm.toFixed(2)} km) | Hora: ${r.timeStr || '--:--'} | Dif: ${difStr} | Vel: ${velStr}`);
+          lines.push(`${r.label.padEnd(9)} | ${r.distanceM} m (${r.distanceKm.toFixed(2)} km) | ${r.timeStr || '--:--'} | Dif: ${difStr} | Vel: ${velStr}`);
         });
 
         return lines.join('\n');
@@ -2780,9 +3657,11 @@
 
       function buildCsvText(m) {
         const pigName = getEffectivePigType(appState);
-        const header = ['Tipo_PIG', 'Fluido', 'Punto', 'Distancia_m', 'Distancia_km', 'Tramo_m', 'Hora_Pasaje', 'Dif_seg', 'Dif', 'TA_seg', 'TA', 'Vel_ms'].join(',');
+        const verTag = (appConfig.appVersion || 'v2.2.0').trim();
+        const header = ['Version', 'Tipo_PIG', 'Fluido', 'Punto', 'Distancia_m', 'Distancia_km', 'Tramo_m', 'Hora_Pasaje', 'Dif_seg', 'Dif', 'TA_seg', 'TA', 'Vel_ms'].join(',');
         const body = m.rows.map((r) =>
           [
+            `"${verTag.replace(/"/g, '""')}"`,
             `"${pigName.replace(/"/g, '""')}"`,
             `"${appState.fluidMode === 'gas' ? 'Gas' : 'Liquido'}"`,
             `"${r.label}"`,
@@ -2813,7 +3692,7 @@
           setTimeout(() => URL.revokeObjectURL(url), 1000);
           showToast(`Exportado: ${filename}`, 'success');
         } catch (_err) {
-          showToast('No se pudo descargar el archivo en este entorno', 'warn');
+          showToast('No se pudo descargar en este entorno', 'warn');
         }
       }
 
@@ -2821,13 +3700,13 @@
         try {
           if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
             navigator.clipboard.writeText(text).then(
-              () => showToast('Resumen copiado al portapapeles', 'success'),
+              () => showToast('Copiado al portapapeles', 'success'),
               () => fallbackCopy(text)
             );
             return;
           }
         } catch (_err) {
-          // Usar respaldo DOM
+          // Respaldo DOM
         }
         fallbackCopy(text);
       }
@@ -2843,10 +3722,14 @@
           ta.select();
           document.execCommand('copy');
           document.body.removeChild(ta);
-          showToast('Resumen copiado al portapapeles', 'success');
+          showToast('Copiado al portapapeles', 'success');
         } catch (_err) {
-          showToast('Copiá el texto desde la vista previa', 'warn');
+          showToast('No se pudo copiar', 'warn');
         }
+      }
+
+      function persistConfig() {
+        writeStorageSafe(STORAGE_KEY_CONFIG, JSON.stringify(appConfig));
       }
 
       function persistState() {
@@ -2858,6 +3741,21 @@
       }
 
       function loadPersistedData() {
+        try {
+          const rawCfg = readStorageSafe(STORAGE_KEY_CONFIG);
+          if (rawCfg) {
+            const parsedCfg = JSON.parse(rawCfg);
+            if (parsedCfg && typeof parsedCfg === 'object') {
+              const defCfg = createDefaultConfig();
+              appConfig = Object.assign({}, defCfg, parsedCfg, {
+                presets: Array.isArray(parsedCfg.presets) ? parsedCfg.presets : defCfg.presets,
+              });
+            }
+          }
+        } catch (_err) {
+          appConfig = createDefaultConfig();
+        }
+
         try {
           const rawState = readStorageSafe(STORAGE_KEY_STATE);
           if (rawState) {
@@ -2921,9 +3819,9 @@
           persistHistory();
           if (input && !customName) input.value = '';
           renderHistoryView(m);
-          showToast(`Guardada: ${item.name}`, 'success');
+          showToast(`${item.name}`, 'success');
         } catch (_err) {
-          showToast('No se pudo guardar la corrida', 'warn');
+          showToast('Error al guardar', 'warn');
         }
       }
 
@@ -2931,12 +3829,12 @@
         try {
           const badge = document.getElementById('storageModeBadge');
           if (badge) {
-            badge.textContent = usingMemoryFallback ? 'Memoria temporal segura' : 'Almacenamiento local offline';
+            badge.textContent = usingMemoryFallback ? 'Memoria temporal' : 'Offline OK';
           }
 
           const countEl = document.getElementById('savedRunsCount');
           if (countEl) {
-            countEl.textContent = `${savedRuns.length} ${savedRuns.length === 1 ? 'corrida' : 'corridas'}`;
+            countEl.textContent = `${savedRuns.length}`;
           }
 
           const previewEl = document.getElementById('reportPreviewText');
@@ -2949,8 +3847,8 @@
 
           if (savedRuns.length === 0) {
             listEl.innerHTML = `
-              <div style="border: 1px dashed var(--border); border-radius: 12px; padding: 16px; text-align: center; font-size: 12px; color: #94a3b8;">
-                No hay corridas guardadas todavía. Tocá "Guardar corrida" para registrar una.
+              <div style="border: 1px dashed var(--border); border-radius: 12px; padding: 16px; text-align: center; font-size: 12px; color: var(--text-muted);">
+                —
               </div>
             `;
             return;
@@ -2959,17 +3857,17 @@
           listEl.innerHTML = savedRuns
             .map((run) => {
               const runPig = run.pigType || (run.summary && run.summary.pigType) || getEffectivePigType(run.snapshot);
-              const runFluid = ((run.summary && run.summary.fluidMode) || (run.snapshot && run.snapshot.fluidMode)) === 'gas' ? 'Gas' : 'Líquido';
+              const runFluid = ((run.summary && run.summary.fluidMode) || (run.snapshot && run.snapshot.fluidMode)) === 'gas' ? 'Gas' : tr('btnLiquid');
               return `
                 <div class="run-item">
                   <div style="min-width:0;">
                     <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
                       <span class="fw-extra c-white" style="font-size:14px;">${escapeHtml(run.name)}</span>
                       <span class="badge-chip btn-amber-soft">${escapeHtml(runPig)}</span>
-                      <span class="badge-chip ${runFluid === 'Gas' ? 'btn-emerald-soft' : 'btn-sky-soft'}">${runFluid}</span>
+                      <span class="badge-chip ${runFluid === 'Gas' ? 'btn-emerald-soft' : 'btn-sky-soft'}">${escapeHtml(runFluid)}</span>
                     </div>
                     <div class="c-muted tabular-nums" style="font-size:12px; margin-top:3px;">
-                      ${escapeHtml(run.savedAt)} · Lanz ${escapeHtml((run.summary && run.summary.launchTime) || '--:--')} · ${Number((run.summary && run.summary.pctCarrera) || 0).toFixed(1)}% · Vel ${
+                      ${escapeHtml(run.savedAt)} · ${escapeHtml((run.summary && run.summary.launchTime) || '--:--')} · ${Number((run.summary && run.summary.pctCarrera) || 0).toFixed(1)}% · ${
                         run.summary && run.summary.avgVelMs !== null && run.summary.avgVelMs !== undefined
                           ? formatAvgSpeed(Number(run.summary.avgVelMs))
                           : '--'
@@ -2978,10 +3876,10 @@
                   </div>
                   <div class="btn-row" style="flex-shrink:0;">
                     <button type="button" data-load-run="${escapeHtml(run.id)}" class="load-run-btn btn btn-amber-soft btn-xs">
-                      Cargar
+                      ${appConfig.lang === 'en' ? 'Load' : 'Cargar'}
                     </button>
                     <button type="button" data-del-run="${escapeHtml(run.id)}" class="del-run-btn btn btn-danger btn-xs">
-                      Borrar
+                      ${appConfig.lang === 'en' ? 'Delete' : 'Borrar'}
                     </button>
                   </div>
                 </div>
@@ -2997,9 +3895,9 @@
                 appState = Object.assign(createDefaultState(), JSON.parse(JSON.stringify(found.snapshot)));
                 appState.activeTab = 'carrera';
                 persistState();
-                renderAll();
+                renderAll(true);
                 switchTab('carrera');
-                showToast(`Corrida cargada: ${found.name}`, 'success');
+                showToast(found.name, 'success');
               }
             });
           });
@@ -3007,12 +3905,140 @@
           listEl.querySelectorAll('.del-run-btn').forEach((btn) => {
             btn.addEventListener('click', () => {
               const id = btn.getAttribute('data-del-run');
-              savedRuns = savedRuns.filter((r) => r.id !== id);
-              persistHistory();
-              renderHistoryView(computeMetrics());
-              showToast('Corrida borrada', 'info');
+              runGuardedAction('del_run_' + id, 'Tocá Borrar de nuevo para confirmar', () => {
+                savedRuns = savedRuns.filter((r) => r.id !== id);
+                persistHistory();
+                renderHistoryView(computeMetrics());
+                showToast('OK', 'info');
+              });
             });
           });
+        } catch (_err) {
+          // Ignorar
+        }
+      }
+
+      function renderConfigView() {
+        try {
+          document.querySelectorAll('#themeSegGroup .seg-btn').forEach((btn) => {
+            const val = btn.getAttribute('data-theme-val');
+            btn.className = 'seg-btn' + (appConfig.theme === val ? ' active-amber' : '');
+          });
+
+          document.querySelectorAll('#langSegGroup .seg-btn').forEach((btn) => {
+            const val = btn.getAttribute('data-lang-val');
+            btn.className = 'seg-btn' + (appConfig.lang === val ? ' active-emerald' : '');
+          });
+
+          const verInput = document.getElementById('inputAppVersion');
+          if (verInput && document.activeElement !== verInput) {
+            verInput.value = appConfig.appVersion || 'v2.2.0';
+          }
+
+          const cfgMs = document.getElementById('cfgBtnVelMs');
+          const cfgKmh = document.getElementById('cfgBtnVelKmh');
+          if (cfgMs) cfgMs.className = appState.avgVelUnit === 'ms' ? 'seg-btn active-emerald' : 'seg-btn';
+          if (cfgKmh) cfgKmh.className = appState.avgVelUnit === 'kmh' ? 'seg-btn active-emerald' : 'seg-btn';
+
+          document.querySelectorAll('[data-dist-unit]').forEach((btn) => {
+            const u = btn.getAttribute('data-dist-unit');
+            btn.className = 'seg-btn' + (appConfig.distUnit === u ? ' active-sky' : '');
+          });
+
+          const minInput = document.getElementById('inputVelMinAlert');
+          const maxInput = document.getElementById('inputVelMaxAlert');
+          if (minInput && document.activeElement !== minInput) minInput.value = appConfig.velMinAlert;
+          if (maxInput && document.activeElement !== maxInput) maxInput.value = appConfig.velMaxAlert;
+
+          const syncSwitch = (id, isOn, onText = 'ON', offText = 'OFF') => {
+            const btn = document.getElementById(id);
+            if (!btn) return;
+            btn.textContent = isOn ? onText : offText;
+            btn.className = 'switch-btn' + (isOn ? ' on' : '');
+          };
+
+          syncSwitch('btnToggleVelAlert', appConfig.velAlertEnabled, 'ON', 'OFF');
+          syncSwitch('btnSwConfirm', appConfig.confirmDestructive, 'ON', 'OFF');
+          syncSwitch('btnSwSeconds', appConfig.showSeconds, 'ON', 'OFF');
+          syncSwitch('btnSwLarge', appConfig.fieldLargeMode, 'ON', 'OFF');
+          syncSwitch('btnSwAutoClock', appConfig.autoSyncClockOnVol, 'ON', 'OFF');
+
+          const presetsEl = document.getElementById('presetsListContainer');
+          if (presetsEl) {
+            const presets = appConfig.presets || [];
+            if (presets.length === 0) {
+              presetsEl.innerHTML = `<div class="c-muted" style="font-size:12px;">—</div>`;
+            } else {
+              presetsEl.innerHTML = presets
+                .map((p) => {
+                  const modeTag = p.fluidMode === 'gas' ? `Gas · ${p.pressure} bar` : `Líquido · ${p.liquidM3h} m³/h`;
+                  return `
+                    <div class="preset-card">
+                      <div>
+                        <div class="fw-bold c-white" style="font-size:13px;">${escapeHtml(p.name)}</div>
+                        <div class="c-muted tabular-nums" style="font-size:11px;">${p.inchNominal}" · OD ${p.odMm} mm · Esp ${p.wallMm} mm · ${escapeHtml(modeTag)}</div>
+                      </div>
+                      <div class="btn-row">
+                        <button type="button" data-apply-preset="${escapeHtml(p.id)}" class="apply-preset-btn btn btn-amber-soft btn-xs">
+                          ${appConfig.lang === 'en' ? 'Apply' : 'Aplicar'}
+                        </button>
+                        <button type="button" data-del-preset="${escapeHtml(p.id)}" class="del-preset-btn btn btn-danger btn-xs">
+                          ×
+                        </button>
+                      </div>
+                    </div>
+                  `;
+                })
+                .join('');
+
+              presetsEl.querySelectorAll('.apply-preset-btn').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                  const id = btn.getAttribute('data-apply-preset');
+                  const pr = (appConfig.presets || []).find((x) => x.id === id);
+                  if (!pr) return;
+                  appState.fluidMode = pr.fluidMode || 'liquid';
+                  appState.inchNominal = Number(pr.inchNominal) || 8;
+                  appState.odMm = Number(pr.odMm) || 219.075;
+                  appState.wallMm = Number(pr.wallMm) || 6.4;
+                  appState.liquidM3h = Number(pr.liquidM3h) || 64;
+                  appState.gasDay = Number(pr.gasDay) || 900000;
+                  appState.pressure = Number(pr.pressure) || 84;
+                  appState.gasTempC = Number(pr.gasTempC) || 20;
+                  appState.gasZ = Number(pr.gasZ) || 0.9;
+                  appState.errorKm = Number(pr.errorKm) || 1.5;
+                  persistState();
+                  renderAll(false);
+                  showToast(pr.name, 'success');
+                });
+              });
+
+              presetsEl.querySelectorAll('.del-preset-btn').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                  const id = btn.getAttribute('data-del-preset');
+                  appConfig.presets = (appConfig.presets || []).filter((x) => x.id !== id);
+                  persistConfig();
+                  renderConfigView();
+                });
+              });
+            }
+          }
+
+          let totalBytes = 0;
+          [STORAGE_KEY_STATE, STORAGE_KEY_HISTORY, STORAGE_KEY_CONFIG].forEach((k) => {
+            const v = readStorageSafe(k);
+            if (v) totalBytes += v.length * 2;
+          });
+          const kbEl = document.getElementById('diagStorageSize');
+          if (kbEl) kbEl.textContent = `${(totalBytes / 1024).toFixed(1)} KB`;
+
+          const stEl = document.getElementById('diagStorageStatus');
+          if (stEl) stEl.textContent = usingMemoryFallback ? 'Memory fallback' : 'localStorage OK';
+
+          const hcEl = document.getElementById('diagHistoryCount');
+          if (hcEl) hcEl.textContent = String(savedRuns.length);
+
+          const pcEl = document.getElementById('diagPresetsCount');
+          if (pcEl) pcEl.textContent = String((appConfig.presets || []).length);
         } catch (_err) {
           // Ignorar
         }
@@ -3028,6 +4054,7 @@
 
       function renderAll(rebuildRows = true) {
         try {
+          applyAppearanceSettings();
           const m = computeMetrics();
           renderHeaderAndCarrera(m, rebuildRows);
           renderVolumenesView(m);
@@ -3036,6 +4063,9 @@
           }
           if (appState.activeTab === 'historial') {
             renderHistoryView(m);
+          }
+          if (appState.activeTab === 'configuracion') {
+            renderConfigView(m);
           }
         } catch (_err) {
           // Evitar bloqueo
@@ -3065,11 +4095,11 @@
         try {
           window.addEventListener('online', () => {
             updateNetworkBadge();
-            showToast('Conexión restablecida', 'info');
+            showToast('Online', 'info');
           });
           window.addEventListener('offline', () => {
             updateNetworkBadge();
-            showToast('Sin internet — operando 100% offline', 'warn');
+            showToast('Offline', 'warn');
           });
 
           document.querySelectorAll('.nav-tab-btn').forEach((btn) => {
@@ -3077,14 +4107,10 @@
           });
 
           const btnVelUnitMs = document.getElementById('btnVelUnitMs');
-          if (btnVelUnitMs) {
-            btnVelUnitMs.addEventListener('click', () => setAvgVelUnit('ms'));
-          }
+          if (btnVelUnitMs) btnVelUnitMs.addEventListener('click', () => setAvgVelUnit('ms'));
 
           const btnVelUnitKmh = document.getElementById('btnVelUnitKmh');
-          if (btnVelUnitKmh) {
-            btnVelUnitKmh.addEventListener('click', () => setAvgVelUnit('kmh'));
-          }
+          if (btnVelUnitKmh) btnVelUnitKmh.addEventListener('click', () => setAvgVelUnit('kmh'));
 
           const headerAvgVelBox = document.getElementById('headerAvgVelBox');
           if (headerAvgVelBox) {
@@ -3099,7 +4125,6 @@
               appState.fluidMode = 'liquid';
               persistState();
               renderAll(false);
-              showToast('Modo fluido: Líquido', 'info');
             });
           }
 
@@ -3109,7 +4134,6 @@
               appState.fluidMode = 'gas';
               persistState();
               renderAll(false);
-              showToast('Modo fluido: Gas (P, T, Z)', 'info');
             });
           }
 
@@ -3119,17 +4143,13 @@
               appState.pigType = pigSelectEl.value || 'MFL estándar';
               persistState();
               renderAll(false);
-              if (appState.activeTab === 'historial') {
-                renderHistoryView(computeMetrics());
-              }
+              if (appState.activeTab === 'historial') renderHistoryView(computeMetrics());
               if (appState.pigType === 'Personalizado / Otro') {
                 const customInput = document.getElementById('headerCustomPigInput');
                 if (customInput) {
                   customInput.classList.remove('hidden');
                   customInput.focus();
                 }
-              } else {
-                showToast(`Equipo: ${getEffectivePigType(appState)}`, 'info');
               }
             });
           }
@@ -3140,12 +4160,8 @@
               appState.customPigType = customPigInputEl.value;
               persistState();
               const activePigLabelEl = document.getElementById('headerActivePigLabel');
-              if (activePigLabelEl) {
-                activePigLabelEl.textContent = getEffectivePigType(appState);
-              }
-              if (appState.activeTab === 'historial') {
-                renderHistoryView(computeMetrics());
-              }
+              if (activePigLabelEl) activePigLabelEl.textContent = getEffectivePigType(appState);
+              if (appState.activeTab === 'historial') renderHistoryView(computeMetrics());
             });
           }
 
@@ -3164,7 +4180,6 @@
               appState.launchTime = getNowTimeString();
               persistState();
               renderAll(true);
-              showToast(`Lanzamiento: ${appState.launchTime}`, 'info');
             });
           }
 
@@ -3202,7 +4217,6 @@
               appState.pkDistances = {};
               persistState();
               renderAll(true);
-              showToast('Distancias de PK restablecidas al paso base', 'info');
             });
           }
 
@@ -3251,34 +4265,31 @@
               const rowType = btn.getAttribute('data-now-type');
               const pk = Number(btn.getAttribute('data-now-pk'));
               const nowStr = getNowTimeString();
-              let labelToast = '';
 
               if (rowType === 'launch') {
                 appState.launchTime = nowStr;
-                labelToast = 'Lanz';
               } else if (rowType === 'reception') {
                 appState.receptionTime = nowStr;
-                labelToast = 'Recepción';
               } else {
                 if (!appState.pkTimes) appState.pkTimes = {};
                 appState.pkTimes[pk] = nowStr;
-                labelToast = 'PK ' + pk;
               }
               persistState();
               renderAll(true);
-              showToast(`${labelToast}: ${nowStr}`, 'info');
             });
           }
 
           const btnClear = document.getElementById('btnClearPasses');
           if (btnClear) {
             btnClear.addEventListener('click', () => {
-              appState.pkTimes = {};
-              appState.receptionTime = '';
-              appState.selectedSegmentIndex = null;
-              persistState();
-              renderAll(true);
-              showToast('Horarios de PK y Recepción limpiados', 'warn');
+              runGuardedAction('clear_passes', 'Tocá de nuevo para limpiar horarios', () => {
+                appState.pkTimes = {};
+                appState.receptionTime = '';
+                appState.selectedSegmentIndex = null;
+                persistState();
+                renderAll(true);
+                showToast('OK', 'warn');
+              });
             });
           }
 
@@ -3292,9 +4303,7 @@
             inchSelect.addEventListener('change', () => {
               const inch = Number(inchSelect.value) || 8;
               appState.inchNominal = inch;
-              if (INCH_TO_OD_MM[inch]) {
-                appState.odMm = INCH_TO_OD_MM[inch];
-              }
+              if (INCH_TO_OD_MM[inch]) appState.odMm = INCH_TO_OD_MM[inch];
               persistState();
               renderAll(false);
             });
@@ -3317,7 +4326,6 @@
               appState.currentTime = getNowTimeString();
               persistState();
               renderAll(false);
-              showToast(`Hora actual: ${appState.currentTime}`, 'info');
             });
           }
 
@@ -3337,7 +4345,6 @@
               appState.errorKm = def.errorKm;
               persistState();
               renderAll(false);
-              showToast('Parámetros de ducto restablecidos', 'info');
             });
           }
 
@@ -3360,25 +4367,23 @@
           }
 
           const btnSaveHist = document.getElementById('btnSaveRunToHistory');
-          if (btnSaveHist) {
-            btnSaveHist.addEventListener('click', () => saveRunToHistory());
-          }
+          if (btnSaveHist) btnSaveHist.addEventListener('click', () => saveRunToHistory());
 
           const btnResetAll = document.getElementById('btnResetAllDefaults');
           if (btnResetAll) {
             btnResetAll.addEventListener('click', () => {
-              appState = createDefaultState();
-              persistState();
-              renderAll(true);
-              switchTab('carrera');
-              showToast('Corrida reiniciada a valores base', 'success');
+              runGuardedAction('reset_all', 'Tocá de nuevo para reiniciar la corrida', () => {
+                appState = createDefaultState();
+                persistState();
+                renderAll(true);
+                switchTab('carrera');
+                showToast('OK', 'success');
+              });
             });
           }
 
           const btnCopy = document.getElementById('btnCopySummary');
-          if (btnCopy) {
-            btnCopy.addEventListener('click', () => copyTextSafe(buildSummaryText(computeMetrics())));
-          }
+          if (btnCopy) btnCopy.addEventListener('click', () => copyTextSafe(buildSummaryText(computeMetrics())));
 
           const btnCsv = document.getElementById('btnExportCsv');
           if (btnCsv) {
@@ -3395,10 +4400,12 @@
               const payload = JSON.stringify(
                 {
                   app: 'SCRAPER TRACK by Fran SaLou',
+                  version: appConfig.appVersion,
                   pigType: pigName,
                   fluidMode: appState.fluidMode,
                   exportedAt: new Date().toISOString(),
                   state: appState,
+                  config: appConfig,
                   kpis: {
                     pigType: pigName,
                     fluidMode: appState.fluidMode,
@@ -3425,12 +4432,155 @@
               triggerDownload(payload, 'scraper_track_fran_salou.json', 'application/json;charset=utf-8;');
             });
           }
+
+          // Eventos de Configuración
+          document.querySelectorAll('#themeSegGroup .seg-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              appConfig.theme = btn.getAttribute('data-theme-val') || 'amber';
+              persistConfig();
+              renderAll(false);
+            });
+          });
+
+          document.querySelectorAll('#langSegGroup .seg-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              appConfig.lang = btn.getAttribute('data-lang-val') || 'es';
+              persistConfig();
+              renderAll(true);
+            });
+          });
+
+          const verInput = document.getElementById('inputAppVersion');
+          if (verInput) {
+            verInput.addEventListener('input', () => {
+              appConfig.appVersion = verInput.value;
+              persistConfig();
+              const verTag = document.getElementById('headerVersionTag');
+              if (verTag) verTag.textContent = (appConfig.appVersion || 'v2.2.0').trim() || 'v2.2.0';
+            });
+          }
+
+          const btnDefVer = document.getElementById('btnDefaultVersion');
+          if (btnDefVer) {
+            btnDefVer.addEventListener('click', () => {
+              appConfig.appVersion = 'v2.2.0';
+              persistConfig();
+              renderAll(false);
+            });
+          }
+
+          const cfgMs = document.getElementById('cfgBtnVelMs');
+          const cfgKmh = document.getElementById('cfgBtnVelKmh');
+          if (cfgMs) cfgMs.addEventListener('click', () => setAvgVelUnit('ms'));
+          if (cfgKmh) cfgKmh.addEventListener('click', () => setAvgVelUnit('kmh'));
+
+          document.querySelectorAll('[data-dist-unit]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              appConfig.distUnit = btn.getAttribute('data-dist-unit') || 'km_m';
+              persistConfig();
+              renderAll(true);
+            });
+          });
+
+          const minAlertEl = document.getElementById('inputVelMinAlert');
+          if (minAlertEl) {
+            minAlertEl.addEventListener('input', () => {
+              const v = Number(minAlertEl.value);
+              appConfig.velMinAlert = Number.isFinite(v) && v >= 0 ? v : 0;
+              persistConfig();
+              renderAll(true);
+            });
+          }
+
+          const maxAlertEl = document.getElementById('inputVelMaxAlert');
+          if (maxAlertEl) {
+            maxAlertEl.addEventListener('input', () => {
+              const v = Number(maxAlertEl.value);
+              appConfig.velMaxAlert = Number.isFinite(v) && v >= 0 ? v : 0;
+              persistConfig();
+              renderAll(true);
+            });
+          }
+
+          const bindSwitch = (btnId, cfgKey, rebuild = false) => {
+            const btn = document.getElementById(btnId);
+            if (!btn) return;
+            btn.addEventListener('click', () => {
+              appConfig[cfgKey] = !appConfig[cfgKey];
+              persistConfig();
+              renderAll(rebuild);
+            });
+          };
+
+          bindSwitch('btnToggleVelAlert', 'velAlertEnabled', true);
+          bindSwitch('btnSwConfirm', 'confirmDestructive', false);
+          bindSwitch('btnSwSeconds', 'showSeconds', true);
+          bindSwitch('btnSwLarge', 'fieldLargeMode', false);
+          bindSwitch('btnSwAutoClock', 'autoSyncClockOnVol', false);
+
+          const btnSavePreset = document.getElementById('btnSaveCurrentAsPreset');
+          if (btnSavePreset) {
+            btnSavePreset.addEventListener('click', () => {
+              const modeStr = appState.fluidMode === 'gas' ? 'Gas' : 'Líquido';
+              const newPr = {
+                id: `preset_${Date.now()}`,
+                name: `${modeStr} ${appState.inchNominal}" (${appState.fluidMode === 'gas' ? appState.pressure + ' bar' : appState.liquidM3h + ' m³/h'})`,
+                fluidMode: appState.fluidMode,
+                inchNominal: appState.inchNominal,
+                odMm: appState.odMm,
+                wallMm: appState.wallMm,
+                liquidM3h: appState.liquidM3h,
+                gasDay: appState.gasDay,
+                pressure: appState.pressure,
+                gasTempC: appState.gasTempC,
+                gasZ: appState.gasZ,
+                errorKm: appState.errorKm,
+              };
+              appConfig.presets = [newPr, ...(appConfig.presets || [])].slice(0, 8);
+              persistConfig();
+              renderConfigView();
+              showToast(newPr.name, 'success');
+            });
+          }
+
+          const btnClearHistOnly = document.getElementById('btnClearHistoryOnly');
+          if (btnClearHistOnly) {
+            btnClearHistOnly.addEventListener('click', () => {
+              runGuardedAction('clear_hist_only', 'Tocá de nuevo para borrar todo el historial', () => {
+                savedRuns = [];
+                persistHistory();
+                renderConfigView();
+                showToast('OK', 'warn');
+              });
+            });
+          }
+
+          const btnTestStorage = document.getElementById('btnTestStorageToast');
+          if (btnTestStorage) {
+            btnTestStorage.addEventListener('click', () => {
+              persistState();
+              persistConfig();
+              persistHistory();
+              renderConfigView();
+              showToast(usingMemoryFallback ? 'Memory fallback' : 'localStorage OK', 'success');
+            });
+          }
+
+          const btnResetCfgAll = document.getElementById('btnResetConfigAll');
+          if (btnResetCfgAll) {
+            btnResetCfgAll.addEventListener('click', () => {
+              appConfig = createDefaultConfig();
+              persistConfig();
+              renderAll(true);
+              showToast('OK', 'success');
+            });
+          }
         } catch (_err) {
           // Ignorar
         }
       }
 
-      function setupOfflinePwa() {
+      function setupManifestOnly() {
         try {
           const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="40" fill="#090d16"/><rect x="44" y="72" width="104" height="48" rx="22" fill="#111827" stroke="#f59e0b" stroke-width="10"/><line x1="72" y1="74" x2="72" y2="118" stroke="#fbbf24" stroke-width="8"/><line x1="96" y1="74" x2="96" y2="118" stroke="#10b981" stroke-width="8"/><line x1="120" y1="74" x2="120" y2="118" stroke="#38bdf8" stroke-width="8"/></svg>`;
           const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(iconSvg);
@@ -3468,7 +4618,7 @@
           bindEvents();
           renderAll(true);
           switchTab(appState.activeTab || 'carrera');
-          setupOfflinePwa();
+          setupManifestOnly();
         } catch (_err) {
           // Garantizar renderizado
         }
