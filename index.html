@@ -141,7 +141,6 @@
       cursor: pointer;
     }
 
-    /* Header */
     .app-header {
       position: sticky;
       top: 0;
@@ -380,7 +379,6 @@
       font-weight: 700 !important;
     }
 
-    /* Toast */
     .toast-banner {
       position: fixed;
       top: 82px;
@@ -423,18 +421,9 @@
       color: #fde68a;
     }
 
-    /* Cards & Layout */
-    .stack-4 > * + * {
-      margin-top: 16px;
-    }
-
-    .stack-3 > * + * {
-      margin-top: 12px;
-    }
-
-    .stack-2 > * + * {
-      margin-top: 8px;
-    }
+    .stack-4 > * + * { margin-top: 16px; }
+    .stack-3 > * + * { margin-top: 12px; }
+    .stack-2 > * + * { margin-top: 8px; }
 
     .card {
       background: var(--card);
@@ -444,9 +433,7 @@
     }
 
     @media (min-width: 640px) {
-      .card {
-        padding: 16px;
-      }
+      .card { padding: 16px; }
     }
 
     .card-flush {
@@ -478,9 +465,7 @@
     }
 
     @media (min-width: 640px) {
-      .section-title {
-        font-size: 16px;
-      }
+      .section-title { font-size: 16px; }
     }
 
     .section-desc {
@@ -496,7 +481,6 @@
       gap: 8px;
     }
 
-    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -511,9 +495,7 @@
       color: #e2e8f0;
     }
 
-    .btn:hover {
-      background: #22304a;
-    }
+    .btn:hover { background: #22304a; }
 
     .btn-primary {
       background: var(--amber-light);
@@ -522,9 +504,7 @@
       font-weight: 900;
     }
 
-    .btn-primary:hover {
-      background: #fcd34d;
-    }
+    .btn-primary:hover { background: #fcd34d; }
 
     .btn-danger {
       background: rgba(244, 63, 94, 0.15);
@@ -532,9 +512,7 @@
       color: #fda4af;
     }
 
-    .btn-danger:hover {
-      background: rgba(244, 63, 94, 0.25);
-    }
+    .btn-danger:hover { background: rgba(244, 63, 94, 0.25); }
 
     .btn-amber-soft {
       background: rgba(245, 158, 11, 0.18);
@@ -560,7 +538,6 @@
       min-height: 44px;
     }
 
-    /* Form grids */
     .field-label {
       display: block;
       font-size: 11px;
@@ -584,9 +561,7 @@
     }
 
     @media (min-width: 640px) {
-      .grid-3 {
-        grid-template-columns: repeat(3, 1fr);
-      }
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
     }
 
     .grid-geom {
@@ -596,15 +571,11 @@
     }
 
     @media (min-width: 640px) {
-      .grid-geom {
-        grid-template-columns: repeat(3, 1fr);
-      }
+      .grid-geom { grid-template-columns: repeat(3, 1fr); }
     }
 
     @media (min-width: 900px) {
-      .grid-geom {
-        grid-template-columns: repeat(5, 1fr);
-      }
+      .grid-geom { grid-template-columns: repeat(5, 1fr); }
     }
 
     .grid-gas {
@@ -614,12 +585,9 @@
     }
 
     @media (min-width: 900px) {
-      .grid-gas {
-        grid-template-columns: repeat(4, 1fr);
-      }
+      .grid-gas { grid-template-columns: repeat(4, 1fr); }
     }
 
-    /* KPI Strip */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -627,15 +595,11 @@
     }
 
     @media (min-width: 640px) {
-      .kpi-grid {
-        grid-template-columns: repeat(4, 1fr);
-      }
+      .kpi-grid { grid-template-columns: repeat(4, 1fr); }
     }
 
     @media (min-width: 960px) {
-      .kpi-grid {
-        grid-template-columns: repeat(7, 1fr);
-      }
+      .kpi-grid { grid-template-columns: repeat(7, 1fr); }
     }
 
     .kpi-card {
@@ -652,9 +616,7 @@
     }
 
     @media (min-width: 640px) {
-      .kpi-card.highlight {
-        grid-column: span 1;
-      }
+      .kpi-card.highlight { grid-column: span 1; }
     }
 
     .kpi-head-row {
@@ -706,12 +668,9 @@
     }
 
     @media (min-width: 640px) {
-      .kpi-value {
-        font-size: 17px;
-      }
+      .kpi-value { font-size: 17px; }
     }
 
-    /* Progress bar */
     .progress-card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -738,7 +697,6 @@
       transition: width 0.25s ease;
     }
 
-    /* PK Table / Rows */
     .table-card-head {
       padding: 12px 16px;
       border-bottom: 1px solid var(--border);
@@ -749,9 +707,7 @@
       gap: 8px;
     }
 
-    .pk-desktop-head {
-      display: none;
-    }
+    .pk-desktop-head { display: none; }
 
     @media (min-width: 820px) {
       .pk-desktop-head {
@@ -777,22 +733,13 @@
       gap: 8px;
     }
 
-    .pk-row:last-child {
-      border-bottom: none;
-    }
-
-    .pk-row.is-launch {
-      background: rgba(245, 158, 11, 0.08);
-    }
-
+    .pk-row:last-child { border-bottom: none; }
+    .pk-row.is-launch { background: rgba(245, 158, 11, 0.08); }
     .pk-row.is-reception {
       background: rgba(16, 185, 129, 0.09);
       border-top: 1px solid rgba(16, 185, 129, 0.35);
     }
-
-    .pk-row:hover {
-      background-color: rgba(23, 32, 51, 0.45);
-    }
+    .pk-row:hover { background-color: rgba(23, 32, 51, 0.45); }
 
     @media (min-width: 820px) {
       .pk-row {
@@ -818,13 +765,8 @@
       color: #fff;
     }
 
-    .pk-badge.launch {
-      color: var(--amber-light);
-    }
-
-    .pk-badge.reception {
-      color: var(--emerald-light);
-    }
+    .pk-badge.launch { color: var(--amber-light); }
+    .pk-badge.reception { color: var(--emerald-light); }
 
     .pk-tag {
       font-size: 9px;
@@ -888,19 +830,13 @@
     }
 
     @media (min-width: 820px) {
-      .pk-metrics-mobile {
-        display: contents;
-      }
+      .pk-metrics-mobile { display: contents; }
     }
 
-    .pk-metric-box {
-      text-align: left;
-    }
+    .pk-metric-box { text-align: left; }
 
     @media (min-width: 820px) {
-      .pk-metric-box {
-        text-align: right;
-      }
+      .pk-metric-box { text-align: right; }
     }
 
     .pk-metric-lbl {
@@ -910,12 +846,9 @@
     }
 
     @media (min-width: 820px) {
-      .pk-metric-lbl {
-        display: none;
-      }
+      .pk-metric-lbl { display: none; }
     }
 
-    /* Segmented control */
     .seg-group {
       display: inline-flex;
       background: var(--bg);
@@ -947,7 +880,6 @@
       border-color: rgba(16, 185, 129, 0.5);
     }
 
-    /* Volume result cards */
     .res-grid-4 {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -955,9 +887,7 @@
     }
 
     @media (min-width: 640px) {
-      .res-grid-4 {
-        grid-template-columns: repeat(4, 1fr);
-      }
+      .res-grid-4 { grid-template-columns: repeat(4, 1fr); }
     }
 
     .res-box {
@@ -967,16 +897,8 @@
       padding: 12px;
     }
 
-    .res-lbl {
-      font-size: 11px;
-      color: var(--text-muted);
-    }
-
-    .res-val {
-      margin-top: 3px;
-      font-size: 16px;
-      font-weight: 800;
-    }
+    .res-lbl { font-size: 11px; color: var(--text-muted); }
+    .res-val { margin-top: 3px; font-size: 16px; font-weight: 800; }
 
     .detail-panel {
       background: var(--card-alt);
@@ -1000,7 +922,6 @@
       border-top: 1px solid rgba(36, 49, 73, 0.8);
     }
 
-    /* Chart */
     .inspector-grid {
       background: var(--card-alt);
       border: 1px solid rgba(245, 158, 11, 0.35);
@@ -1012,9 +933,7 @@
     }
 
     @media (min-width: 640px) {
-      .inspector-grid {
-        grid-template-columns: repeat(4, 1fr);
-      }
+      .inspector-grid { grid-template-columns: repeat(4, 1fr); }
     }
 
     .svg-box {
@@ -1031,12 +950,9 @@
       height: 265px;
       display: block;
       user-select: none;
-      touch-action: manipulation;
     }
 
-    .data-table-wrap {
-      overflow-x: auto;
-    }
+    .data-table-wrap { overflow-x: auto; }
 
     table.data-table {
       width: 100%;
@@ -1059,11 +975,8 @@
       border-bottom: 1px solid rgba(36, 49, 73, 0.65);
     }
 
-    table.data-table tr.selected {
-      background: rgba(245, 158, 11, 0.14);
-    }
+    table.data-table tr.selected { background: rgba(245, 158, 11, 0.14); }
 
-    /* History & Preview */
     .run-item {
       background: var(--bg);
       border: 1px solid var(--border);
@@ -1105,7 +1018,6 @@
       line-height: 1.5;
     }
 
-    /* Bottom Navigation */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -1154,7 +1066,6 @@
       margin-bottom: 2px;
     }
 
-    /* Color utilities */
     .c-white { color: #ffffff; }
     .c-amber { color: var(--amber-light); }
     .c-amber-soft { color: #fde68a; }
@@ -1170,8 +1081,6 @@
 
 <body>
   <div id="appShell" class="app-shell">
-
-    <!-- Encabezado superior fijo -->
     <header class="app-header">
       <div class="header-inner">
         <div class="header-top">
@@ -1267,10 +1176,7 @@
     </div>
 
     <main class="app-main">
-
-      <!-- ================================================================= -->
-      <!-- VISTA 1: CARRERA                                                  -->
-      <!-- ================================================================= -->
+      <!-- VISTA 1: CARRERA -->
       <section id="tab-carrera" class="tab-panel stack-4">
         <div class="card stack-3">
           <div class="section-head">
@@ -1386,9 +1292,7 @@
         </div>
       </section>
 
-      <!-- ================================================================= -->
-      <!-- VISTA 2: VOLÚMENES                                                -->
-      <!-- ================================================================= -->
+      <!-- VISTA 2: VOLÚMENES -->
       <section id="tab-volumenes" class="tab-panel hidden stack-4">
         <div class="card stack-4">
           <div class="section-head" style="border-bottom: 1px solid var(--border); padding-bottom: 12px;">
@@ -1605,9 +1509,7 @@
         </div>
       </section>
 
-      <!-- ================================================================= -->
-      <!-- VISTA 3: GRÁFICO                                                  -->
-      <!-- ================================================================= -->
+      <!-- VISTA 3: GRÁFICO -->
       <section id="tab-grafico" class="tab-panel hidden stack-4">
         <div class="card stack-4">
           <div class="section-head" style="border-bottom: 1px solid var(--border); padding-bottom: 12px;">
@@ -1675,9 +1577,7 @@
         </div>
       </section>
 
-      <!-- ================================================================= -->
-      <!-- VISTA 4: HISTORIAL                                                -->
-      <!-- ================================================================= -->
+      <!-- VISTA 4: HISTORIAL -->
       <section id="tab-historial" class="tab-panel hidden stack-4">
         <div class="card stack-3">
           <div class="section-head">
@@ -2331,7 +2231,32 @@
         }
       }
 
-      function renderHeaderAndCarrera(m) {
+      function renderKpisOnly(m) {
+        const useKmh = appState.avgVelUnit === 'kmh';
+        const formattedAvgVel = formatAvgSpeed(m.avgVelMs);
+
+        document.getElementById('headerProgress').textContent = `${m.pctCarrera.toFixed(1)}%`;
+        document.getElementById('headerAvgVel').textContent = formattedAvgVel;
+
+        const btnUnitMs = document.getElementById('btnVelUnitMs');
+        const btnUnitKmh = document.getElementById('btnVelUnitKmh');
+        if (btnUnitMs) btnUnitMs.classList.toggle('active', !useKmh);
+        if (btnUnitKmh) btnUnitKmh.classList.toggle('active', useKmh);
+
+        document.getElementById('kpiMediaTiempo').textContent = formatDuration(m.avgDifSec);
+        document.getElementById('kpiMediaVel').textContent = formattedAvgVel;
+        document.getElementById('kpiTiempoCarrera').textContent = formatDuration(m.tiempoCarreraSec);
+        document.getElementById('kpiPctCarrera').textContent = `${m.pctCarrera.toFixed(1)}%`;
+        document.getElementById('kpiDuracionProm').textContent = formatDuration(m.avgPkDurationSec);
+        document.getElementById('kpiRestante').textContent = formatDuration(m.remainingSec);
+        document.getElementById('kpiHoraLlegada').textContent = formatClockFromSeconds(m.horaLlegadaSec);
+
+        document.getElementById('carreraProgressBar').style.width = `${m.pctCarrera.toFixed(1)}%`;
+        document.getElementById('carreraProgressText').textContent = `${m.pctCarrera.toFixed(1)}%`;
+        document.getElementById('pkCountLabel').textContent = `${m.actualPkCount} PKs + Recepción`;
+      }
+
+      function renderHeaderAndCarrera(m, rebuildRows = true) {
         try {
           const pigSelectEl = document.getElementById('headerPigTypeSelect');
           const customPigInputEl = document.getElementById('headerCustomPigInput');
@@ -2351,17 +2276,6 @@
             activePigLabelEl.textContent = getEffectivePigType(appState);
           }
 
-          const useKmh = appState.avgVelUnit === 'kmh';
-          const formattedAvgVel = formatAvgSpeed(m.avgVelMs);
-
-          document.getElementById('headerProgress').textContent = `${m.pctCarrera.toFixed(1)}%`;
-          document.getElementById('headerAvgVel').textContent = formattedAvgVel;
-
-          const btnUnitMs = document.getElementById('btnVelUnitMs');
-          const btnUnitKmh = document.getElementById('btnVelUnitKmh');
-          if (btnUnitMs) btnUnitMs.classList.toggle('active', !useKmh);
-          if (btnUnitKmh) btnUnitKmh.classList.toggle('active', useKmh);
-
           const launchEl = document.getElementById('inputLaunchTime');
           if (launchEl && document.activeElement !== launchEl) {
             launchEl.value = appState.launchTime || '';
@@ -2380,17 +2294,9 @@
             btnResetCustomDist.classList.toggle('hidden', !m.hasAnyCustomDist);
           }
 
-          document.getElementById('kpiMediaTiempo').textContent = formatDuration(m.avgDifSec);
-          document.getElementById('kpiMediaVel').textContent = formattedAvgVel;
-          document.getElementById('kpiTiempoCarrera').textContent = formatDuration(m.tiempoCarreraSec);
-          document.getElementById('kpiPctCarrera').textContent = `${m.pctCarrera.toFixed(1)}%`;
-          document.getElementById('kpiDuracionProm').textContent = formatDuration(m.avgPkDurationSec);
-          document.getElementById('kpiRestante').textContent = formatDuration(m.remainingSec);
-          document.getElementById('kpiHoraLlegada').textContent = formatClockFromSeconds(m.horaLlegadaSec);
+          renderKpisOnly(m);
 
-          document.getElementById('carreraProgressBar').style.width = `${m.pctCarrera.toFixed(1)}%`;
-          document.getElementById('carreraProgressText').textContent = `${m.pctCarrera.toFixed(1)}%`;
-          document.getElementById('pkCountLabel').textContent = `${m.actualPkCount} PKs + Recepción`;
+          if (!rebuildRows) return;
 
           const container = document.getElementById('passRowsContainer');
           if (!container) return;
@@ -2792,14 +2698,11 @@
 
           svg.querySelectorAll('.chart-hit').forEach((el) => {
             const idx = Number(el.getAttribute('data-chart-idx'));
-            const pick = (ev) => {
-              ev.preventDefault();
+            el.addEventListener('click', () => {
               appState.selectedSegmentIndex = idx;
               persistState();
               renderChartView(computeMetrics());
-            };
-            el.addEventListener('click', pick);
-            el.addEventListener('touchend', pick, { passive: false });
+            });
           });
 
           tableBody.innerHTML = segments
@@ -2872,8 +2775,7 @@
           lines.push(`${r.label.padEnd(9)} | ${r.distanceM} m (${r.distanceKm.toFixed(2)} km) | Hora: ${r.timeStr || '--:--'} | Dif: ${difStr} | Vel: ${velStr}`);
         });
 
-        return lines.join('
-');
+        return lines.join('\n');
       }
 
       function buildCsvText(m) {
@@ -2895,8 +2797,7 @@
             r.velMs !== null ? r.velMs.toFixed(3) : '',
           ].join(',')
         );
-        return [header, ...body].join('
-');
+        return [header, ...body].join('\n');
       }
 
       function triggerDownload(content, filename, mimeType) {
@@ -3125,10 +3026,10 @@
           .replace(/"/g, '&quot;');
       }
 
-      function renderAll() {
+      function renderAll(rebuildRows = true) {
         try {
           const m = computeMetrics();
-          renderHeaderAndCarrera(m);
+          renderHeaderAndCarrera(m, rebuildRows);
           renderVolumenesView(m);
           if (appState.activeTab === 'grafico') {
             renderChartView(m);
@@ -3144,7 +3045,7 @@
       function setAvgVelUnit(unit) {
         appState.avgVelUnit = unit === 'kmh' ? 'kmh' : 'ms';
         persistState();
-        renderAll();
+        renderAll(false);
       }
 
       function updateNetworkBadge() {
@@ -3197,7 +3098,7 @@
             btnModeLiquid.addEventListener('click', () => {
               appState.fluidMode = 'liquid';
               persistState();
-              renderAll();
+              renderAll(false);
               showToast('Modo fluido: Líquido', 'info');
             });
           }
@@ -3207,7 +3108,7 @@
             btnModeGas.addEventListener('click', () => {
               appState.fluidMode = 'gas';
               persistState();
-              renderAll();
+              renderAll(false);
               showToast('Modo fluido: Gas (P, T, Z)', 'info');
             });
           }
@@ -3217,7 +3118,7 @@
             pigSelectEl.addEventListener('change', () => {
               appState.pigType = pigSelectEl.value || 'MFL estándar';
               persistState();
-              renderAll();
+              renderAll(false);
               if (appState.activeTab === 'historial') {
                 renderHistoryView(computeMetrics());
               }
@@ -3253,7 +3154,7 @@
             launchInput.addEventListener('change', (e) => {
               appState.launchTime = e.target.value || '';
               persistState();
-              renderAll();
+              renderAll(true);
             });
           }
 
@@ -3262,26 +3163,30 @@
             btnNowLaunch.addEventListener('click', () => {
               appState.launchTime = getNowTimeString();
               persistState();
-              renderAll();
+              renderAll(true);
               showToast(`Lanzamiento: ${appState.launchTime}`, 'info');
             });
           }
 
-          const bindNum = (id, key, minVal, fallbackVal, allowNegative = false) => {
+          const bindNum = (id, key, minVal, fallbackVal, allowNegative = false, rebuildOnChange = false) => {
             const el = document.getElementById(id);
             if (!el) return;
-            el.addEventListener('input', () => {
+            const applyVal = (shouldRebuild) => {
               const raw = el.value;
               if (allowNegative && (raw === '' || raw === '-')) return;
               const n = Number(raw);
               appState[key] = Number.isFinite(n) && n >= minVal ? n : fallbackVal;
               persistState();
-              renderAll();
-            });
+              renderAll(shouldRebuild);
+            };
+            el.addEventListener('input', () => applyVal(false));
+            if (rebuildOnChange) {
+              el.addEventListener('change', () => applyVal(true));
+            }
           };
 
-          bindNum('inputKmCarrera', 'kmTotal', 0.1, 15.6);
-          bindNum('inputStepCarrera', 'stepMeters', 1, 1000);
+          bindNum('inputKmCarrera', 'kmTotal', 0.1, 15.6, false, true);
+          bindNum('inputStepCarrera', 'stepMeters', 1, 1000, false, true);
           bindNum('paramODmm', 'odMm', 1, 219.075);
           bindNum('paramWallMm', 'wallMm', 0, 6.4);
           bindNum('paramLiquidM3h', 'liquidM3h', 0, 64);
@@ -3296,7 +3201,7 @@
             btnResetCustomDist.addEventListener('click', () => {
               appState.pkDistances = {};
               persistState();
-              renderAll();
+              renderAll(true);
               showToast('Distancias de PK restablecidas al paso base', 'info');
             });
           }
@@ -3317,7 +3222,7 @@
                   delete appState.pkDistances[pk];
                 }
                 persistState();
-                renderAll();
+                renderAll(true);
                 return;
               }
 
@@ -3337,7 +3242,7 @@
                 else delete appState.pkTimes[pk];
               }
               persistState();
-              renderAll();
+              renderAll(true);
             });
 
             passContainer.addEventListener('click', (e) => {
@@ -3360,7 +3265,7 @@
                 labelToast = 'PK ' + pk;
               }
               persistState();
-              renderAll();
+              renderAll(true);
               showToast(`${labelToast}: ${nowStr}`, 'info');
             });
           }
@@ -3372,7 +3277,7 @@
               appState.receptionTime = '';
               appState.selectedSegmentIndex = null;
               persistState();
-              renderAll();
+              renderAll(true);
               showToast('Horarios de PK y Recepción limpiados', 'warn');
             });
           }
@@ -3391,7 +3296,7 @@
                 appState.odMm = INCH_TO_OD_MM[inch];
               }
               persistState();
-              renderAll();
+              renderAll(false);
             });
           }
 
@@ -3401,7 +3306,7 @@
               if (curTimeInput.value) {
                 appState.currentTime = curTimeInput.value;
                 persistState();
-                renderAll();
+                renderAll(false);
               }
             });
           }
@@ -3411,7 +3316,7 @@
             btnSyncNowVol.addEventListener('click', () => {
               appState.currentTime = getNowTimeString();
               persistState();
-              renderAll();
+              renderAll(false);
               showToast(`Hora actual: ${appState.currentTime}`, 'info');
             });
           }
@@ -3431,7 +3336,7 @@
               appState.currentTime = def.currentTime;
               appState.errorKm = def.errorKm;
               persistState();
-              renderAll();
+              renderAll(false);
               showToast('Parámetros de ducto restablecidos', 'info');
             });
           }
@@ -3464,7 +3369,7 @@
             btnResetAll.addEventListener('click', () => {
               appState = createDefaultState();
               persistState();
-              renderAll();
+              renderAll(true);
               switchTab('carrera');
               showToast('Corrida reiniciada a valores base', 'success');
             });
@@ -3554,47 +3459,6 @@
         } catch (_err) {
           // Ignorar
         }
-
-        try {
-          if ('serviceWorker' in navigator && window.isSecureContext) {
-            const swCode = `
-              const CACHE_NAME = 'scraper-track-offline-v2';
-              self.addEventListener('install', (event) => {
-                event.waitUntil(
-                  caches.open(CACHE_NAME).then((cache) => cache.addAll(['./']).catch(() => {})).then(() => self.skipWaiting())
-                );
-              });
-              self.addEventListener('activate', (event) => {
-                event.waitUntil(
-                  caches.keys().then((keys) =>
-                    Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
-                  ).then(() => self.clients.claim())
-                );
-              });
-              self.addEventListener('fetch', (event) => {
-                if (event.request.method !== 'GET') return;
-                event.respondWith(
-                  caches.match(event.request, { ignoreSearch: true }).then((cached) => {
-                    const networkFetch = fetch(event.request)
-                      .then((res) => {
-                        if (res && res.status === 200) {
-                          const copy = res.clone();
-                          caches.open(CACHE_NAME).then((c) => c.put(event.request, copy)).catch(() => {});
-                        }
-                        return res;
-                      })
-                      .catch(() => cached);
-                    return cached || networkFetch;
-                  })
-                );
-              });
-            `;
-            const swUrl = 'data:application/javascript;charset=utf-8,' + encodeURIComponent(swCode);
-            navigator.serviceWorker.register(swUrl).catch(() => {});
-          }
-        } catch (_err) {
-          // Ignorar si se abre desde file://
-        }
       }
 
       function bootApp() {
@@ -3602,7 +3466,7 @@
           loadPersistedData();
           updateNetworkBadge();
           bindEvents();
-          renderAll();
+          renderAll(true);
           switchTab(appState.activeTab || 'carrera');
           setupOfflinePwa();
         } catch (_err) {
