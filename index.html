@@ -988,7 +988,7 @@
 
     .seg-btn {
       min-height: 38px;
-      padding: 6px 10px;
+      padding: 6px 12px;
       border-radius: 9px;
       font-size: 12px;
       font-weight: 800;
@@ -1281,22 +1281,15 @@
       <div class="header-inner">
         <div class="header-top">
           <div class="brand-wrap">
-            <!-- Ícono SCRAPER de limpieza (copas, cepillos y anillos de barrido) -->
             <div class="brand-icon" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <!-- Cerdas / cepillos superiores e inferiores de limpieza -->
-                <path d="M13.5 9.5V13M16.5 9V13M19.5 9V13M22.5 9.5V13" stroke="#38bdf8" stroke-width="1.6" stroke-linecap="round" />
-                <path d="M13.5 23V26.5M16.5 23V27M19.5 23V27M22.5 23V26.5" stroke="#38bdf8" stroke-width="1.6" stroke-linecap="round" />
-                <!-- Copa trasera de limpieza -->
-                <path d="M8.5 11.5C6.3 14.8 6.3 21.2 8.5 24.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
-                <!-- Cuerpo central del scraper -->
-                <rect x="10.5" y="13.5" width="14.5" height="9" rx="3" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="2" />
-                <!-- Anillos / discos de barrido -->
-                <line x1="14" y1="13.5" x2="14" y2="22.5" stroke="#fbbf24" stroke-width="2" />
-                <line x1="18" y1="13.5" x2="18" y2="22.5" stroke="#10b981" stroke-width="2" />
-                <line x1="22" y1="13.5" x2="22" y2="22.5" stroke="#38bdf8" stroke-width="2" />
-                <!-- Copa / nariz delantera de limpieza -->
-                <path d="M25 14C28.5 14.5 31 16 31 18C31 20 28.5 21.5 25 22" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" />
+              <svg width="24" height="24" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M5 10.5C7.2 14.5 7.2 21.5 5 25.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+                <path d="M8.5 11.5C10.5 15 10.5 21 8.5 24.5" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" />
+                <rect x="10.5" y="13.5" width="15" height="9" rx="4" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="2.2" />
+                <line x1="14.5" y1="14" x2="14.5" y2="22" stroke="currentColor" stroke-width="2" />
+                <line x1="18" y1="14" x2="18" y2="22" stroke="#10b981" stroke-width="2" />
+                <line x1="21.5" y1="14" x2="21.5" y2="22" stroke="#38bdf8" stroke-width="2" />
+                <path d="M25.5 14.5C29 15 31 16.5 31 18C31 19.5 29 21 25.5 21.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
               </svg>
             </div>
 
@@ -1725,6 +1718,7 @@
             <div class="btn-row">
               <button id="btnToggleAvgLine" type="button" class="btn btn-amber-soft btn-xs">Vel. Promedio</button>
               <button id="btnToggleHydLine" type="button" class="btn btn-sky-soft btn-xs">Ref. Líquido</button>
+              <button id="btnDownloadChartPdf" type="button" class="btn btn-primary btn-xs">Descargar PDF</button>
             </div>
           </div>
 
@@ -1860,7 +1854,6 @@
               <div id="langSegGroup" class="seg-group" role="group" aria-label="Idioma">
                 <button type="button" data-lang-val="es" class="seg-btn active-emerald">Español</button>
                 <button type="button" data-lang-val="en" class="seg-btn">English</button>
-                <button type="button" data-lang-val="pt" class="seg-btn">Português</button>
               </div>
               <span id="hintCfgLang" class="c-muted" style="font-size:11px;">Aplica a etiquetas, tablas y reportes.</span>
             </div>
@@ -2315,117 +2308,6 @@
           hintCfgLang: 'Applies to labels, tables and exports.',
           lblCfgVersion: 'Version number / label',
           hintCfgVersion: 'Shown in header and exported reports.',
-        },
-        pt: {
-          nav_carrera: 'Corrida',
-          nav_volumenes: 'Volumes',
-          nav_grafico: 'Gráfico',
-          nav_historial: 'Histórico',
-          nav_config: 'Config.',
-          activeEquipPrefix: 'Ferramenta ativa:',
-          headerProgress: 'Avanço',
-          headerAvgVel: 'Vel. Méd',
-          headerPigSelect: 'Tipo de PIG:',
-          titleCarrera: 'Acompanhamento da Corrida',
-          descCarrera: 'Configure lançamento, extensão total, passo base ou edite a distância de cada PK até a Recepção.',
-          btnResetDist: 'Reset Distâncias',
-          btnClearPasses: 'Limpar Horários',
-          btnSaveQuick: 'Salvar corrida',
-          lblLaunchTime: 'Hora de lançamento',
-          lblKmCarrera: 'Extensão total (km)',
-          lblStepCarrera: 'Passo base entre PK (metros)',
-          nowLabel: 'Agora',
-          kpiMediaTiempo: 'Média tempo',
-          kpiMediaVel: 'Vel. média',
-          kpiTiempoCarrera: 'Tempo total est.',
-          kpiPctCarrera: '% Corrida',
-          kpiDuracionProm: 'Duração méd.',
-          kpiRestante: 'Restante',
-          kpiHoraLlegada: 'Chegada est.',
-          lblProgresoBar: 'Progresso',
-          titlePassTable: 'Registro de Passagem por PK e Recepção',
-          descPassTable: 'Edite os metros acumulados de cada PK manualmente; o ponto final é sempre a Recepção.',
-          colPunto: 'Ponto',
-          colDist: 'Distância (m / trecho)',
-          colHora: 'Hora Passagem',
-          colDif: 'Dif',
-          colTest: 'T/est',
-          colTa: 'T/A',
-          colVel: 'Vel m/s',
-          launchLabel: 'Lanç',
-          receptionLabel: 'Recep.',
-          receptionFull: 'Recepção',
-          titleVolParams: 'Parâmetros do Duto e Fluido',
-          descVolParams: 'Alterne entre corrida em líquido ou gás; em gás aplicam-se pressão, temperatura (°C) e fator Z.',
-          btnLiquid: 'Líquido',
-          btnGas: 'Gás',
-          btnBase: 'Base',
-          lblGeomSection: 'Geometria do Duto e Tempo',
-          lblParamInch: 'Diâmetro (")',
-          lblParamOD: 'Ø Externo (mm)',
-          lblParamWall: 'Espessura (mm)',
-          lblParamTime: 'Hora atual',
-          lblParamError: 'Margem de erro (± km)',
-          lblLiquidSection: 'Parâmetros de Bombeio (Líquido)',
-          lblLiquidHint: 'Corrida impulsionada por líquido',
-          lblParamLiquidM3h: 'Bombeio líquido (m³/h)',
-          lblGasSection: 'Parâmetros de Fluxo (Gás · P, T e Z)',
-          lblParamGasDay: 'Vazão de gás (m³/dia)',
-          lblParamPressure: 'Pressão op. (bar)',
-          lblParamTempC: 'Temperatura gás (°C)',
-          lblParamZ: 'Fator compressibilidade Z',
-          titleLiquidCalc: 'Cálculo Líquido',
-          resLblTotalCap: 'Capacidade Total',
-          resLblCapKm: 'Capacidade por km',
-          resLblElapsed: 'Horas Decorridas',
-          resLblTransp: 'Volume Transportado',
-          detLblApproxPos: 'Posição aprox. scraper:',
-          detLblErrorRange: 'Faixa com margem (± km):',
-          detLblPumpHours: 'Horas de bombeio linha:',
-          detLblHydVel: 'Vel. hidráulica (km/h · m/s):',
-          titleGasCalc: 'Cálculo Gás (P · T · Z)',
-          gasLblHourly: 'Vazão Horária',
-          gasLblRealVel: 'Vel. real (P, T, Z)',
-          gasLblRealVol: 'Vol. real acum. (P, T, Z)',
-          gasLblPumpTime: 'Tempo Percurso (P, T, Z)',
-          gasDetSupVel: 'Vel. superficial (vazão base):',
-          gasDetPos: 'Posição aprox. (fluxo P, T, Z):',
-          gasDetRange: 'Faixa com margem (± km):',
-          gasDetTransp: 'Volume gás acumulado (base):',
-          gasDetArea: 'Área interna do duto:',
-          gasDetCond: 'Condições P · T · Z:',
-          titleChart: 'Progressão Ponto a Ponto de Velocidade (m/s)',
-          descChart: 'Toque em cada ponto para ver velocidade, Δ m/s e variação % (inclui Recepção).',
-          btnAvgLine: 'Vel. Média',
-          inspLblSeg: 'Trecho',
-          inspLblVel: 'Velocidade',
-          inspLblDeltaMs: 'Variação (Δ m/s)',
-          inspLblDeltaPct: 'Variação (%)',
-          lblChartSegments: 'Trechos Registrados',
-          thSeg: 'Trecho',
-          thDist: 'Dist.',
-          thDif: 'Dif',
-          thVel: 'Vel (m/s)',
-          thDeltaMs: 'Δ m/s',
-          thDeltaPct: 'Var. %',
-          titleHistory: 'Histórico e Exportação',
-          descHistory: 'Salve corridas, carregue ou apague, reinicie a corrida e exporte resumo, CSV ou JSON offline.',
-          btnSaveRun: 'Salvar corrida',
-          btnResetRun: 'Reiniciar corrida',
-          btnCopySummary: 'Copiar resumo / WhatsApp',
-          btnExportCsv: 'Exportar CSV',
-          btnExportJson: 'Exportar JSON',
-          titleSavedRuns: 'Corridas Salvas',
-          lblReportPreview: 'Prévia do Resumo',
-          titleConfigMain: 'Aparência, Idioma e Versão',
-          descConfigMain: 'Ajuste o contraste ao campo, o idioma da interface e o selo de versão.',
-          btnResetCfg: 'Restaurar ajustes',
-          lblCfgTheme: 'Cor do tema',
-          hintCfgTheme: 'Sol / Claro melhora a leitura sob sol forte.',
-          lblCfgLang: 'Idioma',
-          hintCfgLang: 'Aplica-se a rótulos, tabelas e relatórios.',
-          lblCfgVersion: 'Número / rótulo da versão',
-          hintCfgVersion: 'Exibido no cabeçalho e exportações.',
         },
       };
 
@@ -3036,9 +2918,7 @@
         try {
           const root = document.documentElement;
           const themeVal = ['amber', 'sun', 'cyan'].includes(appConfig.theme) ? appConfig.theme : 'amber';
-          const langVal = ['es', 'en', 'pt'].includes(appConfig.lang) ? appConfig.lang : 'es';
           root.setAttribute('data-theme', themeVal);
-          root.setAttribute('lang', langVal);
           root.classList.toggle('dark', themeVal !== 'sun');
           root.classList.toggle('field-large', Boolean(appConfig.fieldLargeMode));
 
@@ -3368,9 +3248,9 @@
 
               const alertBadgeHtml =
                 alertKind === 'low'
-                  ? `<span class="pk-alert-pill low">${appConfig.lang === 'en' ? 'LOW' : appConfig.lang === 'pt' ? 'BAIXA' : 'BAJA'}</span>`
+                  ? `<span class="pk-alert-pill low">${appConfig.lang === 'en' ? 'LOW' : 'BAJA'}</span>`
                   : alertKind === 'high'
-                  ? `<span class="pk-alert-pill high">${appConfig.lang === 'en' ? 'HIGH' : appConfig.lang === 'pt' ? 'ALTA' : 'ALTA'}</span>`
+                  ? `<span class="pk-alert-pill high">${appConfig.lang === 'en' ? 'HIGH' : 'ALTA'}</span>`
                   : '';
 
               return `
@@ -3536,11 +3416,7 @@
 
           const segments = m.segments || [];
           if (countBadge) {
-            const ptWord =
-              segments.length === 1
-                ? appConfig.lang === 'en' ? 'point' : appConfig.lang === 'pt' ? 'ponto' : 'punto'
-                : appConfig.lang === 'en' ? 'points' : appConfig.lang === 'pt' ? 'pontos' : 'puntos';
-            countBadge.textContent = `${segments.length} ${ptWord}`;
+            countBadge.textContent = `${segments.length} ${segments.length === 1 ? 'punto' : 'puntos'}`;
           }
 
           if (segments.length === 0) {
@@ -3549,16 +3425,9 @@
             document.getElementById('inspDeltaMs').textContent = '—';
             document.getElementById('inspDeltaPct').textContent = '—';
 
-            const emptyChartMsg =
-              appConfig.lang === 'en'
-                ? 'Enter times in Run to view velocity progression.'
-                : appConfig.lang === 'pt'
-                ? 'Insira horários em Corrida para ver a progressão ponto a ponto em m/s.'
-                : 'Cargá horarios en Carrera para ver la progresión punto a punto en m/s.';
-
             svg.innerHTML = `
               <text x="340" y="155" text-anchor="middle" fill="#94a3b8" font-size="14" font-family="system-ui, sans-serif">
-                ${emptyChartMsg}
+                ${appConfig.lang === 'en' ? 'Enter times in Run to view velocity progression.' : 'Cargá horarios en Carrera para ver la progresión punto a punto en m/s.'}
               </text>
             `;
             tableBody.innerHTML = `
@@ -3986,9 +3855,6 @@
             return;
           }
 
-          const loadLbl = appConfig.lang === 'en' ? 'Load' : appConfig.lang === 'pt' ? 'Carregar' : 'Cargar';
-          const delLbl = appConfig.lang === 'en' ? 'Delete' : appConfig.lang === 'pt' ? 'Excluir' : 'Borrar';
-
           listEl.innerHTML = savedRuns
             .map((run) => {
               const runPig = run.pigType || (run.summary && run.summary.pigType) || getEffectivePigType(run.snapshot);
@@ -4011,10 +3877,10 @@
                   </div>
                   <div class="btn-row" style="flex-shrink:0;">
                     <button type="button" data-load-run="${escapeHtml(run.id)}" class="load-run-btn btn btn-amber-soft btn-xs">
-                      ${loadLbl}
+                      ${appConfig.lang === 'en' ? 'Load' : 'Cargar'}
                     </button>
                     <button type="button" data-del-run="${escapeHtml(run.id)}" class="del-run-btn btn btn-danger btn-xs">
-                      ${delLbl}
+                      ${appConfig.lang === 'en' ? 'Delete' : 'Borrar'}
                     </button>
                   </div>
                 </div>
@@ -4104,7 +3970,6 @@
             if (presets.length === 0) {
               presetsEl.innerHTML = `<div class="c-muted" style="font-size:12px;">—</div>`;
             } else {
-              const applyLbl = appConfig.lang === 'en' ? 'Apply' : appConfig.lang === 'pt' ? 'Aplicar' : 'Aplicar';
               presetsEl.innerHTML = presets
                 .map((p) => {
                   const modeTag = p.fluidMode === 'gas' ? `Gas · ${p.pressure} bar` : `Líquido · ${p.liquidM3h} m³/h`;
@@ -4116,7 +3981,7 @@
                       </div>
                       <div class="btn-row">
                         <button type="button" data-apply-preset="${escapeHtml(p.id)}" class="apply-preset-btn btn btn-amber-soft btn-xs">
-                          ${applyLbl}
+                          ${appConfig.lang === 'en' ? 'Apply' : 'Aplicar'}
                         </button>
                         <button type="button" data-del-preset="${escapeHtml(p.id)}" class="del-preset-btn btn btn-danger btn-xs">
                           ×
@@ -4502,6 +4367,11 @@
             });
           }
 
+          const btnDlChartPdf = document.getElementById('btnDownloadChartPdf');
+          if (btnDlChartPdf) {
+            btnDlChartPdf.addEventListener('click', exportChartPdf);
+          }
+
           const btnSaveHist = document.getElementById('btnSaveRunToHistory');
           if (btnSaveHist) btnSaveHist.addEventListener('click', () => saveRunToHistory());
 
@@ -4580,8 +4450,7 @@
 
           document.querySelectorAll('#langSegGroup .seg-btn').forEach((btn) => {
             btn.addEventListener('click', () => {
-              const chosen = btn.getAttribute('data-lang-val');
-              appConfig.lang = ['es', 'en', 'pt'].includes(chosen) ? chosen : 'es';
+              appConfig.lang = btn.getAttribute('data-lang-val') || 'es';
               persistConfig();
               renderAll(true);
             });
@@ -4717,9 +4586,209 @@
         }
       }
 
+      function dataUrlToUint8Array(dataUrl) {
+        const base64 = String(dataUrl || '').split(',')[1] || '';
+        const binaryStr = atob(base64);
+        const len = binaryStr.length;
+        const bytes = new Uint8Array(len);
+        for (let i = 0; i < len; i++) {
+          bytes[i] = binaryStr.charCodeAt(i);
+        }
+        return bytes;
+      }
+
+      function buildSingleImagePdfBytes(jpegBytes, imgWidthPx, imgHeightPx, metaText) {
+        const encoder = new TextEncoder();
+        const chunks = [];
+        const offsets = [0];
+        let byteLength = 0;
+
+        function pushRaw(strOrBytes) {
+          const arr = typeof strOrBytes === 'string' ? encoder.encode(strOrBytes) : strOrBytes;
+          chunks.push(arr);
+          byteLength += arr.length;
+        }
+
+        function startObj(objNum) {
+          offsets[objNum] = byteLength;
+          pushRaw(`${objNum} 0 obj\n`);
+        }
+
+        function endObj() {
+          pushRaw(`endobj\n`);
+        }
+
+        const pageW = 842;
+        const pageH = 595;
+        const margin = 36;
+        const headerH = 44;
+        const maxW = pageW - margin * 2;
+        const maxH = pageH - margin * 2 - headerH;
+
+        const aspect = imgWidthPx / Math.max(1, imgHeightPx);
+        let drawW = maxW;
+        let drawH = drawW / aspect;
+        if (drawH > maxH) {
+          drawH = maxH;
+          drawW = drawH * aspect;
+        }
+
+        const drawX = margin + (maxW - drawW) / 2;
+        const drawY = pageH - margin - headerH - drawH;
+
+        const cleanMeta = String(metaText || 'SCRAPER TRACK')
+          .replace(/[^\x20-\x7E]/g, ' ')
+          .replace(/\\/g, '\\\\')
+          .replace(/\(/g, '\\(')
+          .replace(/\)/g, '\\)')
+          .slice(0, 120);
+
+        const contentStream = [
+          'q',
+          'BT',
+          '/F1 10 Tf',
+          `${margin} ${pageH - margin - 12} Td`,
+          `(${cleanMeta}) Tj`,
+          'ET',
+          'q',
+          `${drawW.toFixed(2)} 0 0 ${drawH.toFixed(2)} ${drawX.toFixed(2)} ${drawY.toFixed(2)} cm`,
+          '/Im1 Do',
+          'Q',
+          'Q',
+        ].join('\n');
+
+        pushRaw('%PDF-1.4\n');
+
+        startObj(1);
+        pushRaw('<< /Type /Catalog /Pages 2 0 R >>\n');
+        endObj();
+
+        startObj(2);
+        pushRaw('<< /Type /Pages /Kids [3 0 R] /Count 1 >>\n');
+        endObj();
+
+        startObj(3);
+        pushRaw(
+          `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pageW} ${pageH}] ` +
+            `/Resources << /XObject << /Im1 4 0 R >> /Font << /F1 5 0 R >> >> ` +
+            `/Contents 6 0 R >>\n`
+        );
+        endObj();
+
+        startObj(4);
+        pushRaw(
+          `<< /Type /XObject /Subtype /Image /Width ${imgWidthPx} /Height ${imgHeightPx} ` +
+            `/ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpegBytes.length} >>\nstream\n`
+        );
+        pushRaw(jpegBytes);
+        pushRaw('\nendstream\n');
+        endObj();
+
+        startObj(5);
+        pushRaw('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\n');
+        endObj();
+
+        startObj(6);
+        const streamBytes = encoder.encode(contentStream);
+        pushRaw(`<< /Length ${streamBytes.length} >>\nstream\n`);
+        pushRaw(streamBytes);
+        pushRaw('\nendstream\n');
+        endObj();
+
+        const xrefPos = byteLength;
+        pushRaw(`xref\n0 7\n`);
+        pushRaw('0000000000 65535 f \n');
+        for (let i = 1; i <= 6; i++) {
+          pushRaw(`${String(offsets[i]).padStart(10, '0')} 00000 n \n`);
+        }
+
+        pushRaw(`trailer\n<< /Size 7 /Root 1 0 R >>\nstartxref\n${xrefPos}\n%%EOF`);
+
+        const total = new Uint8Array(byteLength);
+        let cursor = 0;
+        for (const c of chunks) {
+          total.set(c, cursor);
+          cursor += c.length;
+        }
+        return total;
+      }
+
+      function exportChartPdf() {
+        try {
+          const svgEl = document.getElementById('velocityChartSvg');
+          const m = computeMetrics();
+          if (!svgEl || !m.segments || m.segments.length === 0) {
+            showToast('Cargá horarios primero para exportar el gráfico', 'warn');
+            return;
+          }
+
+          const clone = svgEl.cloneNode(true);
+          if (!clone.getAttribute('xmlns')) {
+            clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+          }
+
+          const baseW = 680;
+          const baseH = 310;
+          const scale = 3;
+          const canvasW = baseW * scale;
+          const canvasH = baseH * scale;
+
+          const svgString = new XMLSerializer().serializeToString(clone);
+          const svgBlob = new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' });
+          const svgUrl = URL.createObjectURL(svgBlob);
+
+          const img = new Image();
+          img.onload = function () {
+            try {
+              const canvas = document.createElement('canvas');
+              canvas.width = canvasW;
+              canvas.height = canvasH;
+              const ctx = canvas.getContext('2d');
+              if (!ctx) {
+                URL.revokeObjectURL(svgUrl);
+                showToast('No se pudo inicializar el lienzo', 'warn');
+                return;
+              }
+
+              const isSun = appConfig.theme === 'sun';
+              ctx.fillStyle = isSun ? '#ffffff' : '#090d16';
+              ctx.fillRect(0, 0, canvasW, canvasH);
+              ctx.drawImage(img, 0, 0, canvasW, canvasH);
+
+              URL.revokeObjectURL(svgUrl);
+
+              const jpegDataUrl = canvas.toDataURL('image/jpeg', 0.94);
+              const jpegBytes = dataUrlToUint8Array(jpegDataUrl);
+
+              const pigName = getEffectivePigType(appState);
+              const verTag = (appConfig.appVersion || 'v2.2.0').trim();
+              const avgStr = m.avgVelMs !== null ? `${m.avgVelMs.toFixed(2)} m/s` : '--';
+              const metaLine = `SCRAPER TRACK (${verTag}) | PIG: ${pigName} | Ducto: ${appState.inchNominal}" | Vel. Med: ${avgStr}`;
+
+              const pdfBytes = buildSingleImagePdfBytes(jpegBytes, canvasW, canvasH, metaLine);
+              const safePig = pigName.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '') || 'pig';
+              const filename = `perfil_velocidad_${safePig}.pdf`;
+
+              triggerDownload(pdfBytes, filename, 'application/pdf');
+            } catch (_err) {
+              showToast('Error al generar el PDF del gráfico', 'warn');
+            }
+          };
+
+          img.onerror = function () {
+            URL.revokeObjectURL(svgUrl);
+            showToast('No se pudo renderizar el SVG para PDF', 'warn');
+          };
+
+          img.src = svgUrl;
+        } catch (_err) {
+          showToast('Error al exportar el gráfico', 'warn');
+        }
+      }
+
       function setupManifestOnly() {
         try {
-          const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="40" fill="#090d16"/><path d="M68 48V68M84 44V68M100 44V68M116 48V68" stroke="#38bdf8" stroke-width="7" stroke-linecap="round"/><path d="M68 124V144M84 124V148M100 124V148M116 124V144" stroke="#38bdf8" stroke-width="7" stroke-linecap="round"/><path d="M44 62C32 78 32 114 44 130" stroke="#f59e0b" stroke-width="11" stroke-linecap="round" fill="none"/><rect x="52" y="70" width="76" height="52" rx="14" fill="#111827" stroke="#f59e0b" stroke-width="9"/><line x1="72" y1="72" x2="72" y2="120" stroke="#fbbf24" stroke-width="8"/><line x1="92" y1="72" x2="92" y2="120" stroke="#10b981" stroke-width="8"/><line x1="112" y1="72" x2="112" y2="120" stroke="#38bdf8" stroke-width="8"/><path d="M128 73C146 76 158 84 158 96C158 108 146 116 128 119" stroke="#f59e0b" stroke-width="10" stroke-linecap="round" fill="none"/></svg>`;
+          const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="40" fill="#090d16"/><rect x="44" y="72" width="104" height="48" rx="22" fill="#111827" stroke="#f59e0b" stroke-width="10"/><line x1="72" y1="74" x2="72" y2="118" stroke="#fbbf24" stroke-width="8"/><line x1="96" y1="74" x2="96" y2="118" stroke="#10b981" stroke-width="8"/><line x1="120" y1="74" x2="120" y2="118" stroke="#38bdf8" stroke-width="8"/></svg>`;
           const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(iconSvg);
 
           const manifest = {
