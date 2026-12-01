@@ -988,7 +988,7 @@
 
     .seg-btn {
       min-height: 38px;
-      padding: 6px 12px;
+      padding: 6px 10px;
       border-radius: 9px;
       font-size: 12px;
       font-weight: 800;
@@ -1281,15 +1281,22 @@
       <div class="header-inner">
         <div class="header-top">
           <div class="brand-wrap">
+            <!-- Ícono SCRAPER de limpieza (copas, cepillos y anillos de barrido) -->
             <div class="brand-icon" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M5 10.5C7.2 14.5 7.2 21.5 5 25.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
-                <path d="M8.5 11.5C10.5 15 10.5 21 8.5 24.5" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" />
-                <rect x="10.5" y="13.5" width="15" height="9" rx="4" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="2.2" />
-                <line x1="14.5" y1="14" x2="14.5" y2="22" stroke="currentColor" stroke-width="2" />
-                <line x1="18" y1="14" x2="18" y2="22" stroke="#10b981" stroke-width="2" />
-                <line x1="21.5" y1="14" x2="21.5" y2="22" stroke="#38bdf8" stroke-width="2" />
-                <path d="M25.5 14.5C29 15 31 16.5 31 18C31 19.5 29 21 25.5 21.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+              <svg width="26" height="26" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Cerdas / cepillos superiores e inferiores de limpieza -->
+                <path d="M13.5 9.5V13M16.5 9V13M19.5 9V13M22.5 9.5V13" stroke="#38bdf8" stroke-width="1.6" stroke-linecap="round" />
+                <path d="M13.5 23V26.5M16.5 23V27M19.5 23V27M22.5 23V26.5" stroke="#38bdf8" stroke-width="1.6" stroke-linecap="round" />
+                <!-- Copa trasera de limpieza -->
+                <path d="M8.5 11.5C6.3 14.8 6.3 21.2 8.5 24.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+                <!-- Cuerpo central del scraper -->
+                <rect x="10.5" y="13.5" width="14.5" height="9" rx="3" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="2" />
+                <!-- Anillos / discos de barrido -->
+                <line x1="14" y1="13.5" x2="14" y2="22.5" stroke="#fbbf24" stroke-width="2" />
+                <line x1="18" y1="13.5" x2="18" y2="22.5" stroke="#10b981" stroke-width="2" />
+                <line x1="22" y1="13.5" x2="22" y2="22.5" stroke="#38bdf8" stroke-width="2" />
+                <!-- Copa / nariz delantera de limpieza -->
+                <path d="M25 14C28.5 14.5 31 16 31 18C31 20 28.5 21.5 25 22" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" />
               </svg>
             </div>
 
@@ -1853,6 +1860,7 @@
               <div id="langSegGroup" class="seg-group" role="group" aria-label="Idioma">
                 <button type="button" data-lang-val="es" class="seg-btn active-emerald">Español</button>
                 <button type="button" data-lang-val="en" class="seg-btn">English</button>
+                <button type="button" data-lang-val="pt" class="seg-btn">Português</button>
               </div>
               <span id="hintCfgLang" class="c-muted" style="font-size:11px;">Aplica a etiquetas, tablas y reportes.</span>
             </div>
@@ -2307,6 +2315,117 @@
           hintCfgLang: 'Applies to labels, tables and exports.',
           lblCfgVersion: 'Version number / label',
           hintCfgVersion: 'Shown in header and exported reports.',
+        },
+        pt: {
+          nav_carrera: 'Corrida',
+          nav_volumenes: 'Volumes',
+          nav_grafico: 'Gráfico',
+          nav_historial: 'Histórico',
+          nav_config: 'Config.',
+          activeEquipPrefix: 'Ferramenta ativa:',
+          headerProgress: 'Avanço',
+          headerAvgVel: 'Vel. Méd',
+          headerPigSelect: 'Tipo de PIG:',
+          titleCarrera: 'Acompanhamento da Corrida',
+          descCarrera: 'Configure lançamento, extensão total, passo base ou edite a distância de cada PK até a Recepção.',
+          btnResetDist: 'Reset Distâncias',
+          btnClearPasses: 'Limpar Horários',
+          btnSaveQuick: 'Salvar corrida',
+          lblLaunchTime: 'Hora de lançamento',
+          lblKmCarrera: 'Extensão total (km)',
+          lblStepCarrera: 'Passo base entre PK (metros)',
+          nowLabel: 'Agora',
+          kpiMediaTiempo: 'Média tempo',
+          kpiMediaVel: 'Vel. média',
+          kpiTiempoCarrera: 'Tempo total est.',
+          kpiPctCarrera: '% Corrida',
+          kpiDuracionProm: 'Duração méd.',
+          kpiRestante: 'Restante',
+          kpiHoraLlegada: 'Chegada est.',
+          lblProgresoBar: 'Progresso',
+          titlePassTable: 'Registro de Passagem por PK e Recepção',
+          descPassTable: 'Edite os metros acumulados de cada PK manualmente; o ponto final é sempre a Recepção.',
+          colPunto: 'Ponto',
+          colDist: 'Distância (m / trecho)',
+          colHora: 'Hora Passagem',
+          colDif: 'Dif',
+          colTest: 'T/est',
+          colTa: 'T/A',
+          colVel: 'Vel m/s',
+          launchLabel: 'Lanç',
+          receptionLabel: 'Recep.',
+          receptionFull: 'Recepção',
+          titleVolParams: 'Parâmetros do Duto e Fluido',
+          descVolParams: 'Alterne entre corrida em líquido ou gás; em gás aplicam-se pressão, temperatura (°C) e fator Z.',
+          btnLiquid: 'Líquido',
+          btnGas: 'Gás',
+          btnBase: 'Base',
+          lblGeomSection: 'Geometria do Duto e Tempo',
+          lblParamInch: 'Diâmetro (")',
+          lblParamOD: 'Ø Externo (mm)',
+          lblParamWall: 'Espessura (mm)',
+          lblParamTime: 'Hora atual',
+          lblParamError: 'Margem de erro (± km)',
+          lblLiquidSection: 'Parâmetros de Bombeio (Líquido)',
+          lblLiquidHint: 'Corrida impulsionada por líquido',
+          lblParamLiquidM3h: 'Bombeio líquido (m³/h)',
+          lblGasSection: 'Parâmetros de Fluxo (Gás · P, T e Z)',
+          lblParamGasDay: 'Vazão de gás (m³/dia)',
+          lblParamPressure: 'Pressão op. (bar)',
+          lblParamTempC: 'Temperatura gás (°C)',
+          lblParamZ: 'Fator compressibilidade Z',
+          titleLiquidCalc: 'Cálculo Líquido',
+          resLblTotalCap: 'Capacidade Total',
+          resLblCapKm: 'Capacidade por km',
+          resLblElapsed: 'Horas Decorridas',
+          resLblTransp: 'Volume Transportado',
+          detLblApproxPos: 'Posição aprox. scraper:',
+          detLblErrorRange: 'Faixa com margem (± km):',
+          detLblPumpHours: 'Horas de bombeio linha:',
+          detLblHydVel: 'Vel. hidráulica (km/h · m/s):',
+          titleGasCalc: 'Cálculo Gás (P · T · Z)',
+          gasLblHourly: 'Vazão Horária',
+          gasLblRealVel: 'Vel. real (P, T, Z)',
+          gasLblRealVol: 'Vol. real acum. (P, T, Z)',
+          gasLblPumpTime: 'Tempo Percurso (P, T, Z)',
+          gasDetSupVel: 'Vel. superficial (vazão base):',
+          gasDetPos: 'Posição aprox. (fluxo P, T, Z):',
+          gasDetRange: 'Faixa com margem (± km):',
+          gasDetTransp: 'Volume gás acumulado (base):',
+          gasDetArea: 'Área interna do duto:',
+          gasDetCond: 'Condições P · T · Z:',
+          titleChart: 'Progressão Ponto a Ponto de Velocidade (m/s)',
+          descChart: 'Toque em cada ponto para ver velocidade, Δ m/s e variação % (inclui Recepção).',
+          btnAvgLine: 'Vel. Média',
+          inspLblSeg: 'Trecho',
+          inspLblVel: 'Velocidade',
+          inspLblDeltaMs: 'Variação (Δ m/s)',
+          inspLblDeltaPct: 'Variação (%)',
+          lblChartSegments: 'Trechos Registrados',
+          thSeg: 'Trecho',
+          thDist: 'Dist.',
+          thDif: 'Dif',
+          thVel: 'Vel (m/s)',
+          thDeltaMs: 'Δ m/s',
+          thDeltaPct: 'Var. %',
+          titleHistory: 'Histórico e Exportação',
+          descHistory: 'Salve corridas, carregue ou apague, reinicie a corrida e exporte resumo, CSV ou JSON offline.',
+          btnSaveRun: 'Salvar corrida',
+          btnResetRun: 'Reiniciar corrida',
+          btnCopySummary: 'Copiar resumo / WhatsApp',
+          btnExportCsv: 'Exportar CSV',
+          btnExportJson: 'Exportar JSON',
+          titleSavedRuns: 'Corridas Salvas',
+          lblReportPreview: 'Prévia do Resumo',
+          titleConfigMain: 'Aparência, Idioma e Versão',
+          descConfigMain: 'Ajuste o contraste ao campo, o idioma da interface e o selo de versão.',
+          btnResetCfg: 'Restaurar ajustes',
+          lblCfgTheme: 'Cor do tema',
+          hintCfgTheme: 'Sol / Claro melhora a leitura sob sol forte.',
+          lblCfgLang: 'Idioma',
+          hintCfgLang: 'Aplica-se a rótulos, tabelas e relatórios.',
+          lblCfgVersion: 'Número / rótulo da versão',
+          hintCfgVersion: 'Exibido no cabeçalho e exportações.',
         },
       };
 
@@ -2917,7 +3036,9 @@
         try {
           const root = document.documentElement;
           const themeVal = ['amber', 'sun', 'cyan'].includes(appConfig.theme) ? appConfig.theme : 'amber';
+          const langVal = ['es', 'en', 'pt'].includes(appConfig.lang) ? appConfig.lang : 'es';
           root.setAttribute('data-theme', themeVal);
+          root.setAttribute('lang', langVal);
           root.classList.toggle('dark', themeVal !== 'sun');
           root.classList.toggle('field-large', Boolean(appConfig.fieldLargeMode));
 
@@ -3247,9 +3368,9 @@
 
               const alertBadgeHtml =
                 alertKind === 'low'
-                  ? `<span class="pk-alert-pill low">${appConfig.lang === 'en' ? 'LOW' : 'BAJA'}</span>`
+                  ? `<span class="pk-alert-pill low">${appConfig.lang === 'en' ? 'LOW' : appConfig.lang === 'pt' ? 'BAIXA' : 'BAJA'}</span>`
                   : alertKind === 'high'
-                  ? `<span class="pk-alert-pill high">${appConfig.lang === 'en' ? 'HIGH' : 'ALTA'}</span>`
+                  ? `<span class="pk-alert-pill high">${appConfig.lang === 'en' ? 'HIGH' : appConfig.lang === 'pt' ? 'ALTA' : 'ALTA'}</span>`
                   : '';
 
               return `
@@ -3415,7 +3536,11 @@
 
           const segments = m.segments || [];
           if (countBadge) {
-            countBadge.textContent = `${segments.length} ${segments.length === 1 ? 'punto' : 'puntos'}`;
+            const ptWord =
+              segments.length === 1
+                ? appConfig.lang === 'en' ? 'point' : appConfig.lang === 'pt' ? 'ponto' : 'punto'
+                : appConfig.lang === 'en' ? 'points' : appConfig.lang === 'pt' ? 'pontos' : 'puntos';
+            countBadge.textContent = `${segments.length} ${ptWord}`;
           }
 
           if (segments.length === 0) {
@@ -3424,9 +3549,16 @@
             document.getElementById('inspDeltaMs').textContent = '—';
             document.getElementById('inspDeltaPct').textContent = '—';
 
+            const emptyChartMsg =
+              appConfig.lang === 'en'
+                ? 'Enter times in Run to view velocity progression.'
+                : appConfig.lang === 'pt'
+                ? 'Insira horários em Corrida para ver a progressão ponto a ponto em m/s.'
+                : 'Cargá horarios en Carrera para ver la progresión punto a punto en m/s.';
+
             svg.innerHTML = `
               <text x="340" y="155" text-anchor="middle" fill="#94a3b8" font-size="14" font-family="system-ui, sans-serif">
-                ${appConfig.lang === 'en' ? 'Enter times in Run to view velocity progression.' : 'Cargá horarios en Carrera para ver la progresión punto a punto en m/s.'}
+                ${emptyChartMsg}
               </text>
             `;
             tableBody.innerHTML = `
@@ -3854,6 +3986,9 @@
             return;
           }
 
+          const loadLbl = appConfig.lang === 'en' ? 'Load' : appConfig.lang === 'pt' ? 'Carregar' : 'Cargar';
+          const delLbl = appConfig.lang === 'en' ? 'Delete' : appConfig.lang === 'pt' ? 'Excluir' : 'Borrar';
+
           listEl.innerHTML = savedRuns
             .map((run) => {
               const runPig = run.pigType || (run.summary && run.summary.pigType) || getEffectivePigType(run.snapshot);
@@ -3876,10 +4011,10 @@
                   </div>
                   <div class="btn-row" style="flex-shrink:0;">
                     <button type="button" data-load-run="${escapeHtml(run.id)}" class="load-run-btn btn btn-amber-soft btn-xs">
-                      ${appConfig.lang === 'en' ? 'Load' : 'Cargar'}
+                      ${loadLbl}
                     </button>
                     <button type="button" data-del-run="${escapeHtml(run.id)}" class="del-run-btn btn btn-danger btn-xs">
-                      ${appConfig.lang === 'en' ? 'Delete' : 'Borrar'}
+                      ${delLbl}
                     </button>
                   </div>
                 </div>
@@ -3969,6 +4104,7 @@
             if (presets.length === 0) {
               presetsEl.innerHTML = `<div class="c-muted" style="font-size:12px;">—</div>`;
             } else {
+              const applyLbl = appConfig.lang === 'en' ? 'Apply' : appConfig.lang === 'pt' ? 'Aplicar' : 'Aplicar';
               presetsEl.innerHTML = presets
                 .map((p) => {
                   const modeTag = p.fluidMode === 'gas' ? `Gas · ${p.pressure} bar` : `Líquido · ${p.liquidM3h} m³/h`;
@@ -3980,7 +4116,7 @@
                       </div>
                       <div class="btn-row">
                         <button type="button" data-apply-preset="${escapeHtml(p.id)}" class="apply-preset-btn btn btn-amber-soft btn-xs">
-                          ${appConfig.lang === 'en' ? 'Apply' : 'Aplicar'}
+                          ${applyLbl}
                         </button>
                         <button type="button" data-del-preset="${escapeHtml(p.id)}" class="del-preset-btn btn btn-danger btn-xs">
                           ×
@@ -4444,7 +4580,8 @@
 
           document.querySelectorAll('#langSegGroup .seg-btn').forEach((btn) => {
             btn.addEventListener('click', () => {
-              appConfig.lang = btn.getAttribute('data-lang-val') || 'es';
+              const chosen = btn.getAttribute('data-lang-val');
+              appConfig.lang = ['es', 'en', 'pt'].includes(chosen) ? chosen : 'es';
               persistConfig();
               renderAll(true);
             });
@@ -4582,7 +4719,7 @@
 
       function setupManifestOnly() {
         try {
-          const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="40" fill="#090d16"/><rect x="44" y="72" width="104" height="48" rx="22" fill="#111827" stroke="#f59e0b" stroke-width="10"/><line x1="72" y1="74" x2="72" y2="118" stroke="#fbbf24" stroke-width="8"/><line x1="96" y1="74" x2="96" y2="118" stroke="#10b981" stroke-width="8"/><line x1="120" y1="74" x2="120" y2="118" stroke="#38bdf8" stroke-width="8"/></svg>`;
+          const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="40" fill="#090d16"/><path d="M68 48V68M84 44V68M100 44V68M116 48V68" stroke="#38bdf8" stroke-width="7" stroke-linecap="round"/><path d="M68 124V144M84 124V148M100 124V148M116 124V144" stroke="#38bdf8" stroke-width="7" stroke-linecap="round"/><path d="M44 62C32 78 32 114 44 130" stroke="#f59e0b" stroke-width="11" stroke-linecap="round" fill="none"/><rect x="52" y="70" width="76" height="52" rx="14" fill="#111827" stroke="#f59e0b" stroke-width="9"/><line x1="72" y1="72" x2="72" y2="120" stroke="#fbbf24" stroke-width="8"/><line x1="92" y1="72" x2="92" y2="120" stroke="#10b981" stroke-width="8"/><line x1="112" y1="72" x2="112" y2="120" stroke="#38bdf8" stroke-width="8"/><path d="M128 73C146 76 158 84 158 96C158 108 146 116 128 119" stroke="#f59e0b" stroke-width="10" stroke-linecap="round" fill="none"/></svg>`;
           const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(iconSvg);
 
           const manifest = {
