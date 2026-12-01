@@ -290,6 +290,14 @@
       padding: 4px 9px;
     }
 
+    .header-kpi-box.clickable {
+      cursor: pointer;
+    }
+
+    .header-kpi-box.clickable:hover {
+      border-color: rgba(16, 185, 129, 0.55);
+    }
+
     .header-kpi-label {
       font-size: 9px;
       font-weight: 700;
@@ -649,12 +657,46 @@
       }
     }
 
+    .kpi-head-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
     .kpi-title {
       font-size: 10px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--text-muted);
+    }
+
+    .unit-toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 1px;
+      gap: 1px;
+    }
+
+    .unit-toggle-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 9px;
+      font-weight: 800;
+      padding: 2px 5px;
+      border-radius: 5px;
+      line-height: 1.1;
+      min-height: 20px;
+    }
+
+    .unit-toggle-btn.active {
+      background: rgba(16, 185, 129, 0.22);
+      color: var(--emerald-light);
     }
 
     .kpi-value {
@@ -1166,7 +1208,7 @@
               <div class="header-kpi-label">Avance</div>
               <div id="headerProgress" class="header-kpi-val c-amber tabular-nums">0.0%</div>
             </div>
-            <div class="header-kpi-box">
+            <div id="headerAvgVelBox" class="header-kpi-box clickable" title="Tocá para alternar entre m/s y km/h">
               <div class="header-kpi-label">Vel. Med</div>
               <div id="headerAvgVel" class="header-kpi-val c-emerald tabular-nums">0.00 m/s</div>
             </div>
@@ -1277,7 +1319,13 @@
           </div>
 
           <div class="kpi-card">
-            <div class="kpi-title">Media vel</div>
+            <div class="kpi-head-row">
+              <div class="kpi-title">Vel. media</div>
+              <div class="unit-toggle-pill" role="group" aria-label="Unidad de velocidad media">
+                <button type="button" id="btnVelUnitMs" class="unit-toggle-btn active">m/s</button>
+                <button type="button" id="btnVelUnitKmh" class="unit-toggle-btn">km/h</button>
+              </div>
+            </div>
             <div id="kpiMediaVel" class="kpi-value c-emerald tabular-nums">0.00 m/s</div>
           </div>
 
@@ -1793,6 +1841,7 @@
         return {
           activeTab: 'carrera',
           fluidMode: 'liquid',
+          avgVelUnit: 'ms', // 'ms' | 'kmh'
           pigType: 'MFL estándar',
           customPigType: '',
           launchTime: '06:37',
@@ -1825,6 +1874,14 @@
       let appState = createDefaultState();
       let savedRuns = [];
       let toastTimer = null;
+
+      function formatAvgSpeed(velMs, unit = appState.avgVelUnit) {
+        const useKmh = unit === 'kmh';
+        if (velMs === null || velMs === undefined || !Number.isFinite(velMs)) {
+          return useKmh ? '0.00 km/h' : '0.00 m/s';
+        }
+        return useKmh ? `${(velMs * 3.6).toFixed(2)} km/h` : `${velMs.toFixed(2)} m/s`;
+      }
 
       function getEffectivePigType(stateObj = appState) {
         try {
@@ -1927,7 +1984,6 @@
           const stepMeters = Math.max(1, Number(appState.stepMeters) || 1000);
           const totalMeters = Math.round(kmTotal * 1000);
 
-          // Cantidad de PKs intermedios antes del punto final de Recepción
           const rawCeil = Math.ceil(totalMeters / stepMeters);
           const intermediatePkCount = Math.max(1, rawCeil * stepMeters === totalMeters ? rawCeil - 1 : rawCeil - 1);
           const actualPkCount = totalMeters <= stepMeters ? 1 : intermediatePkCount;
@@ -1935,7 +1991,6 @@
           const launchSec = parseTimeToSeconds(appState.launchTime);
           const rows = [];
 
-          // Fila 0: Lanzamiento
           rows.push({
             rowType: 'launch',
             pk: 0,
@@ -1953,7 +2008,6 @@
             isRegistered: launchSec !== null,
           });
 
-          // Construir lista de puntos: PK 1 .. actualPkCount + Recepción final
           const checkpoints = [];
           let runningDistM = 0;
 
@@ -1982,7 +2036,6 @@
             });
           }
 
-          // Punto final obligatorio: Recepción en totalMeters
           const recSegDistM = Math.max(1, totalMeters - runningDistM);
           checkpoints.push({
             rowType: 'reception',
@@ -2298,9 +2351,16 @@
             activePigLabelEl.textContent = getEffectivePigType(appState);
           }
 
+          const useKmh = appState.avgVelUnit === 'kmh';
+          const formattedAvgVel = formatAvgSpeed(m.avgVelMs);
+
           document.getElementById('headerProgress').textContent = `${m.pctCarrera.toFixed(1)}%`;
-          document.getElementById('headerAvgVel').textContent =
-            m.avgVelMs !== null ? `${m.avgVelMs.toFixed(2)} m/s` : '0.00 m/s';
+          document.getElementById('headerAvgVel').textContent = formattedAvgVel;
+
+          const btnUnitMs = document.getElementById('btnVelUnitMs');
+          const btnUnitKmh = document.getElementById('btnVelUnitKmh');
+          if (btnUnitMs) btnUnitMs.classList.toggle('active', !useKmh);
+          if (btnUnitKmh) btnUnitKmh.classList.toggle('active', useKmh);
 
           const launchEl = document.getElementById('inputLaunchTime');
           if (launchEl && document.activeElement !== launchEl) {
@@ -2321,8 +2381,7 @@
           }
 
           document.getElementById('kpiMediaTiempo').textContent = formatDuration(m.avgDifSec);
-          document.getElementById('kpiMediaVel').textContent =
-            m.avgVelMs !== null ? `${m.avgVelMs.toFixed(2)} m/s` : '0.00 m/s';
+          document.getElementById('kpiMediaVel').textContent = formattedAvgVel;
           document.getElementById('kpiTiempoCarrera').textContent = formatDuration(m.tiempoCarreraSec);
           document.getElementById('kpiPctCarrera').textContent = `${m.pctCarrera.toFixed(1)}%`;
           document.getElementById('kpiDuracionProm').textContent = formatDuration(m.avgPkDurationSec);
@@ -2792,14 +2851,17 @@
           ? `Fluido: Gas | ${m.gasDay.toLocaleString('es-AR')} m³/día (${m.gasM3h.toFixed(1)} m³/h · Vel. real P,T,Z: ${m.gasRealVelMs.toFixed(2)} m/s · Sup.: ${m.gasVelMs.toFixed(2)} m/s)`
           : `Fluido: Líquido | ${m.liquidM3h} m³/h | Cap. total: ${m.totalCapM3.toFixed(2)} m³ | Pos. aprox.: ${m.approxKm.toFixed(2)} km (±${appState.errorKm} km)`;
 
+        const avgVelSummary =
+          m.avgVelMs !== null
+            ? `${m.avgVelMs.toFixed(2)} m/s (${(m.avgVelMs * 3.6).toFixed(2)} km/h)`
+            : '--';
+
         const lines = [
           `SCRAPER TRACK by Fran SaLou`,
           `Tipo de PIG / Equipo: ${pigName}`,
           `Lanzamiento: ${appState.launchTime || '--:--'} | Longitud: ${m.kmTotal.toFixed(1)} km | Paso base: ${m.stepMeters} m`,
           `Ducto: ${appState.inchNominal}" (Ø ext ${appState.odMm} mm, esp ${appState.wallMm} mm)${isGas ? ` | P: ${m.pressure} bar · T: ${m.gasTempC.toFixed(1)} °C · Z: ${m.gasZ.toFixed(2)}` : ''}`,
-          `Media tiempo: ${formatDuration(m.avgDifSec)} | Media vel: ${
-            m.avgVelMs !== null ? m.avgVelMs.toFixed(2) + ' m/s' : '--'
-          } | % Carrera: ${m.pctCarrera.toFixed(1)}% | Llegada est.: ${formatClockFromSeconds(m.horaLlegadaSec)}`,
+          `Media tiempo: ${formatDuration(m.avgDifSec)} | Vel. media: ${avgVelSummary} | % Carrera: ${m.pctCarrera.toFixed(1)}% | Llegada est.: ${formatClockFromSeconds(m.horaLlegadaSec)}`,
           fluidLine,
           '--- Registro por PK y Recepción ---',
         ];
@@ -2810,7 +2872,8 @@
           lines.push(`${r.label.padEnd(9)} | ${r.distanceM} m (${r.distanceKm.toFixed(2)} km) | Hora: ${r.timeStr || '--:--'} | Dif: ${difStr} | Vel: ${velStr}`);
         });
 
-        return lines.join('\n');
+        return lines.join('
+');
       }
 
       function buildCsvText(m) {
@@ -2832,7 +2895,8 @@
             r.velMs !== null ? r.velMs.toFixed(3) : '',
           ].join(',')
         );
-        return [header, ...body].join('\n');
+        return [header, ...body].join('
+');
       }
 
       function triggerDownload(content, filename, mimeType) {
@@ -3006,7 +3070,7 @@
                     <div class="c-muted tabular-nums" style="font-size:12px; margin-top:3px;">
                       ${escapeHtml(run.savedAt)} · Lanz ${escapeHtml((run.summary && run.summary.launchTime) || '--:--')} · ${Number((run.summary && run.summary.pctCarrera) || 0).toFixed(1)}% · Vel ${
                         run.summary && run.summary.avgVelMs !== null && run.summary.avgVelMs !== undefined
-                          ? Number(run.summary.avgVelMs).toFixed(2) + ' m/s'
+                          ? formatAvgSpeed(Number(run.summary.avgVelMs))
                           : '--'
                       }
                     </div>
@@ -3077,6 +3141,12 @@
         }
       }
 
+      function setAvgVelUnit(unit) {
+        appState.avgVelUnit = unit === 'kmh' ? 'kmh' : 'ms';
+        persistState();
+        renderAll();
+      }
+
       function updateNetworkBadge() {
         try {
           const badge = document.getElementById('offlineStatusBadge');
@@ -3104,6 +3174,23 @@
           document.querySelectorAll('.nav-tab-btn').forEach((btn) => {
             btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
           });
+
+          const btnVelUnitMs = document.getElementById('btnVelUnitMs');
+          if (btnVelUnitMs) {
+            btnVelUnitMs.addEventListener('click', () => setAvgVelUnit('ms'));
+          }
+
+          const btnVelUnitKmh = document.getElementById('btnVelUnitKmh');
+          if (btnVelUnitKmh) {
+            btnVelUnitKmh.addEventListener('click', () => setAvgVelUnit('kmh'));
+          }
+
+          const headerAvgVelBox = document.getElementById('headerAvgVelBox');
+          if (headerAvgVelBox) {
+            headerAvgVelBox.addEventListener('click', () => {
+              setAvgVelUnit(appState.avgVelUnit === 'kmh' ? 'ms' : 'kmh');
+            });
+          }
 
           const btnModeLiquid = document.getElementById('btnModeLiquid');
           if (btnModeLiquid) {
@@ -3412,6 +3499,7 @@
                     fluidMode: appState.fluidMode,
                     mediaTiempo: formatDuration(m.avgDifSec),
                     mediaVelMs: m.avgVelMs,
+                    mediaVelKmh: m.avgVelMs !== null ? m.avgVelMs * 3.6 : null,
                     tiempoCarrera: formatDuration(m.tiempoCarreraSec),
                     pctCarrera: m.pctCarrera,
                     duracionProm: formatDuration(m.avgPkDurationSec),
