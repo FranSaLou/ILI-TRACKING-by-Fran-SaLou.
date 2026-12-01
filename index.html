@@ -1841,7 +1841,7 @@
         return {
           activeTab: 'carrera',
           fluidMode: 'liquid',
-          avgVelUnit: 'ms', // 'ms' | 'kmh'
+          avgVelUnit: 'ms',
           pigType: 'MFL estándar',
           customPigType: '',
           launchTime: '06:37',
@@ -1863,7 +1863,7 @@
             3: '08:19',
             4: '08:52',
           },
-          pkDistances: {}, // Distancias acumuladas personalizadas por PK (en metros)
+          pkDistances: {},
           receptionTime: '',
           chartShowAvg: true,
           chartShowHyd: true,
@@ -1985,7 +1985,7 @@
           const totalMeters = Math.round(kmTotal * 1000);
 
           const rawCeil = Math.ceil(totalMeters / stepMeters);
-          const intermediatePkCount = Math.max(1, rawCeil * stepMeters === totalMeters ? rawCeil - 1 : rawCeil - 1);
+          const intermediatePkCount = Math.max(1, rawCeil - 1);
           const actualPkCount = totalMeters <= stepMeters ? 1 : intermediatePkCount;
 
           const launchSec = parseTimeToSeconds(appState.launchTime);
