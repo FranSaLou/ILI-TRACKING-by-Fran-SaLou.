@@ -1725,6 +1725,7 @@
             <div class="btn-row">
               <button id="btnToggleAvgLine" type="button" class="btn btn-amber-soft btn-xs">Vel. Promedio</button>
               <button id="btnToggleHydLine" type="button" class="btn btn-sky-soft btn-xs">Ref. Líquido</button>
+              <button id="btnExportChartPdf" type="button" class="btn btn-primary btn-xs">Descargar PDF</button>
             </div>
           </div>
 
@@ -2175,6 +2176,7 @@
           titleChart: 'Progresión Punto a Punto de Velocidad (m/s)',
           descChart: 'Tocá cada punto para ver velocidad, Δ m/s y variación % (incluye Recepción).',
           btnAvgLine: 'Vel. Promedio',
+          btnExportChartPdf: 'Descargar PDF',
           inspLblSeg: 'Tramo',
           inspLblVel: 'Velocidad',
           inspLblDeltaMs: 'Variación (Δ m/s)',
@@ -2286,6 +2288,7 @@
           titleChart: 'Point-to-Point Velocity Progression (m/s)',
           descChart: 'Tap any point to inspect velocity, Δ m/s and % change (includes Receipt).',
           btnAvgLine: 'Avg. Vel.',
+          btnExportChartPdf: 'Download PDF',
           inspLblSeg: 'Segment',
           inspLblVel: 'Velocity',
           inspLblDeltaMs: 'Change (Δ m/s)',
@@ -2397,6 +2400,7 @@
           titleChart: 'Progressão Ponto a Ponto de Velocidade (m/s)',
           descChart: 'Toque em cada ponto para ver velocidade, Δ m/s e variação % (inclui Recepção).',
           btnAvgLine: 'Vel. Média',
+          btnExportChartPdf: 'Baixar PDF',
           inspLblSeg: 'Trecho',
           inspLblVel: 'Velocidade',
           inspLblDeltaMs: 'Variação (Δ m/s)',
@@ -3124,6 +3128,7 @@
             titleChart: tr('titleChart'),
             descChart: tr('descChart'),
             btnToggleAvgLine: tr('btnAvgLine'),
+            btnExportChartPdf: tr('btnExportChartPdf'),
             inspLblSeg: tr('inspLblSeg'),
             inspLblVel: tr('inspLblVel'),
             inspLblDeltaMs: tr('inspLblDeltaMs'),
@@ -3752,6 +3757,374 @@
           });
         } catch (_err) {
           // Ignorar
+        }
+      }
+
+      function buildChartSvgMarkupForPdf(m, width = 760, height = 270) {
+        const segments = m.segments || [];
+        const isGas = appState.fluidMode === 'gas';
+        const refVelMs = isGas ? m.gasRealVelMs : m.hydVelMs;
+        const refLabel = isGas ? 'Gas (P,T,Z)' : tr('btnLiquid');
+
+        if (segments.length === 0) {
+          return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}"><rect width="100%" height="100%" fill="#ffffff"/><text x="${width / 2}" y="${height / 2}" text-anchor="middle" fill="#64748b" font-size="14" font-family="Arial, sans-serif">Sin tramos registrados</text></svg>`;
+        }
+
+        const vels = segments.map((s) => s.velMs);
+        const avgVel = vels.reduce((a, b) => a + b, 0) / vels.length;
+
+        const padLeft = 56;
+        const padRight = 28;
+        const padTop = 26;
+        const padBottom = 44;
+        const plotW = width - padLeft - padRight;
+        const plotH = height - padTop - padBottom;
+
+        const candidates = [...vels];
+        if (appState.chartShowAvg) candidates.push(avgVel);
+        if (appState.chartShowHyd && refVelMs > 0) candidates.push(refVelMs);
+
+        let yMin = Math.max(0, Math.floor((Math.min(...candidates) - 0.15) * 10) / 10);
+        let yMax = Math.ceil((Math.max(...candidates) + 0.15) * 10) / 10;
+        if (yMax - yMin < 0.4) yMax = yMin + 0.4;
+
+        const getX = (idx) =>
+          segments.length === 1 ? padLeft + plotW / 2 : padLeft + (idx / (segments.length - 1)) * plotW;
+        const getY = (val) => {
+          const ratio = (val - yMin) / (yMax - yMin);
+          return padTop + plotH - Math.max(0, Math.min(1, ratio)) * plotH;
+        };
+
+        const parts = [];
+        parts.push(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}">`);
+        parts.push(`<rect x="0" y="0" width="${width}" height="${height}" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />`);
+
+        for (let t = 0; t <= 4; t++) {
+          const val = yMin + ((yMax - yMin) * t) / 4;
+          const yPos = getY(val);
+          parts.push(`<line x1="${padLeft}" y1="${yPos.toFixed(1)}" x2="${width - padRight}" y2="${yPos.toFixed(1)}" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 3" />`);
+          parts.push(`<text x="${padLeft - 8}" y="${(yPos + 4).toFixed(1)}" text-anchor="end" fill="#475569" font-size="11" font-family="Arial, sans-serif">${val.toFixed(2)}</text>`);
+        }
+
+        if (appState.chartShowAvg) {
+          const yAvg = getY(avgVel);
+          parts.push(`<line x1="${padLeft}" y1="${yAvg.toFixed(1)}" x2="${width - padRight}" y2="${yAvg.toFixed(1)}" stroke="#d97706" stroke-width="1.6" stroke-dasharray="6 4" />`);
+          parts.push(`<text x="${width - padRight}" y="${(yAvg - 5).toFixed(1)}" text-anchor="end" fill="#b45309" font-size="10" font-weight="700" font-family="Arial, sans-serif">Avg ${avgVel.toFixed(2)} m/s</text>`);
+        }
+
+        if (appState.chartShowHyd && refVelMs > 0) {
+          const yRef = getY(refVelMs);
+          const refStroke = isGas ? '#059669' : '#0284c7';
+          parts.push(`<line x1="${padLeft}" y1="${yRef.toFixed(1)}" x2="${width - padRight}" y2="${yRef.toFixed(1)}" stroke="${refStroke}" stroke-width="1.6" stroke-dasharray="4 4" />`);
+          parts.push(`<text x="${padLeft + 6}" y="${(yRef - 5).toFixed(1)}" text-anchor="start" fill="${refStroke}" font-size="10" font-weight="700" font-family="Arial, sans-serif">${escapeHtml(refLabel)} ${refVelMs.toFixed(2)} m/s</text>`);
+        }
+
+        const coords = segments.map((s, idx) => ({
+          x: getX(idx),
+          y: getY(s.velMs),
+          seg: s,
+        }));
+
+        if (coords.length > 1) {
+          const linePts = coords.map((c) => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ');
+          const areaPts = [
+            `${coords[0].x.toFixed(1)},${(padTop + plotH).toFixed(1)}`,
+            ...coords.map((c) => `${c.x.toFixed(1)},${c.y.toFixed(1)}`),
+            `${coords[coords.length - 1].x.toFixed(1)},${(padTop + plotH).toFixed(1)}`,
+          ].join(' ');
+          parts.push(`<polygon points="${areaPts}" fill="#f59e0b" fill-opacity="0.14" />`);
+          parts.push(`<polyline points="${linePts}" fill="none" stroke="#d97706" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />`);
+        }
+
+        coords.forEach((c) => {
+          parts.push(`<text x="${c.x.toFixed(1)}" y="${height - padBottom + 18}" text-anchor="middle" fill="#334155" font-size="10" font-weight="700" font-family="Arial, sans-serif">${escapeHtml(c.seg.shortLabel)}</text>`);
+          parts.push(`<text x="${c.x.toFixed(1)}" y="${(c.y - 10).toFixed(1)}" text-anchor="middle" fill="#0f172a" font-size="10" font-weight="700" font-family="Arial, sans-serif">${c.seg.velMs.toFixed(2)}</text>`);
+          parts.push(`<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="4.5" fill="#059669" stroke="#ffffff" stroke-width="1.5" />`);
+        });
+
+        parts.push(`<text x="${padLeft}" y="15" text-anchor="start" fill="#475569" font-size="11" font-weight="700" font-family="Arial, sans-serif">m/s</text>`);
+        parts.push(`</svg>`);
+        return parts.join('');
+      }
+
+      function buildNativePdfFromCanvasAndTable(canvas, m) {
+        const jpegDataUrl = canvas.toDataURL('image/jpeg', 0.92);
+        const base64 = jpegDataUrl.split(',')[1];
+        const rawBin = atob(base64);
+        const imgBytes = new Uint8Array(rawBin.length);
+        for (let i = 0; i < rawBin.length; i++) imgBytes[i] = rawBin.charCodeAt(i);
+
+        const pageW = 595.28; // A4 pt
+        const pageH = 841.89;
+        const margin = 28;
+        const availW = pageW - margin * 2;
+        const availH = pageH - margin * 2;
+        const aspect = canvas.height / canvas.width;
+        let drawW = availW;
+        let drawH = drawW * aspect;
+        if (drawH > availH) {
+          drawH = availH;
+          drawW = drawH / aspect;
+        }
+        const xPos = (pageW - drawW) / 2;
+        const yPos = pageH - margin - drawH;
+
+        const enc = new TextEncoder();
+        const chunks = [];
+        let offset = 0;
+        const xref = [0];
+
+        const pushStr = (s) => {
+          const b = enc.encode(s);
+          chunks.push(b);
+          offset += b.length;
+        };
+        const pushBytes = (b) => {
+          chunks.push(b);
+          offset += b.length;
+        };
+
+        pushStr('%PDF-1.4\n');
+
+        xref.push(offset);
+        pushStr('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+
+        xref.push(offset);
+        pushStr('2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n');
+
+        xref.push(offset);
+        pushStr(`3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pageW.toFixed(2)} ${pageH.toFixed(2)}] /Resources << /XObject << /Im1 4 0 R >> >> /Contents 5 0 R >>\nendobj\n`);
+
+        xref.push(offset);
+        pushStr(`4 0 obj\n<< /Type /XObject /Subtype /Image /Width ${canvas.width} /Height ${canvas.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${imgBytes.length} >>\nstream\n`);
+        pushBytes(imgBytes);
+        pushStr('\nendstream\nendobj\n');
+
+        const contentStream = `q\n${drawW.toFixed(2)} 0 0 ${drawH.toFixed(2)} ${xPos.toFixed(2)} ${yPos.toFixed(2)} cm\n/Im1 Do\nQ\n`;
+        xref.push(offset);
+        pushStr(`5 0 obj\n<< /Length ${contentStream.length} >>\nstream\n${contentStream}endstream\nendobj\n`);
+
+        const xrefStart = offset;
+        pushStr(`xref\n0 ${xref.length}\n`);
+        pushStr('0000000000 65535 f \n');
+        for (let i = 1; i < xref.length; i++) {
+          pushStr(String(xref[i]).padStart(10, '0') + ' 00000 n \n');
+        }
+        pushStr(`trailer\n<< /Size ${xref.length} /Root 1 0 R >>\nstartxref\n${xrefStart}\n%%EOF`);
+
+        const totalLen = chunks.reduce((acc, c) => acc + c.length, 0);
+        const pdfOut = new Uint8Array(totalLen);
+        let pos = 0;
+        for (const c of chunks) {
+          pdfOut.set(c, pos);
+          pos += c.length;
+        }
+        return new Blob([pdfOut], { type: 'application/pdf' });
+      }
+
+      function exportChartAndTableToPdf() {
+        try {
+          const m = computeMetrics();
+          const segments = m.segments || [];
+          if (segments.length === 0) {
+            showToast(
+              appConfig.lang === 'en'
+                ? 'Log at least one passage time first'
+                : appConfig.lang === 'pt'
+                ? 'Registre pelo menos um horário primeiro'
+                : 'Registrá al menos un horario para generar el PDF',
+              'warn'
+            );
+            return;
+          }
+
+          showToast(
+            appConfig.lang === 'en' ? 'Generating PDF...' : appConfig.lang === 'pt' ? 'Gerando PDF...' : 'Generando PDF...',
+            'info'
+          );
+
+          const pigName = getEffectivePigType(appState);
+          const isGas = appState.fluidMode === 'gas';
+          const verTag = (appConfig.appVersion || 'v2.2.0').trim();
+          const avgVelStr = m.avgVelMs !== null ? `${m.avgVelMs.toFixed(2)} m/s (${(m.avgVelMs * 3.6).toFixed(2)} km/h)` : '--';
+          const stamp = new Date().toLocaleString('es-AR', {
+            day: '2-digit',
+            month: '2-digit',
+            year: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit',
+          });
+
+          const svgW = 1120;
+          const svgH = 380;
+          const svgMarkup = buildChartSvgMarkupForPdf(m, svgW, svgH);
+          const svgBlob = new Blob([svgMarkup], { type: 'image/svg+xml;charset=utf-8' });
+          const svgUrl = URL.createObjectURL(svgBlob);
+
+          const img = new Image();
+          img.onload = () => {
+            try {
+              const rowH = 34;
+              const headerBlockH = 195;
+              const tableHeadH = 40;
+              const footerH = 44;
+              const canvasW = 1240;
+              const canvasH = headerBlockH + svgH + 46 + tableHeadH + segments.length * rowH + footerH;
+
+              const canvas = document.createElement('canvas');
+              canvas.width = canvasW;
+              canvas.height = canvasH;
+              const ctx = canvas.getContext('2d');
+
+              // Fondo blanco limpio
+              ctx.fillStyle = '#ffffff';
+              ctx.fillRect(0, 0, canvasW, canvasH);
+
+              // Banda superior corporativa
+              ctx.fillStyle = '#0f172a';
+              ctx.fillRect(48, 36, canvasW - 96, 74);
+
+              ctx.fillStyle = '#fbbf24';
+              ctx.font = 'bold 24px Arial, sans-serif';
+              ctx.fillText(`SCRAPER TRACK (${verTag})`, 70, 72);
+
+              ctx.fillStyle = '#e2e8f0';
+              ctx.font = '14px Arial, sans-serif';
+              ctx.fillText(`by Fran SaLou  ·  ${stamp}`, 70, 95);
+
+              ctx.textAlign = 'right';
+              ctx.fillStyle = '#34d399';
+              ctx.font = 'bold 16px Arial, sans-serif';
+              ctx.fillText(tr('titleChart'), canvasW - 70, 72);
+              ctx.fillStyle = '#cbd5e1';
+              ctx.font = '13px Arial, sans-serif';
+              ctx.fillText(`${pigName}  |  ${isGas ? 'Gas' : tr('btnLiquid')}  |  ${appState.inchNominal}"`, canvasW - 70, 95);
+              ctx.textAlign = 'left';
+
+              // Tarjetas resumen de corrida
+              ctx.fillStyle = '#f1f5f9';
+              ctx.strokeStyle = '#cbd5e1';
+              ctx.lineWidth = 1.5;
+              ctx.fillRect(48, 122, canvasW - 96, 56);
+              ctx.strokeRect(48, 122, canvasW - 96, 56);
+
+              ctx.fillStyle = '#334155';
+              ctx.font = 'bold 13px Arial, sans-serif';
+              ctx.fillText(`${tr('lblLaunchTime')}: ${appState.launchTime || '--:--'}`, 68, 146);
+              ctx.fillText(`${tr('lblKmCarrera')}: ${m.kmTotal.toFixed(1)} km`, 330, 146);
+              ctx.fillText(`${tr('kpiMediaVel')}: ${avgVelStr}`, 590, 146);
+              ctx.fillText(`${tr('kpiPctCarrera')}: ${m.pctCarrera.toFixed(1)}%`, 940, 146);
+
+              ctx.fillStyle = '#475569';
+              ctx.font = '12px Arial, sans-serif';
+              const ductoInfo = isGas
+                ? `Ø ext ${appState.odMm} mm · Esp ${appState.wallMm} mm · P=${m.pressure} bar · T=${m.gasTempC.toFixed(1)} °C · Z=${m.gasZ.toFixed(2)}`
+                : `Ø ext ${appState.odMm} mm · Esp ${appState.wallMm} mm · Bombeo: ${m.liquidM3h} m³/h · Vel. hid.: ${m.hydVelMs.toFixed(2)} m/s`;
+              ctx.fillText(ductoInfo, 68, 167);
+
+              // Dibujar gráfico SVG
+              ctx.drawImage(img, 60, headerBlockH, svgW, svgH);
+              URL.revokeObjectURL(svgUrl);
+
+              // Tabla de tramos
+              const tableTop = headerBlockH + svgH + 26;
+              const colX = [60, 340, 480, 620, 790, 960, 1180];
+
+              ctx.fillStyle = '#1e293b';
+              ctx.fillRect(48, tableTop, canvasW - 96, tableHeadH);
+
+              ctx.fillStyle = '#ffffff';
+              ctx.font = 'bold 13px Arial, sans-serif';
+              ctx.fillText(tr('thSeg'), colX[0], tableTop + 25);
+              ctx.textAlign = 'right';
+              ctx.fillText(tr('thDist'), colX[2] - 16, tableTop + 25);
+              ctx.fillText(tr('thDif'), colX[3] - 16, tableTop + 25);
+              ctx.fillText(tr('thVel'), colX[4] - 16, tableTop + 25);
+              ctx.fillText(tr('thDeltaMs'), colX[5] - 16, tableTop + 25);
+              ctx.fillText(tr('thDeltaPct'), colX[6] - 10, tableTop + 25);
+              ctx.textAlign = 'left';
+
+              segments.forEach((seg, idx) => {
+                const yRow = tableTop + tableHeadH + idx * rowH;
+                ctx.fillStyle = idx % 2 === 0 ? '#ffffff' : '#f8fafc';
+                ctx.fillRect(48, yRow, canvasW - 96, rowH);
+
+                ctx.strokeStyle = '#e2e8f0';
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.moveTo(48, yRow + rowH);
+                ctx.lineTo(canvasW - 48, yRow + rowH);
+                ctx.stroke();
+
+                const prev = idx > 0 ? segments[idx - 1] : null;
+                let dMsStr = '—';
+                let dPctStr = '—';
+                let dColor = '#64748b';
+                if (prev && prev.velMs > 0) {
+                  const dMs = seg.velMs - prev.velMs;
+                  const dPct = (dMs / prev.velMs) * 100;
+                  const sgn = dMs >= 0 ? '+' : '';
+                  dMsStr = `${sgn}${dMs.toFixed(2)}`;
+                  dPctStr = `${sgn}${dPct.toFixed(1)}%`;
+                  dColor = dMs >= 0 ? '#047857' : '#be123c';
+                }
+
+                ctx.fillStyle = '#0f172a';
+                ctx.font = 'bold 13px Arial, sans-serif';
+                ctx.fillText(seg.label, colX[0], yRow + 22);
+
+                ctx.textAlign = 'right';
+                ctx.fillStyle = '#0369a1';
+                ctx.font = '13px Arial, sans-serif';
+                ctx.fillText(`${seg.spanDistM.toLocaleString('es-AR')} m`, colX[2] - 16, yRow + 22);
+
+                ctx.fillStyle = '#334155';
+                ctx.fillText(formatDuration(seg.difSec), colX[3] - 16, yRow + 22);
+
+                ctx.fillStyle = '#b45309';
+                ctx.font = 'bold 13px Arial, sans-serif';
+                ctx.fillText(`${seg.velMs.toFixed(2)} m/s`, colX[4] - 16, yRow + 22);
+
+                ctx.fillStyle = dColor;
+                ctx.fillText(dMsStr, colX[5] - 16, yRow + 22);
+                ctx.fillText(dPctStr, colX[6] - 10, yRow + 22);
+                ctx.textAlign = 'left';
+              });
+
+              // Borde exterior de tabla
+              ctx.strokeStyle = '#cbd5e1';
+              ctx.lineWidth = 1.5;
+              ctx.strokeRect(48, tableTop, canvasW - 96, tableHeadH + segments.length * rowH);
+
+              // Pie de página
+              ctx.fillStyle = '#64748b';
+              ctx.font = '11px Arial, sans-serif';
+              ctx.fillText(`SCRAPER TRACK by Fran SaLou (${verTag}) · Reporte offline generado en campo`, 48, canvasH - 16);
+
+              const pdfBlob = buildNativePdfFromCanvasAndTable(canvas, m);
+              const fileUrl = URL.createObjectURL(pdfBlob);
+              const a = document.createElement('a');
+              a.href = fileUrl;
+              a.download = `scraper_track_velocidad_${m.kmTotal.toFixed(1)}km.pdf`;
+              document.body.appendChild(a);
+              a.click();
+              document.body.removeChild(a);
+              setTimeout(() => URL.revokeObjectURL(fileUrl), 1500);
+
+              showToast(`PDF descargado: scraper_track_velocidad_${m.kmTotal.toFixed(1)}km.pdf`, 'success');
+            } catch (_innerErr) {
+              showToast('Error al generar el archivo PDF', 'warn');
+            }
+          };
+
+          img.onerror = () => {
+            URL.revokeObjectURL(svgUrl);
+            showToast('No se pudo renderizar el gráfico para PDF', 'warn');
+          };
+
+          img.src = svgUrl;
+        } catch (_err) {
+          showToast('Error al exportar PDF', 'warn');
         }
       }
 
@@ -4500,6 +4873,11 @@
               persistState();
               renderChartView(computeMetrics());
             });
+          }
+
+          const btnExportChartPdf = document.getElementById('btnExportChartPdf');
+          if (btnExportChartPdf) {
+            btnExportChartPdf.addEventListener('click', () => exportChartAndTableToPdf());
           }
 
           const btnSaveHist = document.getElementById('btnSaveRunToHistory');
