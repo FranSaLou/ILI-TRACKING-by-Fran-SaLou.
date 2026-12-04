@@ -812,7 +812,7 @@
     @media (min-width: 820px) {
       .pk-desktop-head {
         display: grid;
-        grid-template-columns: 1.15fr 1.85fr 2.2fr 0.85fr 0.85fr 1fr 1.1fr;
+        grid-template-columns: 1.15fr 1.85fr 2.2fr 0.85fr 1.15fr 1fr 1.1fr;
         gap: 8px;
         padding: 10px 16px;
         background: var(--card-alt);
@@ -852,7 +852,7 @@
     @media (min-width: 820px) {
       .pk-row {
         padding: 10px 16px;
-        grid-template-columns: 1.15fr 1.85fr 2.2fr 0.85fr 0.85fr 1fr 1.1fr;
+        grid-template-columns: 1.15fr 1.85fr 2.2fr 0.85fr 1.15fr 1fr 1.1fr;
         align-items: center;
       }
     }
@@ -974,6 +974,24 @@
 
     @media (min-width: 820px) {
       .pk-metric-lbl { display: none; }
+    }
+
+    .pk-est-toggle {
+      display: inline-block;
+      cursor: pointer;
+      padding: 2px 5px;
+      border-radius: 6px;
+      border: 1px dashed rgba(var(--accent-rgb), 0.35);
+      background: rgba(var(--accent-rgb), 0.07);
+      user-select: none;
+    }
+
+    .pk-est-toggle.is-clock {
+      border-style: solid;
+      border-color: rgba(56, 189, 248, 0.5);
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--sky-light) !important;
+      font-size: 11px;
     }
 
     .seg-group {
@@ -1303,7 +1321,7 @@
             <div style="min-width: 0;">
               <div class="brand-title-row">
                 <h1 class="brand-title">SCRAPER TRACK</h1>
-                <span id="headerVersionTag" class="version-chip tabular-nums">v2.2.0</span>
+                <span id="headerVersionTag" class="version-chip tabular-nums">v2.3.0</span>
                 <span id="offlineStatusBadge" class="offline-pill" title="Aplicación lista para operar sin conexión">
                   <span class="offline-dot"></span>
                   <span id="offlineStatusText">Offline Listo</span>
@@ -1405,7 +1423,7 @@
             <div>
               <label id="lblLaunchTime" for="inputLaunchTime" class="field-label">Hora de lanzamiento</label>
               <div class="input-with-btn">
-                <input id="inputLaunchTime" type="time" step="1" class="c-amber fw-bold tabular-nums" />
+                <input id="inputLaunchTime" type="time" step="0.001" class="c-amber fw-bold tabular-nums" />
                 <button id="btnNowLaunch" type="button" class="btn touch-target btn-now-label" style="flex-shrink:0;">Ahora</button>
               </div>
             </div>
@@ -1554,7 +1572,7 @@
               <div>
                 <label id="lblParamTime" for="paramCurrentTime" class="field-label">Hora actual</label>
                 <div class="input-with-btn">
-                  <input id="paramCurrentTime" type="time" step="1" class="c-amber fw-bold tabular-nums" />
+                  <input id="paramCurrentTime" type="time" step="0.001" class="c-amber fw-bold tabular-nums" />
                   <button id="btnSyncNowVol" type="button" class="btn touch-target btn-now-label" style="padding: 6px 10px; flex-shrink:0;">Ahora</button>
                 </div>
               </div>
@@ -1870,7 +1888,7 @@
               <label id="lblCfgVersion" for="inputAppVersion" class="field-label" style="margin:0;">Número / etiqueta de versión</label>
               <div class="input-with-btn">
                 <input id="inputAppVersion" type="text" maxlength="24" class="c-amber fw-bold tabular-nums" />
-                <button id="btnDefaultVersion" type="button" class="btn btn-xs">v2.2.0</button>
+                <button id="btnDefaultVersion" type="button" class="btn btn-xs">v2.3.0</button>
               </div>
               <span id="hintCfgVersion" class="c-muted" style="font-size:11px;">Se muestra en el encabezado y exportaciones.</span>
             </div>
@@ -2058,6 +2076,8 @@
     (function () {
       'use strict';
 
+      const APP_VERSION_DEFAULT = 'v2.3.0';
+
       const INCH_TO_OD_MM = {
         4: 114.3,
         6: 168.275,
@@ -2123,7 +2143,7 @@
           kpiHoraLlegada: 'Llegada est.',
           lblProgresoBar: 'Progreso',
           titlePassTable: 'Registro de Pasaje por PK y Recepción',
-          descPassTable: 'Podés editar los metros acumulados de cada PK manualmente; al final siempre figura Recepción.',
+          descPassTable: 'Podés editar los metros acumulados de cada PK manualmente; tocá T/est para alternar duración y hora HH:mm:SS,000.',
           colPunto: 'Punto',
           colDist: 'Distancia (m / tramo)',
           colHora: 'Hora Pasaje',
@@ -2235,7 +2255,7 @@
           kpiHoraLlegada: 'Est. arrival',
           lblProgresoBar: 'Progress',
           titlePassTable: 'PK & Receipt Passage Log',
-          descPassTable: 'Edit cumulative meters per PK manually; final point is always Receipt.',
+          descPassTable: 'Edit cumulative meters per PK manually; tap Est.T to toggle duration and HH:mm:SS,000 clock time.',
           colPunto: 'Point',
           colDist: 'Distance (m / leg)',
           colHora: 'Passage Time',
@@ -2347,7 +2367,7 @@
           kpiHoraLlegada: 'Chegada est.',
           lblProgresoBar: 'Progresso',
           titlePassTable: 'Registro de Passagem por PK e Recepção',
-          descPassTable: 'Edite os metros acumulados de cada PK manualmente; o ponto final é sempre a Recepção.',
+          descPassTable: 'Edite os metros acumulados de cada PK manualmente; toque em T/est para alternar duração e hora HH:mm:SS,000.',
           colPunto: 'Ponto',
           colDist: 'Distância (m / trecho)',
           colHora: 'Hora Passagem',
@@ -2397,7 +2417,7 @@
           gasDetTransp: 'Volume gás acumulado (base):',
           gasDetArea: 'Área interna do duto:',
           gasDetCond: 'Condições P · T · Z:',
-          titleChart: 'Progressão Ponto a Ponto de Velocidade (m/s)',
+          titleChart: 'Progressão Ponto a Ponto de Velocidad (m/s)',
           descChart: 'Toque em cada ponto para ver velocidade, Δ m/s e variação % (inclui Recepção).',
           btnAvgLine: 'Vel. Média',
           btnExportChartPdf: 'Baixar PDF',
@@ -2468,7 +2488,7 @@
         return {
           theme: 'amber',
           lang: 'es',
-          appVersion: 'v2.2.0',
+          appVersion: APP_VERSION_DEFAULT,
           distUnit: 'km_m',
           velMinAlert: 0.25,
           velMaxAlert: 5.0,
@@ -2537,6 +2557,7 @@
             4: '08:52',
           },
           pkDistances: {},
+          pkEstClockMode: {},
           receptionTime: '',
           chartShowAvg: true,
           chartShowHyd: true,
@@ -2624,10 +2645,27 @@
         }, 3500);
       }
 
+      // Devuelve segundos (con decimales de milésimas) desde 00:00:00.000
       function parseTimeToSeconds(timeStr) {
         try {
           if (!timeStr || typeof timeStr !== 'string') return null;
-          const parts = timeStr.trim().split(':');
+          const cleaned = timeStr.trim();
+          const commaParts = cleaned.split(',');
+          let ms = 0;
+          let mainPart = cleaned;
+
+          if (commaParts.length === 2) {
+            mainPart = commaParts[0];
+            ms = Number((commaParts[1] + '000').slice(0, 3));
+          } else if (cleaned.includes('.')) {
+            const dotParts = cleaned.split('.');
+            if (dotParts.length === 2 && dotParts[0].split(':').length >= 2) {
+              mainPart = dotParts[0];
+              ms = Number((dotParts[1] + '000').slice(0, 3));
+            }
+          }
+
+          const parts = mainPart.split(':');
           if (parts.length < 2 || parts.length > 3) return null;
 
           const h = Number(parts[0]);
@@ -2635,30 +2673,54 @@
           const s = parts.length === 3 ? Number(parts[2]) : 0;
 
           if (
-            !Number.isFinite(h) || !Number.isFinite(m) || !Number.isFinite(s) ||
-            h < 0 || h > 23 || m < 0 || m > 59 || s < 0 || s > 59
+            !Number.isFinite(h) || !Number.isFinite(m) || !Number.isFinite(s) || !Number.isFinite(ms) ||
+            h < 0 || h > 23 || m < 0 || m > 59 || s < 0 || s > 59 || ms < 0 || ms > 999
           ) {
             return null;
           }
-          return Math.round(h * 3600 + m * 60 + s);
+          return h * 3600 + m * 60 + s + ms / 1000;
         } catch (_err) {
           return null;
         }
       }
 
+      // Captura hora actual con segundos y milésimas al momento de apretar "Ahora"
       function getNowTimeString() {
         try {
           const now = new Date();
           const hh = String(now.getHours()).padStart(2, '0');
           const mm = String(now.getMinutes()).padStart(2, '0');
-          if (appConfig.showSeconds) {
-            const ss = String(now.getSeconds()).padStart(2, '0');
-            return `${hh}:${mm}:${ss}`;
-          }
-          return `${hh}:${mm}`;
+          const ss = String(now.getSeconds()).padStart(2, '0');
+          const mmm = String(now.getMilliseconds()).padStart(3, '0');
+          return `${hh}:${mm}:${ss}.${mmm}`;
         } catch (_err) {
-          return '00:00';
+          return '00:00:00.000';
         }
+      }
+
+      function formatExactClockCommaMs(secOfDay) {
+        if (secOfDay === null || secOfDay === undefined || !Number.isFinite(secOfDay)) {
+          return '--:--:--,000';
+        }
+        const totalMs = (((Math.round(secOfDay * 1000) % 86400000) + 86400000) % 86400000);
+        const h = Math.floor(totalMs / 3600000);
+        const m = Math.floor((totalMs % 3600000) / 60000);
+        const s = Math.floor((totalMs % 60000) / 1000);
+        const ms = totalMs % 1000;
+        const pad2 = (n) => String(n).padStart(2, '0');
+        const pad3 = (n) => String(n).padStart(3, '0');
+        return `${pad2(h)}:${pad2(m)}:${pad2(s)},${pad3(ms)}`;
+      }
+
+      function normalizeInputTimeValue(timeStr) {
+        if (!timeStr || typeof timeStr !== 'string') return '';
+        const t = timeStr.trim();
+        if (!t) return '';
+        if (t.includes(',')) {
+          const [hms, msRaw] = t.split(',');
+          return `${hms}.${(msRaw + '000').slice(0, 3)}`;
+        }
+        return t;
       }
 
       function diffSecondsMidnightSafe(prevSec, currSec) {
@@ -2734,6 +2796,7 @@
             timeSec: launchSec,
             difSec: null,
             tEstSec: null,
+            estClockSec: null,
             tCumSec: 0,
             velMs: null,
             isRegistered: launchSec !== null,
@@ -2839,6 +2902,7 @@
               timeSec,
               difSec,
               tEstSec: null,
+              estClockSec: null,
               tCumSec: timeSec !== null ? cumElapsedSec : null,
               velMs,
               isRegistered: timeSec !== null,
@@ -2850,13 +2914,30 @@
           const avgVelMs =
             velSamples.length > 0 ? velSamples.reduce((a, b) => a + b, 0) / velSamples.length : null;
 
+          let estAnchorTimeSec = lastTimeSec;
+          let estAnchorDistM = lastRegisteredDistM;
+
           for (let i = 1; i < rows.length; i++) {
             if (!rows[i].isRegistered) {
+              let legEstSec = null;
               if (avgVelMs !== null && avgVelMs > 0) {
-                rows[i].tEstSec = rows[i].segDistM / avgVelMs;
+                legEstSec = rows[i].segDistM / avgVelMs;
               } else if (avgDifSec !== null) {
-                rows[i].tEstSec = avgDifSec;
+                legEstSec = avgDifSec;
               }
+              rows[i].tEstSec = legEstSec;
+
+              if (estAnchorTimeSec !== null) {
+                if (avgVelMs !== null && avgVelMs > 0) {
+                  const spanFromAnchorM = Math.max(1, rows[i].distanceM - estAnchorDistM);
+                  rows[i].estClockSec = estAnchorTimeSec + spanFromAnchorM / avgVelMs;
+                } else if (legEstSec !== null) {
+                  rows[i].estClockSec = estAnchorTimeSec + legEstSec;
+                }
+              }
+            } else if (rows[i].timeSec !== null) {
+              estAnchorTimeSec = rows[i].timeSec;
+              estAnchorDistM = rows[i].distanceM;
             }
           }
 
@@ -3048,7 +3129,7 @@
 
           const verTag = document.getElementById('headerVersionTag');
           if (verTag) {
-            verTag.textContent = (appConfig.appVersion || 'v2.2.0').trim() || 'v2.2.0';
+            verTag.textContent = (appConfig.appVersion || APP_VERSION_DEFAULT).trim() || APP_VERSION_DEFAULT;
           }
 
           document.querySelectorAll('[data-i18n]').forEach((el) => {
@@ -3255,7 +3336,7 @@
 
           const launchEl = document.getElementById('inputLaunchTime');
           if (launchEl && document.activeElement !== launchEl) {
-            launchEl.value = appState.launchTime || '';
+            launchEl.value = normalizeInputTimeValue(appState.launchTime || '');
           }
           const kmEl = document.getElementById('inputKmCarrera');
           if (kmEl && document.activeElement !== kmEl) {
@@ -3288,6 +3369,8 @@
             }
           }
 
+          const estClockMap = appState.pkEstClockMode || {};
+
           container.innerHTML = m.rows
             .map((row) => {
               const isLaunch = row.rowType === 'launch';
@@ -3295,11 +3378,24 @@
               const alertKind = !isLaunch ? getVelAlertStatus(row.velMs) : null;
 
               const difDisplay = isLaunch ? '—' : formatDuration(row.difSec);
-              const tEstDisplay = isLaunch
-                ? '—'
-                : row.isRegistered
-                ? 'OK'
-                : formatDuration(row.tEstSec);
+              const estKey = `${row.rowType}_${row.pk}`;
+              const showClockFormat = Boolean(estClockMap[estKey]);
+
+              let tEstDisplay = '—';
+              let tEstClass = 'fw-bold c-amber-soft';
+              if (!isLaunch) {
+                if (row.isRegistered) {
+                  tEstDisplay = 'OK';
+                  tEstClass = 'fw-bold c-emerald';
+                } else if (showClockFormat) {
+                  tEstDisplay = formatExactClockCommaMs(row.estClockSec);
+                  tEstClass = 'fw-bold pk-est-toggle is-clock';
+                } else {
+                  tEstDisplay = formatDuration(row.tEstSec);
+                  tEstClass = 'fw-bold c-amber-soft pk-est-toggle';
+                }
+              }
+
               const tCumDisplay = formatDuration(row.tCumSec);
               const velDisplay = isLaunch
                 ? '—'
@@ -3378,6 +3474,11 @@
                   ? `<span class="pk-alert-pill high">${appConfig.lang === 'en' ? 'HIGH' : appConfig.lang === 'pt' ? 'ALTA' : 'ALTA'}</span>`
                   : '';
 
+              const tEstAttr =
+                !isLaunch && !row.isRegistered
+                  ? `data-est-key="${escapeHtml(estKey)}" title="Tocá para alternar entre duración y hora HH:mm:SS,000"`
+                  : '';
+
               return `
                 <div class="${rowClass}">
                   <div class="pk-id-cell">
@@ -3393,10 +3494,10 @@
                   <div class="pk-time-cell">
                     <input
                       type="time"
-                      step="1"
+                      step="0.001"
                       data-row-type="${row.rowType}"
                       data-pk="${row.pk}"
-                      value="${escapeHtml(row.timeStr || '')}"
+                      value="${escapeHtml(normalizeInputTimeValue(row.timeStr || ''))}"
                       aria-label="Hora de ${escapeHtml(row.label)}"
                       class="pk-time-input"
                     />
@@ -3418,7 +3519,7 @@
                     </div>
                     <div class="pk-metric-box">
                       <span class="pk-metric-lbl">${escapeHtml(tr('colTest'))}</span>
-                      <span class="fw-bold ${row.isRegistered ? 'c-emerald' : 'c-amber-soft'}">${tEstDisplay}</span>
+                      <span class="${tEstClass}" ${tEstAttr}>${tEstDisplay}</span>
                     </div>
                     <div class="pk-metric-box">
                       <span class="pk-metric-lbl">${escapeHtml(tr('colTa'))}</span>
@@ -3476,7 +3577,7 @@
           setValIfIdle('paramPressure', appState.pressure);
           setValIfIdle('paramGasTempC', appState.gasTempC);
           setValIfIdle('paramGasZ', appState.gasZ);
-          setValIfIdle('paramCurrentTime', appState.currentTime);
+          setValIfIdle('paramCurrentTime', normalizeInputTimeValue(appState.currentTime));
           setValIfIdle('paramErrorKm', appState.errorKm);
 
           document.getElementById('volInnerDiam').textContent = `Ø int: ${m.dInM.toFixed(4)} m`;
@@ -3847,14 +3948,14 @@
         return parts.join('');
       }
 
-      function buildNativePdfFromCanvasAndTable(canvas, m) {
+      function buildNativePdfFromCanvasAndTable(canvas) {
         const jpegDataUrl = canvas.toDataURL('image/jpeg', 0.92);
         const base64 = jpegDataUrl.split(',')[1];
         const rawBin = atob(base64);
         const imgBytes = new Uint8Array(rawBin.length);
         for (let i = 0; i < rawBin.length; i++) imgBytes[i] = rawBin.charCodeAt(i);
 
-        const pageW = 595.28; // A4 pt
+        const pageW = 595.28;
         const pageH = 841.89;
         const margin = 28;
         const availW = pageW - margin * 2;
@@ -3945,7 +4046,7 @@
 
           const pigName = getEffectivePigType(appState);
           const isGas = appState.fluidMode === 'gas';
-          const verTag = (appConfig.appVersion || 'v2.2.0').trim();
+          const verTag = (appConfig.appVersion || APP_VERSION_DEFAULT).trim();
           const avgVelStr = m.avgVelMs !== null ? `${m.avgVelMs.toFixed(2)} m/s (${(m.avgVelMs * 3.6).toFixed(2)} km/h)` : '--';
           const stamp = new Date().toLocaleString('es-AR', {
             day: '2-digit',
@@ -3976,11 +4077,9 @@
               canvas.height = canvasH;
               const ctx = canvas.getContext('2d');
 
-              // Fondo blanco limpio
               ctx.fillStyle = '#ffffff';
               ctx.fillRect(0, 0, canvasW, canvasH);
 
-              // Banda superior corporativa
               ctx.fillStyle = '#0f172a';
               ctx.fillRect(48, 36, canvasW - 96, 74);
 
@@ -4001,7 +4100,6 @@
               ctx.fillText(`${pigName}  |  ${isGas ? 'Gas' : tr('btnLiquid')}  |  ${appState.inchNominal}"`, canvasW - 70, 95);
               ctx.textAlign = 'left';
 
-              // Tarjetas resumen de corrida
               ctx.fillStyle = '#f1f5f9';
               ctx.strokeStyle = '#cbd5e1';
               ctx.lineWidth = 1.5;
@@ -4022,11 +4120,9 @@
                 : `Ø ext ${appState.odMm} mm · Esp ${appState.wallMm} mm · Bombeo: ${m.liquidM3h} m³/h · Vel. hid.: ${m.hydVelMs.toFixed(2)} m/s`;
               ctx.fillText(ductoInfo, 68, 167);
 
-              // Dibujar gráfico SVG
               ctx.drawImage(img, 60, headerBlockH, svgW, svgH);
               URL.revokeObjectURL(svgUrl);
 
-              // Tabla de tramos
               const tableTop = headerBlockH + svgH + 26;
               const colX = [60, 340, 480, 620, 790, 960, 1180];
 
@@ -4091,17 +4187,15 @@
                 ctx.textAlign = 'left';
               });
 
-              // Borde exterior de tabla
               ctx.strokeStyle = '#cbd5e1';
               ctx.lineWidth = 1.5;
               ctx.strokeRect(48, tableTop, canvasW - 96, tableHeadH + segments.length * rowH);
 
-              // Pie de página
               ctx.fillStyle = '#64748b';
               ctx.font = '11px Arial, sans-serif';
               ctx.fillText(`SCRAPER TRACK by Fran SaLou (${verTag}) · Reporte offline generado en campo`, 48, canvasH - 16);
 
-              const pdfBlob = buildNativePdfFromCanvasAndTable(canvas, m);
+              const pdfBlob = buildNativePdfFromCanvasAndTable(canvas);
               const fileUrl = URL.createObjectURL(pdfBlob);
               const a = document.createElement('a');
               a.href = fileUrl;
@@ -4131,7 +4225,7 @@
       function buildSummaryText(m) {
         const pigName = getEffectivePigType(appState);
         const isGas = appState.fluidMode === 'gas';
-        const verTag = (appConfig.appVersion || 'v2.2.0').trim();
+        const verTag = (appConfig.appVersion || APP_VERSION_DEFAULT).trim();
         const fluidLine = isGas
           ? `Fluido: Gas | ${m.gasDay.toLocaleString('es-AR')} m³/día (${m.gasM3h.toFixed(1)} m³/h · Vel. real P,T,Z: ${m.gasRealVelMs.toFixed(2)} m/s · Sup.: ${m.gasVelMs.toFixed(2)} m/s)`
           : `Fluido: Líquido | ${m.liquidM3h} m³/h | Cap. total: ${m.totalCapM3.toFixed(2)} m³ | Pos. aprox.: ${m.approxKm.toFixed(2)} km (±${appState.errorKm} km)`;
@@ -4162,7 +4256,7 @@
 
       function buildCsvText(m) {
         const pigName = getEffectivePigType(appState);
-        const verTag = (appConfig.appVersion || 'v2.2.0').trim();
+        const verTag = (appConfig.appVersion || APP_VERSION_DEFAULT).trim();
         const header = ['Version', 'Tipo_PIG', 'Fluido', 'Punto', 'Distancia_m', 'Distancia_km', 'Tramo_m', 'Hora_Pasaje', 'Dif_seg', 'Dif', 'TA_seg', 'TA', 'Vel_ms'].join(',');
         const body = m.rows.map((r) =>
           [
@@ -4174,9 +4268,9 @@
             r.distanceKm.toFixed(3),
             r.segDistM,
             `"${r.timeStr || ''}"`,
-            r.difSec !== null ? r.difSec : '',
+            r.difSec !== null ? r.difSec.toFixed(3) : '',
             `"${r.rowType === 'launch' ? '' : formatDuration(r.difSec)}"`,
-            r.tCumSec !== null ? r.tCumSec : '',
+            r.tCumSec !== null ? r.tCumSec.toFixed(3) : '',
             `"${formatDuration(r.tCumSec)}"`,
             r.velMs !== null ? r.velMs.toFixed(3) : '',
           ].join(',')
@@ -4270,6 +4364,7 @@
               appState = Object.assign({}, def, parsed, {
                 pkTimes: Object.assign({}, def.pkTimes, parsed.pkTimes || {}),
                 pkDistances: Object.assign({}, def.pkDistances, parsed.pkDistances || {}),
+                pkEstClockMode: Object.assign({}, def.pkEstClockMode, parsed.pkEstClockMode || {}),
               });
             }
           }
@@ -4440,7 +4535,7 @@
 
           const verInput = document.getElementById('inputAppVersion');
           if (verInput && document.activeElement !== verInput) {
-            verInput.value = appConfig.appVersion || 'v2.2.0';
+            verInput.value = appConfig.appVersion || APP_VERSION_DEFAULT;
           }
 
           const cfgMs = document.getElementById('cfgBtnVelMs');
@@ -4769,6 +4864,18 @@
             });
 
             passContainer.addEventListener('click', (e) => {
+              const estToggle = e.target.closest('.pk-est-toggle');
+              if (estToggle) {
+                const key = estToggle.getAttribute('data-est-key');
+                if (key) {
+                  if (!appState.pkEstClockMode) appState.pkEstClockMode = {};
+                  appState.pkEstClockMode[key] = !appState.pkEstClockMode[key];
+                  persistState();
+                  renderAll(true);
+                }
+                return;
+              }
+
               const btn = e.target.closest('.pk-now-btn');
               if (!btn) return;
               const rowType = btn.getAttribute('data-now-type');
@@ -4947,7 +5054,6 @@
             });
           }
 
-          // Eventos de Configuración
           document.querySelectorAll('#themeSegGroup .seg-btn').forEach((btn) => {
             btn.addEventListener('click', () => {
               appConfig.theme = btn.getAttribute('data-theme-val') || 'amber';
@@ -4971,14 +5077,14 @@
               appConfig.appVersion = verInput.value;
               persistConfig();
               const verTag = document.getElementById('headerVersionTag');
-              if (verTag) verTag.textContent = (appConfig.appVersion || 'v2.2.0').trim() || 'v2.2.0';
+              if (verTag) verTag.textContent = (appConfig.appVersion || APP_VERSION_DEFAULT).trim() || APP_VERSION_DEFAULT;
             });
           }
 
           const btnDefVer = document.getElementById('btnDefaultVersion');
           if (btnDefVer) {
             btnDefVer.addEventListener('click', () => {
-              appConfig.appVersion = 'v2.2.0';
+              appConfig.appVersion = APP_VERSION_DEFAULT;
               persistConfig();
               renderAll(false);
             });
